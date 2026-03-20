@@ -6,6 +6,14 @@ import * as THREE from 'three'
 
 const PARTICLE_COUNT = typeof window !== 'undefined' && window.innerWidth < 768 ? 600 : 2000
 
+if (typeof window !== 'undefined') {
+  const originalWarn = console.warn
+  console.warn = (...args) => {
+    if (typeof args[0] === 'string' && args[0].includes('THREE.Clock')) return
+    originalWarn(...args)
+  }
+}
+
 function ParticleField() {
   const meshRef = useRef<THREE.Points>(null)
   const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 })

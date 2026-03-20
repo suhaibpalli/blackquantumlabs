@@ -184,8 +184,11 @@ export default function Hero() {
                     animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
                     exit={{ y: -40, opacity: 0, filter: 'blur(8px)' }}
                     transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] as const }}
+                    className="glitch-active"
+                    data-text={WORDS[wordIndex]}
                     style={{
                       display: 'inline-block',
+                      position: 'relative',
                       background: 'linear-gradient(135deg, #00D9FF, #7B2FFF)',
                       WebkitBackgroundClip: 'text',
                       WebkitTextFillColor: 'transparent',

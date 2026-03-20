@@ -3,7 +3,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
 import { PROJECTS } from '@/constants'
@@ -190,7 +190,13 @@ function ProjectCard({ project, index }: { project: typeof PLACEHOLDER_PROJECTS[
 
 export default function WorkGridSection() {
   const [activeFilter, setActiveFilter] = useState('All')
-  const projects = PROJECTS.length > 0 ? PROJECTS : PLACEHOLDER_PROJECTS
+  const allProjects = PROJECTS.length > 0 ? PROJECTS : PLACEHOLDER_PROJECTS
+  const projects = activeFilter === 'All'
+    ? allProjects
+    : allProjects.filter(p =>
+        p.type.toLowerCase().includes(activeFilter.toLowerCase()) ||
+        p.tags.some(t => t.toLowerCase().includes(activeFilter.toLowerCase()))
+      )
 
   return (
     <>

@@ -3,6 +3,12 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 
+let globalLenis: Lenis | null = null
+
+export function getLenis() {
+  return globalLenis
+}
+
 export default function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const lenis = new Lenis({
@@ -11,6 +17,8 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       orientation: 'vertical',
       smoothWheel: true,
     })
+
+    globalLenis = lenis
 
     let rafId: number
     function raf(time: number) {
@@ -22,6 +30,7 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
     return () => {
       cancelAnimationFrame(rafId)
       lenis.destroy()
+      globalLenis = null
     }
   }, [])
 

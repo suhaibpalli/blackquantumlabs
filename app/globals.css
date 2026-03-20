@@ -172,6 +172,7 @@ a {
 /* ─── Lenis smooth scroll ─── */
 html.lenis, html.lenis body {
   height: auto;
+  position: relative;
 }
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
@@ -209,4 +210,34 @@ html.lenis, html.lenis body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Glitch animation — hero word swap only */
+@keyframes glitch-clip-1 {
+  0%   { clip-path: inset(20% 0 60% 0); transform: translateX(-3px); }
+  50%  { clip-path: inset(50% 0 20% 0); transform: translateX(3px); }
+  100% { clip-path: inset(20% 0 60% 0); transform: translateX(0); }
+}
+@keyframes glitch-clip-2 {
+  0%   { clip-path: inset(60% 0 10% 0); transform: translateX(3px); }
+  50%  { clip-path: inset(10% 0 50% 0); transform: translateX(-3px); }
+  100% { clip-path: inset(60% 0 10% 0); transform: translateX(0); }
+}
+.glitch-active::before,
+.glitch-active::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.glitch-active::before {
+  animation: glitch-clip-1 0.15s steps(1) 1;
+  color: #00D9FF;
+}
+.glitch-active::after {
+  animation: glitch-clip-2 0.15s steps(1) 1;
+  color: #7B2FFF;
 }

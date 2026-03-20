@@ -6,6 +6,7 @@ import Nav from '@/components/layout/Nav'
 import CustomCursor from '@/components/ui/CustomCursor'
 import ScrollProgress from '@/components/ui/ScrollProgress'
 import LenisProvider from '@/components/layout/LenisProvider'
+import PageTransition from '@/components/layout/PageTransition'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -33,7 +34,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ScrollProgress />
           <CustomCursor />
           <Nav />
-          <main>{children}</main>
+          <main className="relative flex flex-col min-h-screen">
+            <PageTransition>
+              {children}
+            </PageTransition>
+          </main>
         </LenisProvider>
       </body>
     </html>
