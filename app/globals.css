@@ -1,26 +1,212 @@
+/* app/globals.css */
 @import "tailwindcss";
 
+/* ─── BQL Design Tokens ─── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Foundations */
+  --void:           #080810;
+  --deep-space:     #0E0E1C;
+  --quantum-slate:  #16162A;
+  --dark-matter:    #252540;
+  --ghost:          #2E2E50;
+
+  /* Accents */
+  --plasma-cyan:    #00D9FF;
+  --quantum-violet: #7B2FFF;
+  --signal-green:   #00FFB2;
+  --ion-purple:     #B060FF;
+
+  /* Typography colors */
+  --pure-signal:    #F0F0FA;
+  --star-white:     #DCDCF0;
+  --muted-nebula:   #9090B8;
+  --ghost-text:     #5A5A80;
+
+  /* Borders */
+  --border-subtle:  1px solid rgba(255,255,255,0.06);
+  --border-card:    1px solid #252540;
+  --border-active:  1px solid #00D9FF;
+
+  /* Glows */
+  --glow-cyan:      0 0 24px rgba(0,217,255,0.20), 0 0 48px rgba(0,217,255,0.08);
+  --glow-violet:    0 0 24px rgba(123,47,255,0.20), 0 0 48px rgba(123,47,255,0.08);
+  --glow-green:     0 0 24px rgba(0,255,178,0.15);
+
+  /* Spacing */
+  --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px;
+  --s5: 40px; --s6: 48px; --s7: 64px; --s8: 80px;
+  --s9: 96px; --s10: 128px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+
+  /* Fonts */
+  --font-display: var(--font-syne), sans-serif;
+  --font-body:    var(--font-dm-sans), sans-serif;
+  --font-mono:    var(--font-ibm-mono), monospace;
+  --font-label:   var(--font-manrope), sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Reset & Base ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto; /* Lenis handles this */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--void);
+  color: var(--muted-nebula);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none; /* Custom cursor replaces default */
+}
+
+/* ─── Typography ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--pure-signal);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(48px, 7vw, 92px); font-weight: 700; }
+h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 700; }
+h3 { font-size: clamp(24px, 3vw, 36px); font-weight: 600; }
+h4 { font-size: clamp(18px, 2vw, 24px); font-weight: 600; }
+
+p { color: var(--muted-nebula); line-height: 1.75; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: none;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(0, 217, 255, 0.2);
+  color: var(--pure-signal);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb {
+  background: var(--dark-matter);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--plasma-cyan); }
+
+/* ─── Gradient text utility ─── */
+.gradient-text {
+  background: linear-gradient(135deg, #00D9FF, #7B2FFF, #B060FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Animated gradient border (Von Restorff — primary CTA only) ─── */
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes rotate-border {
+  to { --border-angle: 360deg; }
+}
+
+.gradient-border {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--quantum-slate), var(--quantum-slate)) padding-box,
+    conic-gradient(from var(--border-angle), #00D9FF, #7B2FFF, #B060FF, #00D9FF) border-box;
+  animation: rotate-border 3s linear infinite;
+}
+
+/* ─── Dot grid texture ─── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── Section spacing ─── */
+.section { padding: var(--s9) 0; }
+.section-sm { padding: var(--s7) 0; }
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--s4);
+}
+@media (max-width: 768px) {
+  .container { padding: 0 var(--s3); }
+  .section { padding: var(--s7) 0; }
+}
+
+/* ─── Card base ─── */
+.card {
+  background: var(--quantum-slate);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover {
+  border-color: rgba(0, 217, 255, 0.3);
+  box-shadow: var(--glow-cyan);
+}
+
+/* ─── Lenis smooth scroll ─── */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ─── Noise texture overlay ─── */
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* ─── Focus visible ─── */
+:focus-visible {
+  outline: 2px solid var(--plasma-cyan);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

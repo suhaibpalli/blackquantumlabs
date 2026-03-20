@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+all_files_combined.txt
+collect_codes.py
+
+tree.py
+tree_output.txt
