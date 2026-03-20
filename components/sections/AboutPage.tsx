@@ -51,7 +51,7 @@ export default function AboutPage() {
             }}
           >
             Most agencies are built to look big.
-            We're built to{' '}
+            We&apos;re built to{' '}
             <span className="gradient-text">work well.</span>
           </motion.p>
 

@@ -240,7 +240,7 @@ export default function ServicesPage() {
           >
             Everything your product needs.
             <br />
-            <span className="gradient-text">Nothing it doesn't.</span>
+            <span className="gradient-text">Nothing it doesn&apos;t.</span>
           </motion.h1>
           <motion.p variants={fadeUpVariant} custom={2} initial="initial" animate="enter"
             style={{ maxWidth: '480px', fontSize: '16px', marginBottom: '40px' }}
@@ -356,7 +356,7 @@ export default function ServicesPage() {
           <motion.p variants={fadeUpVariant} custom={1} initial="initial" whileInView="enter" viewport={viewportOnce}
             style={{ marginBottom: '36px', maxWidth: '400px', margin: '0 auto 36px' }}
           >
-            Tell us what you need. We'll scope it, price it, and ship it.
+            Tell us what you need. We&apos;ll scope it, price it, and ship it.
           </motion.p>
           <motion.div variants={fadeUpVariant} custom={2} initial="initial" whileInView="enter" viewport={viewportOnce}
             style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}

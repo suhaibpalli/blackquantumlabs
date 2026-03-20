@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
 import { SITE } from '@/constants'
-import { fadeUpVariant, viewportOnce } from '@/lib/motion'
+import { fadeUpVariant } from '@/lib/motion'
 
 type Step = 1 | 2
 type SuccessState = 'idle' | 'loading' | 'success' | 'error'
@@ -123,10 +123,10 @@ export default function ContactPage() {
             color: '#F0F0FA',
             marginBottom: '16px',
           }}>
-            You're in the queue.
+            You&apos;re in the queue.
           </h2>
           <p style={{ color: '#9090B8', fontSize: '15px', lineHeight: 1.7, marginBottom: '36px' }}>
-            We've received your message and will respond within{' '}
+            We&apos;ve received your message and will respond within{' '}
             <span style={{ color: '#00D9FF' }}>72 hours</span>.
             Usually much faster.
           </p>
@@ -157,7 +157,7 @@ export default function ContactPage() {
             <motion.h1 variants={fadeUpVariant} custom={1} initial="initial" animate="enter"
               style={{ fontSize: 'clamp(32px, 5vw, 56px)', marginBottom: '8px' }}
             >
-              Let's build
+              Let&apos;s build
               <br />
               <span className="gradient-text">something real.</span>
             </motion.h1>

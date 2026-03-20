@@ -16,6 +16,7 @@ export const SITE = {
 export const NAV_LINKS = [
     { label: 'Work', href: '/work' },
     { label: 'Services', href: '/services' },
+    { label: 'Pricing', href: '/pricing' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
 ]
@@ -155,6 +156,7 @@ export const FOOTER_LINKS = [
         heading: 'Studio',
         links: [
             { label: 'Services', href: '/services' },
+            { label: 'Pricing', href: '/pricing' },
             { label: 'About', href: '/about' },
             { label: 'Contact', href: '/contact' },
         ],

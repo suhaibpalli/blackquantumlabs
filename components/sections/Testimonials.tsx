@@ -36,7 +36,7 @@ export default function Testimonials() {
             custom={1}
             style={{ fontSize: 'clamp(32px, 4vw, 52px)' }}
           >
-            Don't take our word for it.
+            Don&apos;t take our word for it.
           </motion.h2>
         </motion.div>
 
@@ -72,7 +72,7 @@ export default function Testimonials() {
                 opacity: 0.3,
                 marginBottom: '-8px',
               }}>
-                "
+                &quot;
               </div>
               <p style={{
                 fontFamily: 'var(--font-body)',

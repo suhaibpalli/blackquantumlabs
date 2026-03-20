@@ -5,6 +5,7 @@ import { SITE } from '@/constants'
 import Nav from '@/components/layout/Nav'
 import CustomCursor from '@/components/ui/CustomCursor'
 import ScrollProgress from '@/components/ui/ScrollProgress'
+import ScrollToTop from '@/components/ui/ScrollToTop'
 import LenisProvider from '@/components/layout/LenisProvider'
 import PageTransition from '@/components/layout/PageTransition'
 import './globals.css'
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ScrollProgress />
           <CustomCursor />
           <Nav />
+          <ScrollToTop />
           <main className="relative flex flex-col min-h-screen">
             <PageTransition>
               {children}

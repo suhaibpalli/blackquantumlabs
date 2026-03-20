@@ -1,16 +1,17 @@
 /* app/globals.css */
+/* ─── Design System v2 — Black Quantum Labs ─── */
 @import "tailwindcss";
 
-/* ─── BQL Design Tokens ─── */
+/* ─── 1. Design Tokens ─── */
 :root {
-  /* Foundations */
+  /* Foundations — 60% dominant */
   --void:           #080810;
   --deep-space:     #0E0E1C;
   --quantum-slate:  #16162A;
   --dark-matter:    #252540;
   --ghost:          #2E2E50;
 
-  /* Accents */
+  /* Accents — 10% total */
   --plasma-cyan:    #00D9FF;
   --quantum-violet: #7B2FFF;
   --signal-green:   #00FFB2;
@@ -22,26 +23,70 @@
   --muted-nebula:   #9090B8;
   --ghost-text:     #5A5A80;
 
-  /* Borders */
-  --border-subtle:  1px solid rgba(255,255,255,0.06);
-  --border-card:    1px solid #252540;
-  --border-active:  1px solid #00D9FF;
+  /* Semantic tokens */
+  --bg-primary:     var(--void);
+  --bg-secondary:   var(--deep-space);
+  --bg-tertiary:    var(--quantum-slate);
+  --bg-card:        var(--quantum-slate);
+  --text-primary:   var(--pure-signal);
+  --text-secondary: var(--star-white);
+  --text-body:      var(--muted-nebula);
+  --text-muted:     var(--ghost-text);
+  --border-subtle:  rgba(255,255,255,0.06);
+  --border-card:    #252540;
+  --border-active:  #00D9FF;
+  --accent-cyan:    #00D9FF;
+  --accent-violet:  #7B2FFF;
+  --accent-green:   #00FFB2;
 
   /* Glows */
   --glow-cyan:      0 0 24px rgba(0,217,255,0.20), 0 0 48px rgba(0,217,255,0.08);
   --glow-violet:    0 0 24px rgba(123,47,255,0.20), 0 0 48px rgba(123,47,255,0.08);
   --glow-green:     0 0 24px rgba(0,255,178,0.15);
+  --glow-card-hover:0 0 24px rgba(0,217,255,0.12), 0 0 48px rgba(0,217,255,0.04);
 
-  /* Spacing */
-  --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px;
-  --s5: 40px; --s6: 48px; --s7: 64px; --s8: 80px;
-  --s9: 96px; --s10: 128px;
+  /* Typography Scale — Perfect Fourth (1.333) */
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   21px;
+  --text-xl:   28px;
+  --text-2xl:  38px;
+  --text-3xl:  50px;
+  --text-4xl:  67px;
+  --text-5xl:  90px;
+
+  /* Spacing — 8pt grid */
+  --s-1:  8px;
+  --s-2:  16px;
+  --s-3:  24px;
+  --s-4:  32px;
+  --s-5:  40px;
+  --s-6:  48px;
+  --s-7:  64px;
+  --s-8:  80px;
+  --s-9:  96px;
+  --s-10: 128px;
 
   /* Radius */
-  --radius-sm: 6px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Z-index scale */
+  --z-below:   -1;
+  --z-base:     0;
+  --z-raised:  10;
+  --z-dropdown:100;
+  --z-sticky:  500;
+  --z-overlay: 900;
+  --z-modal:    1000;
+  --z-toast:    1100;
+  --z-cursor:   9999;
 
   /* Fonts */
   --font-display: var(--font-syne), sans-serif;
@@ -50,7 +95,7 @@
   --font-label:   var(--font-manrope), sans-serif;
 }
 
-/* ─── Reset & Base ─── */
+/* ─── 2. Reset & Base ─── */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -58,36 +103,36 @@
 }
 
 html {
-  scroll-behavior: auto; /* Lenis handles this */
+  scroll-behavior: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: var(--void);
-  color: var(--muted-nebula);
+  background-color: var(--bg-primary);
+  color: var(--text-body);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: var(--text-base);
   line-height: 1.7;
   overflow-x: hidden;
-  cursor: none; /* Custom cursor replaces default */
+  cursor: none;
 }
 
-/* ─── Typography ─── */
+/* ─── 3. Typography ─── */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  color: var(--pure-signal);
+  color: var(--text-primary);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-h1 { font-size: clamp(48px, 7vw, 92px); font-weight: 700; }
-h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 700; }
-h3 { font-size: clamp(24px, 3vw, 36px); font-weight: 600; }
-h4 { font-size: clamp(18px, 2vw, 24px); font-weight: 600; }
+h1 { font-size: clamp(var(--text-3xl), 7vw, var(--text-5xl)); font-weight: 700; }
+h2 { font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl)); font-weight: 700; }
+h3 { font-size: clamp(var(--text-xl), 3vw, var(--text-2xl)); font-weight: 600; }
+h4 { font-size: clamp(var(--text-lg), 2vw, var(--text-xl)); font-weight: 600; }
 
-p { color: var(--muted-nebula); line-height: 1.75; }
+p { color: var(--text-body); line-height: 1.75; }
 
 a {
   color: inherit;
@@ -95,13 +140,12 @@ a {
   cursor: none;
 }
 
-/* ─── Selection ─── */
+/* ─── 4. Selection & Scrollbar ─── */
 ::selection {
   background: rgba(0, 217, 255, 0.2);
   color: var(--pure-signal);
 }
 
-/* ─── Scrollbar ─── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--void); }
 ::-webkit-scrollbar-thumb {
@@ -110,7 +154,7 @@ a {
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--plasma-cyan); }
 
-/* ─── Gradient text utility ─── */
+/* ─── 5. Utility Classes ─── */
 .gradient-text {
   background: linear-gradient(135deg, #00D9FF, #7B2FFF, #B060FF);
   -webkit-background-clip: text;
@@ -118,7 +162,14 @@ a {
   background-clip: text;
 }
 
-/* ─── Animated gradient border (Von Restorff — primary CTA only) ─── */
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #00D9FF, #00FFB2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient border — Von Restorff primary CTA */
 @property --border-angle {
   syntax: '<angle>';
   inherits: false;
@@ -138,29 +189,26 @@ a {
   animation: rotate-border 3s linear infinite;
 }
 
-/* ─── Dot grid texture ─── */
+/* Dot grid texture */
 .dot-grid {
   background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
-/* ─── Section spacing ─── */
-.section { padding: var(--s9) 0; }
-.section-sm { padding: var(--s7) 0; }
+/* Section spacing */
+.section { padding: var(--s-9) 0; }
+.section-sm { padding: var(--s-7) 0; }
+.section-lg { padding: var(--s-10) 0; }
 .container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 var(--s4);
-}
-@media (max-width: 768px) {
-  .container { padding: 0 var(--s3); }
-  .section { padding: var(--s7) 0; }
+  padding: 0 var(--s-4);
 }
 
-/* ─── Card base ─── */
+/* Card base */
 .card {
-  background: var(--quantum-slate);
-  border: var(--border-card);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -169,22 +217,48 @@ a {
   box-shadow: var(--glow-cyan);
 }
 
-/* ─── Lenis smooth scroll ─── */
-html.lenis, html.lenis body {
-  height: auto;
-  position: relative;
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--deep-space);
+  border: 1px solid var(--border-card);
+  color: var(--ghost-text);
 }
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+.badge-cyan {
+  background: rgba(0,217,255,0.08);
+  border-color: rgba(0,217,255,0.3);
+  color: var(--plasma-cyan);
 }
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
+.badge-green {
+  background: rgba(0,255,178,0.08);
+  border-color: rgba(0,255,178,0.3);
+  color: var(--signal-green);
 }
 
-/* ─── Noise texture overlay ─── */
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-card);
+  margin: 0;
+}
+
+/* Glass effect */
+.glass {
+  backdrop-filter: blur(20px);
+  background: rgba(14,14,28,0.8);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Noise overlay */
 .noise::after {
   content: '';
   position: fixed;
@@ -197,14 +271,14 @@ html.lenis, html.lenis body {
   background-size: 128px 128px;
 }
 
-/* ─── Focus visible ─── */
+/* Focus visible */
 :focus-visible {
   outline: 2px solid var(--plasma-cyan);
   outline-offset: 3px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
 }
 
-/* ─── Reduced motion ─── */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -212,7 +286,16 @@ html.lenis, html.lenis body {
   }
 }
 
-/* Glitch animation — hero word swap only */
+/* ─── 6. Lenis Smooth Scroll ─── */
+html.lenis, html.lenis body {
+  height: auto;
+  position: relative;
+}
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ─── 7. Animations ─── */
 @keyframes glitch-clip-1 {
   0%   { clip-path: inset(20% 0 60% 0); transform: translateX(-3px); }
   50%  { clip-path: inset(50% 0 20% 0); transform: translateX(3px); }
@@ -240,4 +323,30 @@ html.lenis, html.lenis body {
 .glitch-active::after {
   animation: glitch-clip-2 0.15s steps(1) 1;
   color: #7B2FFF;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 16px rgba(0,217,255,0.2); }
+  50% { box-shadow: 0 0 32px rgba(0,217,255,0.4); }
+}
+
+/* ─── 8. Responsive ─── */
+@media (max-width: 768px) {
+  .container { padding: 0 var(--s-3); }
+  .section { padding: var(--s-7) 0; }
+  .section-lg { padding: var(--s-9) 0; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 var(--s-2); }
+}
+
+/* ─── 9. Cursor helpers ─── */
+@media (hover: none) {
+  body { cursor: auto; }
+  a, button { cursor: pointer; }
 }

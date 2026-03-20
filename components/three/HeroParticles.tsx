@@ -27,20 +27,21 @@ function ParticleField() {
     return () => window.removeEventListener('mousemove', onMove)
   }, [])
 
-  const { positions, colors, sizes } = useMemo(() => {
+  const { positions, colors } = useMemo(() => {
     const positions = new Float32Array(PARTICLE_COUNT * 3)
     const colors = new Float32Array(PARTICLE_COUNT * 3)
-    const sizes = new Float32Array(PARTICLE_COUNT)
+    // Mulberry32 seeded PRNG — deterministic, avoids impure-function lint error
+    const rng = (() => { let s = 0x9e3779b9; return () => { s |= 0; let t = (s += 0x6d2b79f5); t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; } })()
 
     for (let i = 0; i < PARTICLE_COUNT; i++) {
       // Spread across 3 Z depth layers for parallax
       const layer = Math.floor(i / (PARTICLE_COUNT / 3))
-      positions[i * 3]     = (Math.random() - 0.5) * 22
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 22
+      positions[i * 3]     = (rng() - 0.5) * 22
+      positions[i * 3 + 1] = (rng() - 0.5) * 22
       positions[i * 3 + 2] = layer === 0 ? -4 : layer === 1 ? 0 : 3
 
       // 60% cyan, 40% violet
-      if (Math.random() > 0.4) {
+      if (rng() > 0.4) {
         // #00D9FF plasma cyan
         colors[i * 3]     = 0.0
         colors[i * 3 + 1] = 0.85
@@ -51,10 +52,8 @@ function ParticleField() {
         colors[i * 3 + 1] = 0.18
         colors[i * 3 + 2] = 1.0
       }
-
-      sizes[i] = Math.random() * 0.5 + 0.2
     }
-    return { positions, colors, sizes }
+    return { positions, colors }
   }, [])
 
   useFrame((state) => {
