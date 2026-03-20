@@ -24,7 +24,7 @@ const lineVariant = {
     opacity: 1,
     transition: {
       duration: 0.75,
-      ease: [0.76, 0, 0.24, 1] as any,
+      ease: [0.76, 0, 0.24, 1] as const,
       delay: 0.3 + i * 0.12,
     },
   }),
@@ -38,7 +38,7 @@ const fadeUpVariant = {
     filter: 'blur(0px)',
     transition: {
       duration: 0.6,
-      ease: [0.25, 0.1, 0.25, 1] as any,
+      ease: [0.25, 0.1, 0.25, 1] as const,
       delay: 0.7 + i * 0.1,
     },
   }),
@@ -183,7 +183,7 @@ export default function Hero() {
                     initial={{ y: 40, opacity: 0, filter: 'blur(8px)' }}
                     animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
                     exit={{ y: -40, opacity: 0, filter: 'blur(8px)' }}
-                    transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
+                    transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] as const }}
                     style={{
                       display: 'inline-block',
                       background: 'linear-gradient(135deg, #00D9FF, #7B2FFF)',
