@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useMemo, useEffect } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
 const PARTICLE_COUNT = typeof window !== 'undefined' && window.innerWidth < 768 ? 600 : 2000
@@ -9,7 +9,6 @@ const PARTICLE_COUNT = typeof window !== 'undefined' && window.innerWidth < 768 
 function ParticleField() {
   const meshRef = useRef<THREE.Points>(null)
   const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 })
-  const { viewport } = useThree()
 
   useEffect(() => {
     const onMove = (e: MouseEvent) => {

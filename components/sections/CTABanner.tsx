@@ -29,7 +29,10 @@ export default function CTABanner() {
         className="dot-grid"
         style={{
           position: 'absolute',
-          inset: '-10%',
+          top: '-10%',
+          left: '-10%',
+          right: '-10%',
+          bottom: '-10%',
           opacity: 0.5,
           pointerEvents: 'none',
           y: bgY,

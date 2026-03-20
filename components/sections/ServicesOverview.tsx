@@ -1,7 +1,7 @@
 // components/sections/ServicesOverview.tsx
 'use client'
 
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
@@ -40,7 +40,6 @@ function ServiceCard({ cluster, index }: {
   cluster: typeof SERVICE_CLUSTERS[number]
   index: number
 }) {
-  const cardRef = useRef<HTMLDivElement>(null)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const [glare, setGlare] = useState({ x: 50, y: 50 })
   const [hovered, setHovered] = useState(false)
@@ -68,7 +67,6 @@ function ServiceCard({ cluster, index }: {
     >
       <Link href={cluster.href}>
         <div
-          ref={cardRef}
           onMouseMove={onMouseMove}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={onMouseLeave}
@@ -82,7 +80,9 @@ function ServiceCard({ cluster, index }: {
             transition: hovered
               ? 'border-color 0.2s ease, box-shadow 0.2s ease'
               : 'border-color 0.3s ease, box-shadow 0.3s ease, transform 0.5s ease',
-            boxShadow: hovered ? 'var(--glow-cyan)' : 'none',
+            boxShadow: hovered
+              ? '0 0 24px rgba(0,217,255,0.18), 0 0 48px rgba(0,217,255,0.06)'
+              : 'none',
             position: 'relative',
             overflow: 'hidden',
             willChange: 'transform',

@@ -4,6 +4,7 @@ import { syne, dmSans, ibmPlexMono, manrope } from '@/lib/fonts'
 import { SITE } from '@/constants'
 import Nav from '@/components/layout/Nav'
 import CustomCursor from '@/components/ui/CustomCursor'
+import ScrollProgress from '@/components/ui/ScrollProgress'
 import LenisProvider from '@/components/layout/LenisProvider'
 import './globals.css'
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="noise">
         <LenisProvider>
+          <ScrollProgress />
           <CustomCursor />
           <Nav />
           <main>{children}</main>

@@ -4,6 +4,7 @@
 import { forwardRef } from 'react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
+import MagneticButton from './MagneticButton'
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 type ButtonSize = 'sm' | 'md' | 'lg'
@@ -14,6 +15,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   href?: string
   external?: boolean
   fullWidth?: boolean
+  magnetic?: boolean
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -28,6 +30,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
   href,
   external,
   fullWidth,
+  magnetic = true,
   className,
   children,
   ...props
@@ -35,7 +38,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
   const base = cn(
     'inline-flex items-center justify-center gap-2 rounded-xl font-medium',
     'transition-all duration-200 ease-out cursor-none',
-    'min-h-[48px] select-none', // Fitts's Law
+    'min-h-[48px] select-none',
     sizeClasses[size],
     fullWidth && 'w-full',
     className
@@ -44,65 +47,81 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
   const styles: Record<ButtonVariant, React.CSSProperties> = {
     primary: {
       background: 'transparent',
-      color: 'var(--pure-signal)',
+      color: '#F0F0FA',
       fontFamily: 'var(--font-label)',
       letterSpacing: '0.04em',
     },
     secondary: {
       background: 'transparent',
-      border: '1px solid var(--dark-matter)',
-      color: 'var(--pure-signal)',
+      border: '1px solid #252540',
+      color: '#F0F0FA',
       fontFamily: 'var(--font-label)',
       letterSpacing: '0.04em',
     },
     ghost: {
       background: 'transparent',
       border: 'none',
-      color: 'var(--muted-nebula)',
+      color: '#9090B8',
       fontFamily: 'var(--font-body)',
     },
   }
 
-  const content = (
-    <span style={{ display: 'inherit', alignItems: 'inherit', gap: 'inherit' }}>
-      {children}
-    </span>
-  )
-
-  if (href) {
-    return (
-      <Link
-        href={href}
-        target={external ? '_blank' : undefined}
-        rel={external ? 'noopener noreferrer' : undefined}
-        className={cn(
-          base,
-          variant === 'primary' && 'gradient-border',
-          variant === 'secondary' && 'hover:border-[var(--plasma-cyan)] hover:text-[var(--plasma-cyan)] hover:shadow-[var(--glow-cyan)]',
-          variant === 'ghost' && 'hover:text-[var(--pure-signal)]',
-        )}
-        style={styles[variant]}
-      >
-        {content}
-      </Link>
-    )
-  }
-
-  return (
+  const element = href ? (
+    <Link
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      className={cn(
+        base,
+        variant === 'primary' && 'gradient-border',
+        variant === 'secondary' && 'hover:border-[rgba(0,217,255,0.6)] hover:text-[#00D9FF]',
+        variant === 'ghost' && 'hover:text-[#F0F0FA]',
+      )}
+      style={{
+        ...styles[variant],
+        ...(variant === 'secondary' ? {
+          transition: 'border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease',
+        } : {}),
+      }}
+      onMouseEnter={e => {
+        if (variant === 'secondary') {
+          (e.currentTarget as HTMLElement).style.boxShadow = '0 0 20px rgba(0,217,255,0.15)'
+        }
+      }}
+      onMouseLeave={e => {
+        if (variant === 'secondary') {
+          (e.currentTarget as HTMLElement).style.boxShadow = 'none'
+        }
+      }}
+    >
+      <span style={{ display: 'inherit', alignItems: 'inherit', gap: 'inherit' }}>
+        {children}
+      </span>
+    </Link>
+  ) : (
     <button
       ref={ref}
       className={cn(
         base,
         variant === 'primary' && 'gradient-border',
-        variant === 'secondary' && 'hover:border-[var(--plasma-cyan)] hover:text-[var(--plasma-cyan)]',
-        variant === 'ghost' && 'hover:text-[var(--pure-signal)]',
+        variant === 'secondary' && 'hover:border-[rgba(0,217,255,0.6)] hover:text-[#00D9FF]',
+        variant === 'ghost' && 'hover:text-[#F0F0FA]',
       )}
       style={styles[variant]}
       {...props}
     >
-      {content}
+      <span style={{ display: 'inherit', alignItems: 'inherit', gap: 'inherit' }}>
+        {children}
+      </span>
     </button>
   )
+
+  // Only apply magnetic to primary variant, not full-width mobile buttons
+  if (variant === 'primary' && magnetic && !fullWidth) {
+    return <MagneticButton strength={0.3} radius={90}>{element}</MagneticButton>
+  }
+
+  return element
 })
 
 Button.displayName = 'Button'
