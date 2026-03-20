@@ -19,7 +19,6 @@ interface ServiceItem {
 interface ServiceDetailProps {
   clusterId: string
   clusterLabel: string
-  icon: React.ReactNode
   headline: string
   subheadline: string
   services: ServiceItem[]

@@ -2,7 +2,7 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
 import Footer from '@/components/layout/Footer'
@@ -100,17 +100,27 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
           +
         </motion.span>
       </button>
-      {open && (
-        <p style={{
-          fontSize: 'var(--text-sm)',
-          color: 'var(--text-body)',
-          lineHeight: 1.75,
-          paddingBottom: 'var(--s-4)',
-          maxWidth: '640px',
-        }}>
-          {a}
-        </p>
-      )}
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+            style={{ overflow: 'hidden' }}
+          >
+            <p style={{
+              fontSize: 'var(--text-sm)',
+              color: 'var(--text-body)',
+              lineHeight: 1.75,
+              paddingBottom: 'var(--s-4)',
+              maxWidth: '640px',
+            }}>
+              {a}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   )
 }

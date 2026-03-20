@@ -93,6 +93,12 @@
   --font-body:    var(--font-dm-sans), sans-serif;
   --font-mono:    var(--font-ibm-mono), monospace;
   --font-label:   var(--font-manrope), sans-serif;
+
+  /* Legacy spacing aliases (backward compat with old token names) */
+  --s1: var(--s-1);  --s2: var(--s-2);  --s3: var(--s-3);
+  --s4: var(--s-4);  --s5: var(--s-5);  --s6: var(--s-6);
+  --s7: var(--s-7);  --s8: var(--s-8);  --s9: var(--s-9);
+  --s10: var(--s-10);
 }
 
 /* ─── 2. Reset & Base ─── */

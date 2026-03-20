@@ -35,7 +35,6 @@ export default function ProductPage() {
       <ServiceDetail
         clusterId="product"
         clusterLabel="Product"
-        icon={<div />}
         headline="Build what users love."
         subheadline="From landing pages to full-stack SaaS products — we architect, design, and ship digital products that perform. Every project is built for your users first, scale second."
         services={SERVICES}

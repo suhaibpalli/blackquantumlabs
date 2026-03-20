@@ -34,7 +34,6 @@ export default function IntelligencePage() {
       <ServiceDetail
         clusterId="intelligence"
         clusterLabel="Intelligence"
-        icon={<div />}
         headline="Automate the impossible."
         subheadline="AI isn't magic — it's infrastructure. We design and build AI systems that integrate seamlessly into your products and workflows. From chatbots to full automation pipelines."
         services={SERVICES}

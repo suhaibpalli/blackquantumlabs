@@ -60,7 +60,8 @@ export default function NotFound() {
             lineHeight: 1,
             marginBottom: 'var(--s-4)',
           }}>
-            Lost in{'\n'}
+            Lost in
+            <br />
             <span className="gradient-text">the void.</span>
           </h1>
 

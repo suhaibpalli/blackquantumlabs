@@ -33,7 +33,6 @@ export default function DesignPage() {
       <ServiceDetail
         clusterId="design"
         clusterLabel="Design"
-        icon={<div />}
         headline="Make it unforgettable."
         subheadline="Design isn't decoration — it's how your product communicates. We create interfaces that are clear, intuitive, and distinctly yours. From brand identity to full design systems."
         services={SERVICES}

@@ -64,65 +64,6 @@ export function useScrolled(threshold = 100) {
   return scrolled
 }
 
-export function useCountUp(target: number, duration = 1200, trigger = false) {
-  const [count, setCount] = useState(0)
-  const rafRef = useRef<number>(0)
-
-  useEffect(() => {
-    if (!trigger) return
-    const startTime = performance.now()
-
-    const tick = (now: number) => {
-      const elapsed = now - startTime
-      const progress = Math.min(elapsed / duration, 1)
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setCount(Math.round(eased * target))
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(tick)
-      }
-    }
-
-    rafRef.current = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(rafRef.current)
-  }, [target, duration, trigger])
-
-  return count
-}
-
-export function useScrollytelling(steps: number) {
-  const containerRef = useRef<HTMLElement>(null)
-  const [activeStep, setActiveStep] = useState(0)
-
-  useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
-
-    const stepEls = container.querySelectorAll('[data-step]')
-    const observers: IntersectionObserver[] = []
-
-    stepEls.forEach((el, index) => {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveStep(index)
-          }
-        },
-        {
-          root: null,
-          rootMargin: '-35% 0px -35% 0px',
-          threshold: 0,
-        }
-      )
-      observer.observe(el)
-      observers.push(observer)
-    })
-
-    return () => observers.forEach(o => o.disconnect())
-  }, [steps])
-
-  return { containerRef, activeStep }
-}
-
 export function useMediaQuery(query: string) {
   const getMatches = (q: string) => {
     if (typeof window === 'undefined') return false

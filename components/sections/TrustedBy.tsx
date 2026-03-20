@@ -4,58 +4,14 @@
 import { motion } from 'framer-motion'
 import { fadeUpVariant, staggerContainer, viewportOnce } from '@/lib/motion'
 
-const CLIENTS = [
-  { name: 'TechVentures', sector: 'SaaS' },
-  { name: 'Nexus Digital', sector: 'Agency' },
-  { name: 'Apex Labs', sector: 'AI / ML' },
-  { name: 'Stellarify', sector: 'EdTech' },
-  { name: 'Buildright Co.', sector: 'DevTools' },
-  { name: 'Orbit Systems', sector: 'FinTech' },
+const INDUSTRIES = [
+  { name: 'SaaS & Startups' },
+  { name: 'E-commerce' },
+  { name: 'AI & Automation' },
+  { name: 'EdTech' },
+  { name: 'FinTech' },
+  { name: 'Developer Tools' },
 ]
-
-function ClientLogo({ name, sector, index }: { name: string; sector: string; index: number }) {
-  return (
-    <motion.div
-      variants={fadeUpVariant}
-      custom={index}
-      initial="initial"
-      whileInView="enter"
-      viewport={viewportOnce}
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '4px',
-        padding: 'var(--s-3) var(--s-4)',
-        opacity: 0.5,
-        transition: 'opacity 0.2s ease',
-        cursor: 'default',
-      }}
-      whileHover={{ opacity: 1 }}
-      aria-label={`${name} — ${sector}`}
-    >
-      <span style={{
-        fontFamily: 'var(--font-display)',
-        fontSize: 'var(--text-lg)',
-        fontWeight: 700,
-        color: 'var(--star-white)',
-        letterSpacing: '-0.02em',
-        whiteSpace: 'nowrap',
-      }}>
-        {name}
-      </span>
-      <span style={{
-        fontFamily: 'var(--font-mono)',
-        fontSize: '10px',
-        color: 'var(--ghost-text)',
-        letterSpacing: '0.06em',
-        textTransform: 'uppercase',
-      }}>
-        {sector}
-      </span>
-    </motion.div>
-  )
-}
 
 export default function TrustedBy() {
   return (
@@ -86,7 +42,7 @@ export default function TrustedBy() {
               marginBottom: 'var(--s-4)',
             }}
           >
-            Trusted by founders and teams building what&apos;s next
+            Industries we build for
           </motion.p>
         </motion.div>
 
@@ -97,8 +53,32 @@ export default function TrustedBy() {
           alignItems: 'center',
           gap: 'var(--s-2)',
         }}>
-          {CLIENTS.map((client, i) => (
-            <ClientLogo key={client.name} {...client} index={i} />
+          {INDUSTRIES.map((industry, i) => (
+            <motion.div
+              key={industry.name}
+              variants={fadeUpVariant}
+              custom={i}
+              initial="initial"
+              whileInView="enter"
+              viewport={viewportOnce}
+              style={{
+                padding: 'var(--s-2) var(--s-4)',
+                opacity: 0.5,
+                transition: 'opacity 0.2s ease',
+              }}
+              whileHover={{ opacity: 1 }}
+            >
+              <span style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'var(--text-lg)',
+                fontWeight: 700,
+                color: 'var(--star-white)',
+                letterSpacing: '-0.02em',
+                whiteSpace: 'nowrap',
+              }}>
+                {industry.name}
+              </span>
+            </motion.div>
           ))}
         </div>
       </div>

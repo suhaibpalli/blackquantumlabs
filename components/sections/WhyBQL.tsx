@@ -1,8 +1,9 @@
 // components/sections/WhyBQL.tsx
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState } from 'react'
 import { motion, useInView } from 'framer-motion'
+import AnimatedCounter from '@/components/ui/AnimatedCounter'
 import SectionLabel from '@/components/ui/SectionLabel'
 import { WHY_BQL } from '@/constants'
 import { fadeUpVariant, staggerContainer, viewportOnce } from '@/lib/motion'
@@ -16,35 +17,6 @@ function StatCard({ stat, label, description, index }: {
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const [glare, setGlare] = useState({ x: 50, y: 50 })
   const [hovered, setHovered] = useState(false)
-
-  const [displayed, setDisplayed] = useState('0')
-  const cardRef = useRef<HTMLDivElement>(null)
-  const isInView = useInView(cardRef, { once: true, amount: 0.5 })
-
-  useEffect(() => {
-    if (!isInView) return
-    // Only animate purely numeric stats
-    const numericValue = parseFloat(stat.replace(/[^0-9.]/g, ''))
-    if (isNaN(numericValue)) {
-      requestAnimationFrame(() => setDisplayed(stat))
-      return
-    }
-
-    const suffix = stat.replace(/[0-9.]/g, '') // extracts 'hr', '×', etc.
-    const duration = 1200
-    const startTime = performance.now()
-
-    const tick = (now: number) => {
-      const elapsed = now - startTime
-      const progress = Math.min(elapsed / duration, 1)
-      const eased = 1 - Math.pow(1 - progress, 3) // ease-out-cubic
-      const current = Math.round(eased * numericValue)
-      setDisplayed(`${current}${suffix}`)
-      if (progress < 1) requestAnimationFrame(tick)
-      else setDisplayed(stat)
-    }
-    requestAnimationFrame(tick)
-  }, [isInView, stat])
 
   const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -68,7 +40,6 @@ function StatCard({ stat, label, description, index }: {
       viewport={viewportOnce}
     >
       <div
-        ref={cardRef}
         onMouseMove={onMouseMove}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={onMouseLeave}
@@ -84,7 +55,7 @@ function StatCard({ stat, label, description, index }: {
           boxShadow: hovered
             ? '0 0 24px rgba(0,217,255,0.18), 0 0 48px rgba(0,217,255,0.06)'
             : 'none',
-          position: 'relative',
+          position: 'relative' as const,
           overflow: 'hidden',
           willChange: 'transform',
           cursor: 'none',
@@ -113,7 +84,13 @@ function StatCard({ stat, label, description, index }: {
           marginBottom: '12px',
           letterSpacing: '-0.03em',
         }}>
-          {displayed}
+          {/^\d/.test(stat) ? (
+            <AnimatedCounter
+              value={parseFloat(stat.replace(/[^0-9.]/g, ''))}
+              suffix={stat.replace(/[0-9.]/g, '')}
+              duration={1200}
+            />
+          ) : stat}
         </div>
         <div style={{
           fontFamily: 'var(--font-display)',

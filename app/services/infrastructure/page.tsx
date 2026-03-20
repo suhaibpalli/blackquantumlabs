@@ -34,7 +34,6 @@ export default function InfrastructurePage() {
       <ServiceDetail
         clusterId="infrastructure"
         clusterLabel="Infrastructure"
-        icon={<div />}
         headline="Ship fast. Stay stable."
         subheadline="The best code means nothing without solid infrastructure. We set up, optimize, and maintain the systems that keep your product running — so you can focus on building."
         services={SERVICES}
