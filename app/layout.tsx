@@ -4,6 +4,7 @@ import { syne, dmSans, ibmPlexMono, manrope } from '@/lib/fonts'
 import { SITE } from '@/constants'
 import Nav from '@/components/layout/Nav'
 import CustomCursor from '@/components/ui/CustomCursor'
+import LenisProvider from '@/components/layout/LenisProvider'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -27,9 +28,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body className="noise">
-        <CustomCursor />
-        <Nav />
-        <main>{children}</main>
+        <LenisProvider>
+          <CustomCursor />
+          <Nav />
+          <main>{children}</main>
+        </LenisProvider>
       </body>
     </html>
   )

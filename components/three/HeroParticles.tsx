@@ -1,0 +1,105 @@
+'use client'
+
+import { useRef, useMemo, useEffect } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import * as THREE from 'three'
+
+const PARTICLE_COUNT = typeof window !== 'undefined' && window.innerWidth < 768 ? 600 : 2000
+
+function ParticleField() {
+  const meshRef = useRef<THREE.Points>(null)
+  const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 })
+  const { viewport } = useThree()
+
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      mouse.current.targetX = (e.clientX / window.innerWidth - 0.5) * 2
+      mouse.current.targetY = -(e.clientY / window.innerHeight - 0.5) * 2
+    }
+    window.addEventListener('mousemove', onMove, { passive: true })
+    return () => window.removeEventListener('mousemove', onMove)
+  }, [])
+
+  const { positions, colors, sizes } = useMemo(() => {
+    const positions = new Float32Array(PARTICLE_COUNT * 3)
+    const colors = new Float32Array(PARTICLE_COUNT * 3)
+    const sizes = new Float32Array(PARTICLE_COUNT)
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      // Spread across 3 Z depth layers for parallax
+      const layer = Math.floor(i / (PARTICLE_COUNT / 3))
+      positions[i * 3]     = (Math.random() - 0.5) * 22
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 22
+      positions[i * 3 + 2] = layer === 0 ? -4 : layer === 1 ? 0 : 3
+
+      // 60% cyan, 40% violet
+      if (Math.random() > 0.4) {
+        // #00D9FF plasma cyan
+        colors[i * 3]     = 0.0
+        colors[i * 3 + 1] = 0.85
+        colors[i * 3 + 2] = 1.0
+      } else {
+        // #7B2FFF quantum violet
+        colors[i * 3]     = 0.48
+        colors[i * 3 + 1] = 0.18
+        colors[i * 3 + 2] = 1.0
+      }
+
+      sizes[i] = Math.random() * 0.5 + 0.2
+    }
+    return { positions, colors, sizes }
+  }, [])
+
+  useFrame((state) => {
+    if (!meshRef.current) return
+    const t = state.clock.getElapsedTime()
+
+    // Smooth mouse lerp
+    mouse.current.x += (mouse.current.targetX - mouse.current.x) * 0.04
+    mouse.current.y += (mouse.current.targetY - mouse.current.y) * 0.04
+
+    // Gentle drift + mouse parallax
+    meshRef.current.rotation.y = t * 0.015 + mouse.current.x * 0.08
+    meshRef.current.rotation.x = Math.sin(t * 0.008) * 0.04 + mouse.current.y * 0.06
+  })
+
+  return (
+    <points ref={meshRef}>
+      <bufferGeometry>
+        <bufferAttribute
+          attach="attributes-position"
+          args={[positions, 3]}
+        />
+        <bufferAttribute
+          attach="attributes-color"
+          args={[colors, 3]}
+        />
+      </bufferGeometry>
+      <pointsMaterial
+        vertexColors
+        transparent
+        opacity={0.55}
+        sizeAttenuation
+        size={0.045}
+        depthWrite={false}
+      />
+    </points>
+  )
+}
+
+export default function HeroParticles() {
+  return (
+    <div
+      aria-hidden="true"
+      style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none' }}
+    >
+      <Canvas
+        camera={{ position: [0, 0, 6], fov: 70 }}
+        gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}
+        dpr={[1, 1.5]}
+      >
+        <ParticleField />
+      </Canvas>
+    </div>
+  )
+}

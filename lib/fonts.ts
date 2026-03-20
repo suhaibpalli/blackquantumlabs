@@ -17,7 +17,7 @@ export const dmSans = DM_Sans({
 
 export const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--font-ibm-mono',
   display: 'swap',
   weight: ['400', '500'],
 })
