@@ -20,11 +20,6 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
 
     globalLenis = lenis
 
-    // Bridge Lenis → Framer Motion useScroll()
-    lenis.on('scroll', () => {
-      window.dispatchEvent(new Event('scroll'))
-    })
-
     let rafId: number
     function raf(time: number) {
       lenis.raf(time)

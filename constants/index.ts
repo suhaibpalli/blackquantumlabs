@@ -28,7 +28,7 @@ export const SERVICE_CLUSTERS = [
         label: 'Product',
         headline: 'Build what users love',
         services: ['Web Design & Development', 'Mobile App Development', 'SaaS & Web Apps', 'CMS & E-commerce'],
-        href: '/services#product',
+        href: '/services/product',
         startingFrom: '$499',
     },
     {
@@ -37,7 +37,7 @@ export const SERVICE_CLUSTERS = [
         label: 'Design',
         headline: 'Make it unforgettable',
         services: ['UI/UX Design', 'Branding & Identity', 'Design Systems', 'Prototyping'],
-        href: '/services#design',
+        href: '/services/design',
         startingFrom: '$299',
     },
     {
@@ -46,7 +46,7 @@ export const SERVICE_CLUSTERS = [
         label: 'Intelligence',
         headline: 'Automate the impossible',
         services: ['AI Integration', 'Automation Workflows', 'Chatbots & Agents', 'API Development'],
-        href: '/services#intelligence',
+        href: '/services/intelligence',
         startingFrom: '$499',
     },
     {
@@ -55,7 +55,7 @@ export const SERVICE_CLUSTERS = [
         label: 'Infrastructure',
         headline: 'Ship fast, stay stable',
         services: ['DevOps & Cloud Setup', 'Performance Optimization', 'Maintenance Retainers', 'Security Audits'],
-        href: '/services#infrastructure',
+        href: '/services/infrastructure',
         startingFrom: '$299',
     },
 ]

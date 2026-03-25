@@ -2,6 +2,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
@@ -251,7 +252,7 @@ export default function ServicesPage() {
             style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}
           >
             {SERVICE_CLUSTERS.map(c => (
-              <a key={c.id} href={`#${c.id}`} style={{
+              <Link key={c.id} href={c.href} style={{
                 fontFamily: 'var(--font-label)',
                 fontSize: '11px',
                 fontWeight: 600,
@@ -264,7 +265,7 @@ export default function ServicesPage() {
                 transition: 'all 0.2s',
               }}>
                 {c.label}
-              </a>
+              </Link>
             ))}
           </motion.div>
         </div>
@@ -315,6 +316,27 @@ export default function ServicesPage() {
                 </motion.div>
               ))}
             </div>
+
+            <motion.div
+              variants={fadeUpVariant}
+              custom={5}
+              initial="initial"
+              whileInView="enter"
+              viewport={viewportOnce}
+              style={{ marginTop: 'var(--s-4)', textAlign: 'right' }}
+            >
+              <Link href={cluster.href} style={{
+                fontFamily: 'var(--font-label)',
+                fontSize: '12px',
+                fontWeight: 600,
+                color: 'var(--plasma-cyan)',
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+                transition: 'opacity 0.2s',
+              }}>
+                Explore {cluster.label} →
+              </Link>
+            </motion.div>
           </div>
         </section>
       ))}
