@@ -43,10 +43,11 @@ export default function Nav() {
           backgroundColor: scrolled ? 'rgba(8,8,16,0.85)' : 'transparent',
           borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : 'none',
           transition: 'all 0.3s ease',
+          overflow: 'hidden',
         }}
       >
         <div
-          className="container"
+          className="container nav-container"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -78,8 +79,12 @@ export default function Nav() {
 
           {/* Desktop Nav */}
           <nav
-            style={{ display: 'flex', alignItems: 'center', gap: '32px' }}
-            className="hidden md:flex"
+            style={{ 
+              display: 'flex', 
+              alignItems: 'center', 
+              gap: '32px',
+            }}
+            className="desktop-nav"
           >
             {NAV_LINKS.map((link) => (
               <Link
@@ -119,7 +124,6 @@ export default function Nav() {
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
-            className="md:hidden"
             style={{
               background: 'none',
               border: 'none',
@@ -129,6 +133,7 @@ export default function Nav() {
               gap: '5px',
               padding: '8px',
             }}
+            className="mobile-hamburger"
           >
             {[0, 1, 2].map((i) => (
               <motion.span
@@ -221,6 +226,27 @@ export default function Nav() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <style>{`
+        .desktop-nav { display: flex; }
+        .mobile-hamburger { display: none; }
+        
+        @media (max-width: 767px) {
+          .desktop-nav { display: none !important; }
+          .mobile-hamburger { display: flex !important; }
+          .nav-container { 
+            padding-left: 16px !important; 
+            padding-right: 16px !important; 
+            max-width: 100vw !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+          }
+        }
+        .nav-container {
+          box-sizing: border-box;
+        }
+      `}</style>
     </>
   )
 }

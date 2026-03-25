@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${syne.variable} ${dmSans.variable} ${ibmPlexMono.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
-      <body className="noise">
+      <body className="noise" style={{ position: 'relative' }}>
         <LenisProvider>
           <ScrollProgress />
           <CustomCursor />

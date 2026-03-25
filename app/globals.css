@@ -209,6 +209,7 @@ a {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 var(--s-4);
+  overflow-x: hidden;
 }
 
 /* Card base */
