@@ -2,7 +2,7 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion } from 'framer-motion'
 import AnimatedCounter from '@/components/ui/AnimatedCounter'
 import SectionLabel from '@/components/ui/SectionLabel'
 import { WHY_BQL } from '@/constants'
@@ -44,8 +44,8 @@ function StatCard({ stat, label, description, index }: {
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={onMouseLeave}
         style={{
-          background: '#16162A',
-          border: hovered ? '1px solid rgba(0,217,255,0.3)' : '1px solid #252540',
+          background: 'var(--quantum-slate)',
+          border: hovered ? '1px solid rgba(0,217,255,0.3)' : '1px solid var(--dark-matter)',
           borderRadius: 'var(--radius-lg)',
           padding: '32px 28px',
           transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
@@ -55,7 +55,7 @@ function StatCard({ stat, label, description, index }: {
           boxShadow: hovered
             ? '0 0 24px rgba(0,217,255,0.18), 0 0 48px rgba(0,217,255,0.06)'
             : 'none',
-          position: 'relative' as const,
+          position: 'relative',
           overflow: 'hidden',
           willChange: 'transform',
           cursor: 'none',
@@ -79,7 +79,7 @@ function StatCard({ stat, label, description, index }: {
           fontFamily: 'var(--font-display)',
           fontSize: 'clamp(36px, 4vw, 52px)',
           fontWeight: 700,
-          color: '#00D9FF',
+          color: 'var(--plasma-cyan)',
           lineHeight: 1,
           marginBottom: '12px',
           letterSpacing: '-0.03em',
@@ -96,12 +96,12 @@ function StatCard({ stat, label, description, index }: {
           fontFamily: 'var(--font-display)',
           fontSize: '16px',
           fontWeight: 600,
-          color: '#F0F0FA',
+          color: 'var(--pure-signal)',
           marginBottom: '8px',
         }}>
           {label}
         </div>
-        <p style={{ fontSize: '14px', lineHeight: 1.6, color: '#9090B8' }}>
+        <p style={{ fontSize: 'var(--text-sm)', lineHeight: 1.6, color: 'var(--muted-nebula)' }}>
           {description}
         </p>
       </div>

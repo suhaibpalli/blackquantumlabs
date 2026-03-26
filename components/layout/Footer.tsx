@@ -9,7 +9,7 @@ export default function Footer() {
     <footer style={{
       background: 'var(--void)',
       borderTop: '1px solid var(--dark-matter)',
-      padding: 'var(--s8) 0 var(--s5)',
+      padding: 'var(--s-8) 0 var(--s-5)',
     }}>
       <div className="container">
         {/* Top row */}

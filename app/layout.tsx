@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { syne, dmSans, ibmPlexMono, manrope } from '@/lib/fonts'
 import { SITE } from '@/constants'
 import Nav from '@/components/layout/Nav'
+import Footer from '@/components/layout/Footer'
 import CustomCursor from '@/components/ui/CustomCursor'
 import ScrollProgress from '@/components/ui/ScrollProgress'
 import ScrollToTop from '@/components/ui/ScrollToTop'
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {children}
             </PageTransition>
           </main>
+          <Footer />
         </LenisProvider>
       </body>
     </html>

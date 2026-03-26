@@ -1,5 +1,4 @@
 import WorkGridSection from '@/components/sections/WorkGridSection'
-import Footer from '@/components/layout/Footer'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -8,10 +7,5 @@ export const metadata: Metadata = {
 }
 
 export default function WorkPage() {
-  return (
-    <>
-      <WorkGridSection />
-      <Footer />
-    </>
-  )
+  return <WorkGridSection />
 }

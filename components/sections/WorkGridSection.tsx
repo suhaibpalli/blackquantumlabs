@@ -41,8 +41,8 @@ function ProjectCard({ project, index }: { project: typeof PLACEHOLDER_PROJECTS[
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={onMouseLeave}
       style={{
-        background: '#0E0E1C',
-        border: hovered ? '1px solid rgba(0,217,255,0.3)' : '1px solid #252540',
+        background: 'var(--deep-space)',
+        border: hovered ? '1px solid rgba(0,217,255,0.3)' : '1px solid var(--dark-matter)',
         borderRadius: 'var(--radius-lg)',
         overflow: 'hidden',
         cursor: isPlaceholder ? 'default' : 'none',
@@ -58,7 +58,7 @@ function ProjectCard({ project, index }: { project: typeof PLACEHOLDER_PROJECTS[
       {/* Image area */}
       <div style={{
         height: '220px',
-        background: '#16162A',
+        background: 'var(--quantum-slate)',
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
@@ -82,61 +82,30 @@ function ProjectCard({ project, index }: { project: typeof PLACEHOLDER_PROJECTS[
           <div style={{
             fontFamily: 'var(--font-mono)',
             fontSize: '11px',
-            color: '#3A3A60',
+            color: 'var(--ghost-text)',
             letterSpacing: '0.08em',
           }}>
             [ image placeholder ]
           </div>
         )}
-
-        {/* Glare */}
-        {hovered && (
-          <div aria-hidden="true" style={{
-            position: 'absolute', inset: 0,
-            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(0,217,255,0.05) 0%, transparent 60%)`,
-            pointerEvents: 'none',
-          }} />
-        )}
       </div>
+
+      {/* Glare overlay */}
+      {hovered && (
+        <div aria-hidden="true" style={{
+          position: 'absolute', inset: 0,
+          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(0,217,255,0.05) 0%, transparent 60%)`,
+          pointerEvents: 'none',
+        }} />
+      )}
 
       {/* Card body */}
       <div style={{ padding: '20px 24px 24px' }}>
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: '8px',
-        }}>
-          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-            {project.tags.slice(0, 3).map(tag => (
-              <span key={tag} style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '10px',
-                color: '#5A5A80',
-                background: '#16162A',
-                border: '1px solid #252540',
-                borderRadius: '4px',
-                padding: '2px 7px',
-                letterSpacing: '0.04em',
-              }}>
-                {tag}
-              </span>
-            ))}
-          </div>
-          <span style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: '11px',
-            color: '#5A5A80',
-          }}>
-            {project.year}
-          </span>
-        </div>
-
         <h3 style={{
           fontFamily: 'var(--font-display)',
           fontSize: '18px',
           fontWeight: 600,
-          color: '#F0F0FA',
+          color: 'var(--pure-signal)',
           marginBottom: '6px',
           letterSpacing: '-0.02em',
         }}>
@@ -145,7 +114,7 @@ function ProjectCard({ project, index }: { project: typeof PLACEHOLDER_PROJECTS[
 
         <p style={{
           fontSize: '13px',
-          color: '#9090B8',
+          color: 'var(--muted-nebula)',
           lineHeight: 1.6,
           marginBottom: '16px',
         }}>
@@ -159,14 +128,14 @@ function ProjectCard({ project, index }: { project: typeof PLACEHOLDER_PROJECTS[
             fontWeight: 600,
             textTransform: 'uppercase',
             letterSpacing: '0.1em',
-            color: '#5A5A80',
+            color: 'var(--ghost-text)',
           }}>
             {project.type}
           </span>
           <motion.span
             animate={{ x: hovered ? 4 : 0, opacity: hovered ? 1 : 0.5 }}
             transition={{ duration: 0.2 }}
-            style={{ color: '#00D9FF', fontSize: '16px' }}
+            style={{ color: 'var(--plasma-cyan)', fontSize: '16px' }}
           >
             ↗
           </motion.span>
@@ -203,7 +172,7 @@ export default function WorkGridSection() {
       {/* Hero */}
       <section style={{
         paddingTop: '140px',
-        paddingBottom: 'var(--s8)',
+        paddingBottom: 'var(--s-8)',
         background: 'var(--void)',
       }}>
         <div className="container">
@@ -251,13 +220,13 @@ export default function WorkGridSection() {
                   letterSpacing: '0.08em',
                   padding: '8px 16px',
                   borderRadius: '100px',
-                  border: activeFilter === filter
+                    border: activeFilter === filter
                     ? '1px solid rgba(0,217,255,0.5)'
-                    : '1px solid #252540',
+                    : '1px solid var(--dark-matter)',
                   background: activeFilter === filter
                     ? 'rgba(0,217,255,0.08)'
                     : 'transparent',
-                  color: activeFilter === filter ? '#00D9FF' : '#9090B8',
+                  color: activeFilter === filter ? 'var(--plasma-cyan)' : 'var(--muted-nebula)',
                   cursor: 'none',
                   transition: 'all 0.2s ease',
                 }}
@@ -270,7 +239,7 @@ export default function WorkGridSection() {
       </section>
 
       {/* Grid */}
-      <section style={{ background: 'var(--void)', paddingBottom: 'var(--s9)' }}>
+      <section style={{ background: 'var(--void)', paddingBottom: 'var(--s-9)' }}>
         <div className="container">
           <div style={{
             display: 'grid',
@@ -288,7 +257,7 @@ export default function WorkGridSection() {
             textAlign: 'center',
             fontFamily: 'var(--font-mono)',
             fontSize: '11px',
-            color: '#5A5A80',
+            color: 'var(--ghost-text)',
             letterSpacing: '0.06em',
             marginBottom: '40px',
           }}>

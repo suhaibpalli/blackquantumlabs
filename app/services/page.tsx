@@ -1,6 +1,5 @@
 // app/services/page.tsx
 import ServicesPage from '@/components/sections/ServicesPage'
-import Footer from '@/components/layout/Footer'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -9,10 +8,5 @@ export const metadata: Metadata = {
 }
 
 export default function Services() {
-  return (
-    <>
-      <ServicesPage />
-      <Footer />
-    </>
-  )
+  return <ServicesPage />
 }

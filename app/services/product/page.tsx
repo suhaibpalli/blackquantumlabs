@@ -1,6 +1,5 @@
 // app/services/product/page.tsx
 import ServiceDetail from '@/components/sections/ServiceDetail'
-import Footer from '@/components/layout/Footer'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -31,17 +30,14 @@ const OTHER_CLUSTERS = [
 
 export default function ProductPage() {
   return (
-    <>
-      <ServiceDetail
-        clusterId="product"
-        clusterLabel="Product"
-        headline="Build what users love."
-        subheadline="From landing pages to full-stack SaaS products — we architect, design, and ship digital products that perform. Every project is built for your users first, scale second."
-        services={SERVICES}
-        faqs={FAQS}
-        otherClusters={OTHER_CLUSTERS}
-      />
-      <Footer />
-    </>
+    <ServiceDetail
+      clusterId="product"
+      clusterLabel="Product"
+      headline="Build what users love."
+      subheadline="From landing pages to full-stack SaaS products — we architect, design, and ship digital products that perform. Every project is built for your users first, scale second."
+      services={SERVICES}
+      faqs={FAQS}
+      otherClusters={OTHER_CLUSTERS}
+    />
   )
 }

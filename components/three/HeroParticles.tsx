@@ -4,11 +4,15 @@ import { useRef, useMemo, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
-const PARTICLE_COUNT = typeof window !== 'undefined' && window.innerWidth < 768 ? 600 : 2000
+const getParticleCount = () => {
+  if (typeof window === 'undefined') return 600
+  return window.innerWidth < 768 ? 600 : 2000
+}
 
+// Suppress noisy THREE.Clock warnings in development
 if (typeof window !== 'undefined') {
   const originalWarn = console.warn
-  console.warn = (...args) => {
+  console.warn = (...args: unknown[]) => {
     if (typeof args[0] === 'string' && args[0].includes('THREE.Clock')) return
     originalWarn(...args)
   }
@@ -28,14 +32,15 @@ function ParticleField() {
   }, [])
 
   const { positions, colors } = useMemo(() => {
-    const positions = new Float32Array(PARTICLE_COUNT * 3)
-    const colors = new Float32Array(PARTICLE_COUNT * 3)
+    const count = getParticleCount()
+    const positions = new Float32Array(count * 3)
+    const colors = new Float32Array(count * 3)
     // Mulberry32 seeded PRNG — deterministic, avoids impure-function lint error
     const rng = (() => { let s = 0x9e3779b9; return () => { s |= 0; let t = (s += 0x6d2b79f5); t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; } })()
 
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
+    for (let i = 0; i < count; i++) {
       // Spread across 3 Z depth layers for parallax
-      const layer = Math.floor(i / (PARTICLE_COUNT / 3))
+      const layer = Math.floor(i / (count / 3))
       positions[i * 3]     = (rng() - 0.5) * 22
       positions[i * 3 + 1] = (rng() - 0.5) * 22
       positions[i * 3 + 2] = layer === 0 ? -4 : layer === 1 ? 0 : 3

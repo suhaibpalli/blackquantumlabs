@@ -47,21 +47,21 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
   const styles: Record<ButtonVariant, React.CSSProperties> = {
     primary: {
       background: 'transparent',
-      color: '#F0F0FA',
+      color: 'var(--pure-signal)',
       fontFamily: 'var(--font-label)',
       letterSpacing: '0.04em',
     },
     secondary: {
       background: 'transparent',
-      border: '1px solid #252540',
-      color: '#F0F0FA',
+      border: '1px solid var(--dark-matter)',
+      color: 'var(--pure-signal)',
       fontFamily: 'var(--font-label)',
       letterSpacing: '0.04em',
     },
     ghost: {
       background: 'transparent',
       border: 'none',
-      color: '#9090B8',
+      color: 'var(--muted-nebula)',
       fontFamily: 'var(--font-body)',
     },
   }
@@ -74,8 +74,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
       className={cn(
         base,
         variant === 'primary' && 'gradient-border',
-        variant === 'secondary' && 'hover:border-[rgba(0,217,255,0.6)] hover:text-[#00D9FF]',
-        variant === 'ghost' && 'hover:text-[#F0F0FA]',
+        variant === 'secondary' && 'hover:border-[rgba(0,217,255,0.6)] hover:text-[var(--plasma-cyan)]',
+        variant === 'ghost' && 'hover:text-[var(--pure-signal)]',
       )}
       style={{
         ...styles[variant],
@@ -85,7 +85,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
       }}
       onMouseEnter={e => {
         if (variant === 'secondary') {
-          (e.currentTarget as HTMLElement).style.boxShadow = '0 0 20px rgba(0,217,255,0.15)'
+          (e.currentTarget as HTMLElement).style.boxShadow = 'var(--glow-cyan)'
         }
       }}
       onMouseLeave={e => {
@@ -104,8 +104,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
       className={cn(
         base,
         variant === 'primary' && 'gradient-border',
-        variant === 'secondary' && 'hover:border-[rgba(0,217,255,0.6)] hover:text-[#00D9FF]',
-        variant === 'ghost' && 'hover:text-[#F0F0FA]',
+        variant === 'secondary' && 'hover:border-[rgba(0,217,255,0.6)] hover:text-[var(--plasma-cyan)]',
+        variant === 'ghost' && 'hover:text-[var(--pure-signal)]',
       )}
       style={styles[variant]}
       {...props}

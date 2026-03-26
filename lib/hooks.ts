@@ -102,3 +102,60 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
 
   return [storedValue, setValue] as const
 }
+
+export function useCountUp(target: number, trigger: boolean, duration = 1500) {
+  const [value, setValue] = useState(0)
+
+  useEffect(() => {
+    if (!trigger) return
+
+    let start: number | null = null
+    let animationFrame: number
+
+    const animate = (timestamp: number) => {
+      if (!start) start = timestamp
+      const progress = Math.min((timestamp - start) / duration, 1)
+      // Ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setValue(Math.round(eased * target))
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate)
+      }
+    }
+
+    animationFrame = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(animationFrame)
+  }, [target, trigger, duration])
+
+  return value
+}
+
+export function useScrollytelling(steps: number, rootMargin = '-30% 0px -30% 0px') {
+  const containerRef = useRef<HTMLElement>(null)
+  const [activeStep, setActiveStep] = useState(0)
+
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
+    const els = Array.from(container.querySelectorAll('[data-step]'))
+
+    const observers = els.map((el, i) => {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setActiveStep(i)
+          }
+        },
+        { rootMargin, threshold: 0 }
+      )
+      observer.observe(el)
+      return observer
+    })
+
+    return () => observers.forEach(o => o.disconnect())
+  }, [steps, rootMargin])
+
+  return { containerRef, activeStep }
+}

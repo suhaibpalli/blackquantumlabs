@@ -1,6 +1,5 @@
 // app/services/intelligence/page.tsx
 import ServiceDetail from '@/components/sections/ServiceDetail'
-import Footer from '@/components/layout/Footer'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -30,17 +29,14 @@ const OTHER_CLUSTERS = [
 
 export default function IntelligencePage() {
   return (
-    <>
-      <ServiceDetail
-        clusterId="intelligence"
-        clusterLabel="Intelligence"
-        headline="Automate the impossible."
-        subheadline="AI isn't magic — it's infrastructure. We design and build AI systems that integrate seamlessly into your products and workflows. From chatbots to full automation pipelines."
-        services={SERVICES}
-        faqs={FAQS}
-        otherClusters={OTHER_CLUSTERS}
-      />
-      <Footer />
-    </>
+    <ServiceDetail
+      clusterId="intelligence"
+      clusterLabel="Intelligence"
+      headline="Automate the impossible."
+      subheadline="AI isn't magic — it's infrastructure. We design and build AI systems that integrate seamlessly into your products and workflows. From chatbots to full automation pipelines."
+      services={SERVICES}
+      faqs={FAQS}
+      otherClusters={OTHER_CLUSTERS}
+    />
   )
 }

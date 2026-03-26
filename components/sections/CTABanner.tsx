@@ -18,7 +18,7 @@ export default function CTABanner() {
       ref={ref}
       style={{
         position: 'relative',
-        padding: 'var(--s10) 0',
+        padding: 'var(--s-10) 0',
         overflow: 'hidden',
         background: 'var(--deep-space)',
       }}

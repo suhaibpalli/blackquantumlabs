@@ -1,6 +1,5 @@
 // app/services/design/page.tsx
 import ServiceDetail from '@/components/sections/ServiceDetail'
-import Footer from '@/components/layout/Footer'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -29,17 +28,14 @@ const OTHER_CLUSTERS = [
 
 export default function DesignPage() {
   return (
-    <>
-      <ServiceDetail
-        clusterId="design"
-        clusterLabel="Design"
-        headline="Make it unforgettable."
-        subheadline="Design isn't decoration — it's how your product communicates. We create interfaces that are clear, intuitive, and distinctly yours. From brand identity to full design systems."
-        services={SERVICES}
-        faqs={FAQS}
-        otherClusters={OTHER_CLUSTERS}
-      />
-      <Footer />
-    </>
+    <ServiceDetail
+      clusterId="design"
+      clusterLabel="Design"
+      headline="Make it unforgettable."
+      subheadline="Design isn't decoration — it's how your product communicates. We create interfaces that are clear, intuitive, and distinctly yours. From brand identity to full design systems."
+      services={SERVICES}
+      faqs={FAQS}
+      otherClusters={OTHER_CLUSTERS}
+    />
   )
 }

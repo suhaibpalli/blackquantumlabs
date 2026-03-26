@@ -78,7 +78,7 @@ function ServiceRow({ service }: { service: typeof FULL_SERVICES['product'][numb
         gap: '16px',
         alignItems: 'center',
         padding: '20px 24px',
-        background: hovered ? '#16162A' : 'transparent',
+        background: hovered ? 'var(--quantum-slate)' : 'transparent',
         border: hovered ? '1px solid rgba(0,217,255,0.2)' : '1px solid transparent',
         borderRadius: 'var(--radius-md)',
         transition: 'all 0.2s ease',
@@ -93,14 +93,14 @@ function ServiceRow({ service }: { service: typeof FULL_SERVICES['product'][numb
           right: '100px',
           fontFamily: 'var(--font-mono)',
           fontSize: '9px',
-          color: '#00FFB2',
+          color: 'var(--signal-green)',
           letterSpacing: '0.1em',
           textTransform: 'uppercase',
           display: 'flex',
           alignItems: 'center',
           gap: '5px',
         }}>
-          <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#00FFB2', display: 'inline-block' }} />
+          <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--signal-green)', display: 'inline-block' }} />
           Popular
         </div>
       )}
@@ -110,7 +110,7 @@ function ServiceRow({ service }: { service: typeof FULL_SERVICES['product'][numb
           fontFamily: 'var(--font-display)',
           fontSize: '16px',
           fontWeight: 600,
-          color: hovered ? '#F0F0FA' : '#DCDCF0',
+          color: hovered ? 'var(--pure-signal)' : 'var(--star-white)',
           marginBottom: '4px',
           transition: 'color 0.2s',
         }}>
@@ -118,7 +118,7 @@ function ServiceRow({ service }: { service: typeof FULL_SERVICES['product'][numb
         </div>
         <div style={{
           fontSize: '13px',
-          color: '#9090B8',
+          color: 'var(--muted-nebula)',
           marginBottom: '8px',
         }}>
           {service.description}
@@ -128,9 +128,9 @@ function ServiceRow({ service }: { service: typeof FULL_SERVICES['product'][numb
             <span key={d} style={{
               fontFamily: 'var(--font-mono)',
               fontSize: '10px',
-              color: '#5A5A80',
-              background: '#0E0E1C',
-              border: '1px solid #252540',
+              color: 'var(--ghost-text)',
+              background: 'var(--deep-space)',
+              border: '1px solid var(--dark-matter)',
               borderRadius: '4px',
               padding: '2px 7px',
             }}>
@@ -145,7 +145,7 @@ function ServiceRow({ service }: { service: typeof FULL_SERVICES['product'][numb
           fontFamily: 'var(--font-mono)',
           fontSize: '14px',
           fontWeight: 500,
-          color: '#00D9FF',
+          color: 'var(--plasma-cyan)',
           whiteSpace: 'nowrap',
         }}>
           From {service.from}
@@ -166,7 +166,7 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       whileInView="enter"
       viewport={viewportOnce}
       style={{
-        borderBottom: '1px solid #252540',
+        borderBottom: '1px solid var(--dark-matter)',
       }}
     >
       <button
@@ -188,7 +188,7 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
           fontFamily: 'var(--font-display)',
           fontSize: '16px',
           fontWeight: 600,
-          color: open ? '#F0F0FA' : '#DCDCF0',
+          color: open ? 'var(--pure-signal)' : 'var(--star-white)',
           transition: 'color 0.2s',
         }}>
           {q}
@@ -196,7 +196,7 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
         <motion.span
           animate={{ rotate: open ? 45 : 0 }}
           transition={{ duration: 0.2 }}
-          style={{ color: '#00D9FF', fontSize: '20px', flexShrink: 0, lineHeight: 1 }}
+          style={{ color: 'var(--plasma-cyan)', fontSize: '20px', flexShrink: 0, lineHeight: 1 }}
         >
           +
         </motion.span>
@@ -211,9 +211,9 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
             transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as const }}
             style={{ overflow: 'hidden' }}
           >
-            <p style={{
+              <p style={{
               fontSize: '14px',
-              color: '#9090B8',
+              color: 'var(--muted-nebula)',
               lineHeight: 1.75,
               paddingBottom: '20px',
               maxWidth: '640px',
@@ -231,7 +231,7 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <section style={{ paddingTop: '140px', paddingBottom: 'var(--s8)', background: 'var(--void)' }}>
+      <section style={{ paddingTop: '140px', paddingBottom: 'var(--s-8)', background: 'var(--void)' }}>
         <div className="container">
           <motion.div variants={fadeUpVariant} custom={0} initial="initial" animate="enter">
             <SectionLabel>Services</SectionLabel>
@@ -258,8 +258,8 @@ export default function ServicesPage() {
                 fontWeight: 600,
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
-                color: '#9090B8',
-                border: '1px solid #252540',
+                color: 'var(--muted-nebula)',
+                border: '1px solid var(--dark-matter)',
                 padding: '8px 16px',
                 borderRadius: '100px',
                 transition: 'all 0.2s',
@@ -298,7 +298,7 @@ export default function ServicesPage() {
             </motion.div>
 
             <div style={{
-              border: '1px solid #252540',
+              border: '1px solid var(--dark-matter)',
               borderRadius: 'var(--radius-lg)',
               overflow: 'hidden',
             }}>
@@ -310,7 +310,7 @@ export default function ServicesPage() {
                   initial="initial"
                   whileInView="enter"
                   viewport={viewportOnce}
-                  style={{ borderBottom: si < (FULL_SERVICES[cluster.id].length - 1) ? '1px solid #252540' : 'none' }}
+                  style={{ borderBottom: si < (FULL_SERVICES[cluster.id].length - 1) ? '1px solid var(--dark-matter)' : 'none' }}
                 >
                   <ServiceRow service={service} />
                 </motion.div>
@@ -366,8 +366,8 @@ export default function ServicesPage() {
       {/* CTA */}
       <section style={{
         background: 'var(--deep-space)',
-        padding: 'var(--s9) 0',
-        borderTop: '1px solid #252540',
+        padding: 'var(--s-9) 0',
+        borderTop: '1px solid var(--dark-matter)',
       }}>
         <div className="container" style={{ textAlign: 'center' }}>
           <motion.h2 variants={fadeUpVariant} custom={0} initial="initial" whileInView="enter" viewport={viewportOnce}

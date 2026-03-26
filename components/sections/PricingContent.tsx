@@ -5,7 +5,6 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
-import Footer from '@/components/layout/Footer'
 import { fadeUpVariant, staggerContainer, viewportOnce } from '@/lib/motion'
 
 const TIERS = [
@@ -379,8 +378,6 @@ export default function PricingContent() {
           </motion.div>
         </div>
       </section>
-
-      <Footer />
     </>
   )
 }

@@ -74,7 +74,7 @@ export default function SocialProofBar() {
           to { transform: translateX(-50%); }
         }
         @media (prefers-reduced-motion: reduce) {
-          [style*="marquee"] { animation: none; }
+          div[style*="marquee"] { animation: none; }
         }
       `}</style>
     </div>

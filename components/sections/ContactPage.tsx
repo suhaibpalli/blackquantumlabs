@@ -17,13 +17,13 @@ const HEARD_OPTIONS = ['Google', 'LinkedIn', 'Twitter / X', 'Upwork / Fiverr', '
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
-  background: '#16162A',
-  border: '1px solid #252540',
+  background: 'var(--quantum-slate)',
+  border: '1px solid var(--dark-matter)',
   borderRadius: 'var(--radius-md)',
   padding: '12px 16px',
   fontFamily: 'var(--font-body)',
-  fontSize: '14px',
-  color: '#F0F0FA',
+  fontSize: 'var(--text-sm)',
+  color: 'var(--pure-signal)',
   outline: 'none',
   transition: 'border-color 0.2s ease',
 }
@@ -34,7 +34,7 @@ const labelStyle: React.CSSProperties = {
   fontWeight: 600,
   textTransform: 'uppercase',
   letterSpacing: '0.1em',
-  color: '#9090B8',
+  color: 'var(--muted-nebula)',
   marginBottom: '8px',
   display: 'block',
 }
@@ -68,7 +68,7 @@ export default function ContactPage() {
 
   const focusStyle = (field: string): React.CSSProperties => ({
     ...inputStyle,
-    borderColor: focused === field ? 'rgba(0,217,255,0.5)' : '#252540',
+    borderColor: focused === field ? 'rgba(0,217,255,0.5)' : 'var(--dark-matter)',
     boxShadow: focused === field ? '0 0 0 3px rgba(0,217,255,0.06)' : 'none',
   })
 
@@ -121,13 +121,12 @@ export default function ContactPage() {
             fontFamily: 'var(--font-display)',
             fontSize: 'clamp(28px, 4vw, 44px)',
             color: '#F0F0FA',
-            marginBottom: '16px',
           }}>
             You&apos;re in the queue.
           </h2>
-          <p style={{ color: '#9090B8', fontSize: '15px', lineHeight: 1.7, marginBottom: '36px' }}>
+          <p style={{ color: 'var(--muted-nebula)', fontSize: '15px', lineHeight: 1.7, marginBottom: '36px' }}>
             We&apos;ve received your message and will respond within{' '}
-            <span style={{ color: '#00D9FF' }}>72 hours</span>.
+            <span style={{ color: 'var(--plasma-cyan)' }}>72 hours</span>.
             Usually much faster.
           </p>
           <Button variant="secondary" href="/" size="lg">
@@ -139,7 +138,7 @@ export default function ContactPage() {
   }
 
   return (
-    <section style={{ paddingTop: '120px', paddingBottom: 'var(--s9)', background: 'var(--void)', minHeight: '100vh' }}>
+    <section style={{ paddingTop: '120px', paddingBottom: 'var(--s-9)', background: 'var(--void)', minHeight: '100vh' }}>
       <div className="container">
         <div style={{
           display: 'grid',
@@ -162,7 +161,7 @@ export default function ContactPage() {
               <span className="gradient-text">something real.</span>
             </motion.h1>
             <motion.p variants={fadeUpVariant} custom={2} initial="initial" animate="enter"
-              style={{ fontSize: '15px', color: '#9090B8', marginBottom: '48px' }}
+               style={{ fontSize: '15px', color: 'var(--muted-nebula)', marginBottom: '48px' }}
             >
               No long intake forms. Just tell us what you need.
             </motion.p>
@@ -180,17 +179,17 @@ export default function ContactPage() {
                 marginBottom: '36px',
               }}
             >
-              {[1, 2].map((s) => (
+                  {[1, 2].map((s) => (
                 <div key={s} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <div style={{
                     width: '24px', height: '24px',
                     borderRadius: '50%',
-                    border: step >= s ? '1px solid #00D9FF' : '1px solid #252540',
-                    background: step > s ? '#00D9FF' : 'transparent',
+                    border: step >= s ? '1px solid var(--plasma-cyan)' : '1px solid var(--dark-matter)',
+                    background: step > s ? 'var(--plasma-cyan)' : 'transparent',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '10px',
-                    color: step >= s ? '#00D9FF' : '#5A5A80',
+                    color: step >= s ? 'var(--plasma-cyan)' : 'var(--ghost-text)',
                     transition: 'all 0.3s ease',
                   }}>
                     {step > s ? '✓' : s}
@@ -198,7 +197,7 @@ export default function ContactPage() {
                   <span style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '10px',
-                    color: step >= s ? '#9090B8' : '#5A5A80',
+                    color: step >= s ? 'var(--muted-nebula)' : 'var(--ghost-text)',
                     letterSpacing: '0.06em',
                   }}>
                     {s === 1 ? 'About you' : 'Your project'}
@@ -206,7 +205,7 @@ export default function ContactPage() {
                   {s < 2 && (
                     <div style={{
                       width: '32px', height: '1px',
-                      background: step > s ? '#00D9FF' : '#252540',
+                      background: step > s ? 'var(--plasma-cyan)' : 'var(--dark-matter)',
                       transition: 'background 0.3s ease',
                     }} />
                   )}
@@ -298,9 +297,9 @@ export default function ContactPage() {
                             letterSpacing: '0.06em',
                             padding: '8px 14px',
                             borderRadius: '8px',
-                            border: form.service === opt ? '1px solid rgba(0,217,255,0.5)' : '1px solid #252540',
-                            background: form.service === opt ? 'rgba(0,217,255,0.08)' : '#16162A',
-                            color: form.service === opt ? '#00D9FF' : '#9090B8',
+                            border: form.service === opt ? '1px solid rgba(0,217,255,0.5)' : '1px solid var(--dark-matter)',
+                            background: form.service === opt ? 'rgba(0,217,255,0.08)' : 'var(--quantum-slate)',
+                            color: form.service === opt ? 'var(--plasma-cyan)' : 'var(--muted-nebula)',
                             cursor: 'none',
                             transition: 'all 0.2s ease',
                           }}
@@ -324,9 +323,9 @@ export default function ContactPage() {
                             fontSize: '12px',
                             padding: '8px 14px',
                             borderRadius: '8px',
-                            border: form.budget === opt ? '1px solid rgba(0,217,255,0.5)' : '1px solid #252540',
-                            background: form.budget === opt ? 'rgba(0,217,255,0.08)' : '#16162A',
-                            color: form.budget === opt ? '#00D9FF' : '#9090B8',
+                            border: form.budget === opt ? '1px solid rgba(0,217,255,0.5)' : '1px solid var(--dark-matter)',
+                            background: form.budget === opt ? 'rgba(0,217,255,0.08)' : 'var(--quantum-slate)',
+                            color: form.budget === opt ? 'var(--plasma-cyan)' : 'var(--muted-nebula)',
                             cursor: 'none',
                             transition: 'all 0.2s ease',
                           }}
@@ -383,9 +382,9 @@ export default function ContactPage() {
                   </div>
 
                   {status === 'error' && (
-                    <p style={{ fontSize: '13px', color: '#E24B4A' }}>
+                      <p style={{ fontSize: '13px', color: '#E24B4A' }}>
                       Something went wrong. Email us directly at{' '}
-                      <a href={`mailto:${SITE.email}`} style={{ color: '#00D9FF' }}>{SITE.email}</a>
+                      <a href={`mailto:${SITE.email}`} style={{ color: 'var(--plasma-cyan)' }}>{SITE.email}</a>
                     </p>
                   )}
                 </motion.div>
@@ -413,8 +412,8 @@ export default function ContactPage() {
               { label: 'Based in', value: SITE.location, sub: 'Available globally' },
             ].map((item) => (
               <div key={item.label} style={{
-                background: '#16162A',
-                border: '1px solid #252540',
+                background: 'var(--quantum-slate)',
+                border: '1px solid var(--dark-matter)',
                 borderRadius: 'var(--radius-md)',
                 padding: '20px',
               }}>
@@ -424,7 +423,7 @@ export default function ContactPage() {
                   fontWeight: 600,
                   textTransform: 'uppercase',
                   letterSpacing: '0.1em',
-                  color: '#5A5A80',
+                  color: 'var(--ghost-text)',
                   marginBottom: '8px',
                 }}>
                   {item.label}
@@ -433,7 +432,7 @@ export default function ContactPage() {
                   <a href={item.link} style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '13px',
-                    color: '#00D9FF',
+                    color: 'var(--plasma-cyan)',
                     wordBreak: 'break-all',
                   }}>
                     {item.value}
@@ -443,14 +442,14 @@ export default function ContactPage() {
                     fontFamily: 'var(--font-display)',
                     fontSize: '15px',
                     fontWeight: 600,
-                    color: '#F0F0FA',
+                    color: 'var(--pure-signal)',
                     marginBottom: item.sub ? '4px' : '0',
                   }}>
                     {item.value}
                   </div>
                 )}
                 {item.sub && (
-                  <div style={{ fontSize: '12px', color: '#5A5A80' }}>{item.sub}</div>
+                  <div style={{ fontSize: '12px', color: 'var(--ghost-text)' }}>{item.sub}</div>
                 )}
               </div>
             ))}
@@ -463,8 +462,8 @@ export default function ContactPage() {
           .contact-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
           .contact-grid > div:last-child { position: static !important; }
         }
-        input::placeholder, textarea::placeholder { color: #3A3A60; }
-        select option { background: #16162A; color: #F0F0FA; }
+        input::placeholder, textarea::placeholder { color: var(--ghost-text); }
+        select option { background: var(--quantum-slate); color: var(--pure-signal); }
       `}</style>
     </section>
   )

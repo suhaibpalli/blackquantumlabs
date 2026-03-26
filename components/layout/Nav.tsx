@@ -4,9 +4,10 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import Button from '@/components/ui/Button'
-import { NAV_LINKS, SITE } from '@/constants'
+import MobileMenu from '@/components/layout/MobileMenu'
+import { NAV_LINKS } from '@/constants'
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
@@ -19,8 +20,9 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close mobile menu on route change
+  // Close mobile menu on route change (e.g. browser back/forward)
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMenuOpen(false)
   }, [pathname])
 
@@ -65,15 +67,6 @@ export default function Nav() {
               letterSpacing: '-0.02em',
             }}>
               BQL
-            </span>
-            <span style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '10px',
-              color: 'var(--ghost-text)',
-              letterSpacing: '0.08em',
-              paddingTop: '2px',
-            }}>
-              {/* Optional tagline beside logo */}
             </span>
           </Link>
 
@@ -127,7 +120,7 @@ export default function Nav() {
             style={{
               background: 'none',
               border: 'none',
-              cursor: 'none',
+              cursor: 'pointer',
               display: 'flex',
               flexDirection: 'column',
               gap: '5px',
@@ -158,74 +151,7 @@ export default function Nav() {
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            key={pathname}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            style={{
-              position: 'fixed',
-              inset: 0,
-              background: 'var(--void)',
-              zIndex: 999,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              padding: '0 var(--s4)',
-            }}
-          >
-            <nav style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {NAV_LINKS.map((link, i) => (
-                <motion.div
-                  key={link.href}
-                  initial={{ opacity: 0, x: -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -24 }}
-                  transition={{ delay: i * 0.07, duration: 0.3 }}
-                >
-                  <Link
-                    href={link.href}
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: '36px',
-                      fontWeight: 700,
-                      color: pathname === link.href ? 'var(--plasma-cyan)' : 'var(--pure-signal)',
-                      display: 'block',
-                      padding: '12px 0',
-                      minHeight: '64px',
-                      lineHeight: '1',
-                    }}
-                  >
-                    {link.label}
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.35 }}
-              style={{ marginTop: '48px' }}
-            >
-              <Button variant="primary" href="/contact" fullWidth>
-                Start a Project →
-              </Button>
-              <p style={{
-                marginTop: '24px',
-                fontSize: '13px',
-                color: 'var(--ghost-text)',
-                fontFamily: 'var(--font-mono)',
-              }}>
-                {SITE.email}
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <MobileMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <style>{`
         .desktop-nav { display: flex; }

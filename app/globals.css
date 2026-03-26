@@ -285,6 +285,40 @@ a {
   border-radius: var(--radius-xs);
 }
 
+/* Skip link — accessibility */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--s-2);
+  z-index: var(--z-toast);
+  padding: var(--s-1) var(--s-2);
+  background: var(--plasma-cyan);
+  color: var(--void);
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: var(--s-2);
+}
+
+/* Badge violet variant */
+.badge-violet {
+  background: rgba(123,47,255,0.08);
+  border-color: rgba(123,47,255,0.3);
+  color: var(--quantum-violet);
+}
+
+/* Gradient text violet variant */
+.gradient-text-violet {
+  background: linear-gradient(135deg, var(--quantum-violet), var(--ion-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

@@ -1,6 +1,5 @@
 // app/contact/page.tsx
 import ContactPage from '@/components/sections/ContactPage'
-import Footer from '@/components/layout/Footer'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -9,10 +8,5 @@ export const metadata: Metadata = {
 }
 
 export default function Contact() {
-  return (
-    <>
-      <ContactPage />
-      <Footer />
-    </>
-  )
+  return <ContactPage />
 }
