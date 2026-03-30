@@ -112,25 +112,25 @@ export const TESTIMONIALS: {
     role: string
     company: string
 }[] = [
-        {
-            quote: "BQL delivered exactly what they promised — on time, on budget, and with zero drama. Our conversion rate jumped 40% after the redesign.",
-            name: "Priya Sharma",
-            role: "Founder",
-            company: "NovaPay",
-        },
-        {
-            quote: "Working with BQL felt like having an in-house engineering team. Direct communication, fast iterations, and code quality that made our CTO smile.",
-            name: "James Rodriguez",
-            role: "CTO",
-            company: "Metricflow",
-        },
-        {
-            quote: "They took our messy MVP and turned it into a product investors actually wanted to fund. The AI chatbot alone saved us 20 support hours per week.",
-            name: "Aisha Okonkwo",
-            role: "CEO",
-            company: "LearnLoop",
-        },
-    ]
+    {
+        quote: "BQL delivered exactly what they promised — on time, on budget, and with zero drama. Our conversion rate jumped 40% after the redesign.",
+        name: "Priya Sharma",
+        role: "Founder",
+        company: "NovaPay",
+    },
+    {
+        quote: "Working with BQL felt like having an in-house engineering team. Direct communication, fast iterations, and code quality that made our CTO smile.",
+        name: "James Rodriguez",
+        role: "CTO",
+        company: "Metricflow",
+    },
+    {
+        quote: "They took our messy MVP and turned it into a product investors actually wanted to fund. The AI chatbot alone saved us 20 support hours per week.",
+        name: "Aisha Okonkwo",
+        role: "CEO",
+        company: "LearnLoop",
+    },
+]
 
 export const PROJECTS: {
     slug: string
@@ -142,47 +142,47 @@ export const PROJECTS: {
     image: string
     featured: boolean
 }[] = [
-        {
-            slug: 'novapay-dashboard',
-            title: 'NovaPay — Payment Dashboard',
-            type: 'Web App',
-            year: '2025',
-            description: 'Full-stack payment analytics dashboard with real-time transaction monitoring, fraud detection, and multi-currency support.',
-            tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stripe'],
-            image: '',
-            featured: true,
-        },
-        {
-            slug: 'metricflow-mobile',
-            title: 'Metricflow — Analytics App',
-            type: 'Mobile',
-            year: '2025',
-            description: 'Cross-platform analytics app for SaaS founders. Real-time metrics, cohort analysis, and push alerts for critical KPI changes.',
-            tags: ['React Native', 'Expo', 'GraphQL', 'AWS'],
-            image: '',
-            featured: true,
-        },
-        {
-            slug: 'learnloop-ai',
-            title: 'LearnLoop — AI Tutor Bot',
-            type: 'AI',
-            year: '2025',
-            description: 'LLM-powered educational chatbot that adapts to student learning styles. RAG pipeline with curriculum-aware context.',
-            tags: ['Python', 'OpenAI', 'RAG', 'Next.js'],
-            image: '',
-            featured: false,
-        },
-        {
-            slug: 'stratos-brand',
-            title: 'Stratos — Brand Identity',
-            type: 'Design',
-            year: '2025',
-            description: 'Complete brand identity for a climate-tech startup — logo, palette, typography, icon set, and brand guidelines document.',
-            tags: ['Figma', 'Brand Strategy', 'Identity'],
-            image: '',
-            featured: false,
-        },
-    ]
+    {
+        slug: 'novapay-dashboard',
+        title: 'NovaPay — Payment Dashboard',
+        type: 'Web App',
+        year: '2025',
+        description: 'Full-stack payment analytics dashboard with real-time transaction monitoring, fraud detection, and multi-currency support.',
+        tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stripe'],
+        image: '',
+        featured: true,
+    },
+    {
+        slug: 'metricflow-mobile',
+        title: 'Metricflow — Analytics App',
+        type: 'Mobile',
+        year: '2025',
+        description: 'Cross-platform analytics app for SaaS founders. Real-time metrics, cohort analysis, and push alerts for critical KPI changes.',
+        tags: ['React Native', 'Expo', 'GraphQL', 'AWS'],
+        image: '',
+        featured: true,
+    },
+    {
+        slug: 'learnloop-ai',
+        title: 'LearnLoop — AI Tutor Bot',
+        type: 'AI',
+        year: '2025',
+        description: 'LLM-powered educational chatbot that adapts to student learning styles. RAG pipeline with curriculum-aware context.',
+        tags: ['Python', 'OpenAI', 'RAG', 'Next.js'],
+        image: '',
+        featured: false,
+    },
+    {
+        slug: 'stratos-brand',
+        title: 'Stratos — Brand Identity',
+        type: 'Design',
+        year: '2025',
+        description: 'Complete brand identity for a climate-tech startup — logo, palette, typography, icon set, and brand guidelines document.',
+        tags: ['Figma', 'Brand Strategy', 'Identity'],
+        image: '',
+        featured: false,
+    },
+]
 
 export const FOOTER_LINKS = [
     {
