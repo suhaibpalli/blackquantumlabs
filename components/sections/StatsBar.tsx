@@ -14,20 +14,9 @@ const STATS = [
 
 export default function StatsBar() {
   return (
-    <section style={{
-      background: 'var(--deep-space)',
-      borderTop: '1px solid var(--border-card)',
-      borderBottom: '1px solid var(--border-card)',
-      padding: 'var(--s-7) 0',
-    }}>
+    <section className="bg-deep-space border-t border-b border-border-card py-s-7">
       <div className="container">
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(4, 1fr)',
-          gap: 'var(--s-4)',
-        }}
-          className="stats-grid"
-        >
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-s-4">
           {STATS.map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -36,65 +25,28 @@ export default function StatsBar() {
               initial="initial"
               whileInView="enter"
               viewport={viewportOnce}
-              style={{
-                textAlign: 'center',
-                padding: 'var(--s-3)',
-                position: 'relative',
-              }}
+              className="text-center p-s-3 relative"
             >
               {i > 0 && (
                 <div
                   aria-hidden="true"
-                  style={{
-                    position: 'absolute',
-                    left: 0,
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    width: '1px',
-                    height: '40px',
-                    background: 'var(--border-card)',
-                  }}
-                  className="stat-divider"
+                  className="absolute left-0 top-1/2 -translate-y-1/2 w-[1px] h-10 bg-border-card hidden md:block"
                 />
               )}
-              <div style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(var(--text-2xl), 4vw, var(--text-4xl))',
-                fontWeight: 700,
-                color: 'var(--plasma-cyan)',
-                lineHeight: 1,
-                marginBottom: 'var(--s-1)',
-                letterSpacing: '-0.03em',
-              }}>
+              <div className="font-display text-[clamp(2.25rem,4vw,3.75rem)] font-bold text-plasma-cyan leading-none mb-s-1 tracking-tight">
                 <AnimatedCounter
                   value={stat.value}
                   suffix={stat.suffix}
                   duration={1800}
                 />
               </div>
-              <div style={{
-                fontFamily: 'var(--font-label)',
-                fontSize: 'var(--text-sm)',
-                fontWeight: 600,
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: 'var(--ghost-text)',
-              }}>
+              <div className="font-label text-sm font-semibold uppercase tracking-widest text-ghost-text">
                 {stat.label}
               </div>
             </motion.div>
           ))}
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 767px) {
-          .stats-grid {
-            grid-template-columns: repeat(2, 1fr) !important;
-          }
-          .stat-divider { display: none !important; }
-        }
-      `}</style>
     </section>
   )
 }

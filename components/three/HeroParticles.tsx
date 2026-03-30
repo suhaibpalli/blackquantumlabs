@@ -102,7 +102,7 @@ export default function HeroParticles() {
   return (
     <div
       aria-hidden="true"
-      style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none' }}
+      className="absolute inset-0 z-base pointer-events-none"
     >
       <Canvas
         camera={{ position: [0, 0, 6], fov: 70 }}

@@ -9,23 +9,10 @@ interface SectionLabelProps {
 export default function SectionLabel({ children, className }: SectionLabelProps) {
   return (
     <div
-      className={cn('flex items-center gap-3 mb-6', className)}
+      className={cn('flex items-center gap-3 mb-s-3', className)}
     >
-      <div style={{
-        width: '2px',
-        height: '14px',
-        background: 'var(--plasma-cyan)',
-        borderRadius: '1px',
-        flexShrink: 0,
-      }} />
-      <span style={{
-        fontFamily: 'var(--font-label)',
-        fontSize: '11px',
-        fontWeight: 600,
-        textTransform: 'uppercase',
-        letterSpacing: '0.1em',
-        color: 'var(--plasma-cyan)',
-      }}>
+      <div className="w-[2px] h-[14px] bg-plasma-cyan rounded-[1px] shrink-0" />
+      <span className="font-label text-[11px] font-semibold uppercase tracking-[0.1em] text-plasma-cyan">
         {children}
       </span>
     </div>

@@ -47,7 +47,7 @@ export default function MagneticButton({
       ref={ref}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      style={{ display: 'inline-flex' }}
+      className="inline-flex"
     >
       <motion.div style={{ x, y }}>
         {children}

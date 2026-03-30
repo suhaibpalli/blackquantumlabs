@@ -16,55 +16,22 @@ export default function CTABanner() {
   return (
     <section
       ref={ref}
-      style={{
-        position: 'relative',
-        padding: 'var(--s-10) 0',
-        overflow: 'hidden',
-        background: 'var(--deep-space)',
-      }}
+      className="relative py-s-10 overflow-hidden bg-deep-space"
     >
       {/* Parallax dot grid */}
       <motion.div
         aria-hidden="true"
-        className="dot-grid"
-        style={{
-          position: 'absolute',
-          top: '-10%',
-          left: '-10%',
-          right: '-10%',
-          bottom: '-10%',
-          opacity: 0.5,
-          pointerEvents: 'none',
-          y: bgY,
-        }}
+        className="dot-grid absolute -inset-[10%] opacity-50 pointer-events-none"
+        style={{ y: bgY }}
       />
 
       {/* Ambient glow */}
       <div
         aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: '600px',
-          height: '300px',
-          background: 'radial-gradient(ellipse, rgba(0,217,255,0.06) 0%, transparent 70%)',
-          pointerEvents: 'none',
-        }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[radial-gradient(ellipse,rgba(0,217,255,0.06)_0%,transparent_70%)] pointer-events-none"
       />
 
-      <div
-        className="container"
-        style={{
-          position: 'relative',
-          textAlign: 'center',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '40px',
-        }}
-      >
+      <div className="container relative text-center flex flex-col items-center gap-10">
         {/* Staggered headline — character split feel */}
         <div>
           {HEADLINE_WORDS.map((word, i) => (
@@ -75,23 +42,12 @@ export default function CTABanner() {
               initial="initial"
               whileInView="enter"
               viewport={viewportOnce}
-              style={{ overflow: 'hidden' }}
+              className="overflow-hidden"
             >
-              <span style={{
-                display: 'block',
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(32px, 5vw, 64px)',
-                fontWeight: 700,
-                letterSpacing: '-0.03em',
-                lineHeight: 1.1,
-                color: i === 1 ? 'transparent' : 'var(--pure-signal)',
-                background: i === 1
-                  ? 'linear-gradient(135deg, #00D9FF, #7B2FFF)'
-                  : undefined,
-                WebkitBackgroundClip: i === 1 ? 'text' : undefined,
-                WebkitTextFillColor: i === 1 ? 'transparent' : undefined,
-                backgroundClip: i === 1 ? 'text' : undefined,
-              }}>
+              <span className={`
+                block font-display text-[clamp(32px,5vw,64px)] font-bold tracking-[-0.03em] leading-[1.1]
+                ${i === 1 ? 'gradient-text bg-gradient-to-r from-plasma-cyan to-quantum-violet' : 'text-pure-signal'}
+              `}>
                 {word}
               </span>
             </motion.div>
@@ -105,11 +61,7 @@ export default function CTABanner() {
           initial="initial"
           whileInView="enter"
           viewport={viewportOnce}
-          style={{
-            maxWidth: '400px',
-            fontSize: '16px',
-            color: 'var(--muted-nebula)',
-          }}
+          className="max-w-[400px] text-base text-muted-nebula"
         >
           No long intake forms. No agency fluff.
           Just a direct conversation about what you need to build.
@@ -122,7 +74,7 @@ export default function CTABanner() {
           initial="initial"
           whileInView="enter"
           viewport={viewportOnce}
-          style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}
+          className="flex gap-4 flex-wrap justify-center"
         >
           <Button variant="primary" href="/contact" size="lg">
             Start a Project →
@@ -139,12 +91,7 @@ export default function CTABanner() {
           initial="initial"
           whileInView="enter"
           viewport={viewportOnce}
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: '11px',
-            color: 'var(--ghost-text)',
-            letterSpacing: '0.08em',
-          }}
+          className="font-mono text-[11px] text-ghost-text tracking-[0.08em]"
         >
           We reply within 72 hours. Usually much faster.
         </motion.p>

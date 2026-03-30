@@ -65,36 +65,21 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       initial="initial"
       whileInView="enter"
       viewport={viewportOnce}
-      style={{ borderBottom: '1px solid var(--border-card)' }}
+      className="border-b border-border-card"
     >
       <button
         onClick={() => setOpen(!open)}
-        style={{
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: 'var(--s-4) 0',
-          background: 'none',
-          border: 'none',
-          cursor: 'none',
-          textAlign: 'left',
-          gap: 'var(--s-3)',
-        }}
+        className="w-full flex items-center justify-between py-s-4 bg-transparent border-none cursor-none text-left gap-s-3"
       >
-        <span style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'var(--text-base)',
-          fontWeight: 600,
-          color: open ? 'var(--text-primary)' : 'var(--star-white)',
-          transition: 'color 0.2s',
-        }}>
+        <span className={`font-display text-base font-semibold transition-colors duration-200 ${
+          open ? 'text-text-primary' : 'text-star-white'
+        }`}>
           {q}
         </span>
         <motion.span
           animate={{ rotate: open ? 45 : 0 }}
           transition={{ duration: 0.2 }}
-          style={{ color: 'var(--plasma-cyan)', fontSize: '20px', flexShrink: 0, lineHeight: 1 }}
+          className="text-plasma-cyan text-[20px] shrink-0 leading-none"
         >
           +
         </motion.span>
@@ -106,15 +91,9 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-            style={{ overflow: 'hidden' }}
+            className="overflow-hidden"
           >
-            <p style={{
-              fontSize: 'var(--text-sm)',
-              color: 'var(--text-body)',
-              lineHeight: 1.75,
-              paddingBottom: 'var(--s-4)',
-              maxWidth: '640px',
-            }}>
+            <p className="text-sm text-text-body leading-[1.75] pb-s-4 max-w-[640px]">
               {a}
             </p>
           </motion.div>
@@ -127,17 +106,9 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
 export default function PricingContent() {
   return (
     <>
-      <section style={{
-        paddingTop: '140px',
-        paddingBottom: 'var(--s-9)',
-        background: 'var(--void)',
-        position: 'relative',
-        overflow: 'hidden',
-      }}>
-        <div aria-hidden="true" className="dot-grid" style={{
-          position: 'absolute', inset: 0, opacity: 0.3, pointerEvents: 'none',
-        }} />
-        <div className="container" style={{ position: 'relative', textAlign: 'center' }}>
+      <section className="pt-[140px] pb-s-9 bg-void relative overflow-hidden">
+        <div aria-hidden="true" className="dot-grid absolute inset-0 opacity-30 pointer-events-none" />
+        <div className="container relative text-center">
           <motion.div variants={fadeUpVariant} custom={0} initial="initial" animate="enter">
             <SectionLabel>Pricing</SectionLabel>
           </motion.div>
@@ -146,7 +117,7 @@ export default function PricingContent() {
             custom={1}
             initial="initial"
             animate="enter"
-            style={{ marginBottom: 'var(--s-3)', maxWidth: '640px', margin: '0 auto var(--s-3)' }}
+            className="mb-s-3 max-w-[640px] mx-auto"
           >
             Transparent pricing.
             <br />
@@ -157,23 +128,16 @@ export default function PricingContent() {
             custom={2}
             initial="initial"
             animate="enter"
-            style={{ fontSize: 'var(--text-base)', maxWidth: '480px', margin: '0 auto var(--s-6)' }}
+            className="text-base max-w-[480px] mx-auto mb-s-6"
           >
             Every project is scoped individually after a discovery call. These tiers give you a clear starting point — not a ceiling.
           </motion.p>
         </div>
       </section>
 
-      <section style={{ paddingBottom: 'var(--s-9)', background: 'var(--void)' }}>
+      <section className="pb-s-9 bg-void">
         <div className="container">
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: 'var(--s-3)',
-            alignItems: 'start',
-          }}
-            className="pricing-grid"
-          >
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-s-3 items-start">
             {TIERS.map((tier, i) => (
               <motion.div
                 key={tier.name}
@@ -182,76 +146,41 @@ export default function PricingContent() {
                 initial="initial"
                 whileInView="enter"
                 viewport={viewportOnce}
-                style={{
-                  background: tier.accent ? 'rgba(0,217,255,0.04)' : 'var(--quantum-slate)',
-                  border: tier.accent ? '1px solid rgba(0,217,255,0.3)' : '1px solid var(--border-card)',
-                  borderRadius: 'var(--radius-xl)',
-                  padding: 'var(--s-5)',
-                  position: 'relative',
-                  boxShadow: tier.accent ? 'var(--glow-cyan)' : 'none',
-                }}
+                className={`rounded-xl p-s-5 relative transition-all duration-200 ${
+                  tier.accent 
+                    ? 'bg-[rgba(0,217,255,0.04)] border border-[rgba(0,217,255,0.3)] shadow-glow-cyan' 
+                    : 'bg-quantum-slate border border-border-card'
+                }`}
               >
                 {tier.badge && (
-                  <div className="badge badge-cyan" style={{ marginBottom: 'var(--s-3)' }}>
-                    <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'currentColor', display: 'inline-block' }} />
+                  <div className="badge badge-cyan mb-s-3">
+                    <span className="w-[5px] h-[5px] rounded-full bg-current inline-block" />
                     {tier.badge}
                   </div>
                 )}
 
-                <div style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'var(--text-xl)',
-                  fontWeight: 700,
-                  color: 'var(--text-primary)',
-                  marginBottom: 'var(--s-1)',
-                }}>
+                <div className="font-display text-xl font-bold text-text-primary mb-s-1">
                   {tier.name}
                 </div>
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'baseline',
-                  gap: 'var(--s-1)',
-                  marginBottom: 'var(--s-3)',
-                }}>
-                  <span style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: 'clamp(var(--text-2xl), 4vw, var(--text-3xl))',
-                    fontWeight: 700,
-                    color: tier.accent ? 'var(--plasma-cyan)' : 'var(--text-primary)',
-                    letterSpacing: '-0.03em',
-                  }}>
+                <div className="flex items-baseline gap-s-1 mb-s-3">
+                  <span className={`font-display text-[clamp(2.25rem,4vw,3rem)] font-bold tracking-tight ${
+                    tier.accent ? 'text-plasma-cyan' : 'text-text-primary'
+                  }`}>
                     {tier.price}
                   </span>
-                  <span style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: 'var(--text-xs)',
-                    color: 'var(--ghost-text)',
-                    letterSpacing: '0.06em',
-                  }}>
+                  <span className="font-mono text-xs text-ghost-text tracking-wider">
                     {tier.period}
                   </span>
                 </div>
-                <p style={{
-                  fontSize: 'var(--text-sm)',
-                  color: 'var(--text-body)',
-                  lineHeight: 1.65,
-                  marginBottom: 'var(--s-4)',
-                  minHeight: '48px',
-                }}>
+                <p className="text-sm text-text-body leading-[1.65] mb-s-4 min-h-[48px]">
                   {tier.description}
                 </p>
 
-                <div style={{ borderTop: '1px solid var(--border-card)', paddingTop: 'var(--s-4)', marginBottom: 'var(--s-4)' }}>
-                  <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--s-2)' }}>
+                <div className="border-t border-border-card pt-s-4 mb-s-4">
+                  <ul className="list-none flex flex-col gap-s-2">
                     {tier.services.map(service => (
-                      <li key={service} style={{
-                        display: 'flex',
-                        alignItems: 'flex-start',
-                        gap: 'var(--s-2)',
-                        fontSize: 'var(--text-sm)',
-                        color: 'var(--text-body)',
-                      }}>
-                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, marginTop: '3px', color: 'var(--signal-green)' }}>
+                      <li key={service} className="flex items-start gap-s-2 text-sm text-text-body">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="shrink-0 mt-[3px] text-signal-green">
                           <path d="M2 7L5.5 10.5L12 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
                         {service}
@@ -272,37 +201,23 @@ export default function PricingContent() {
             ))}
           </div>
         </div>
-
-        <style>{`
-          @media (max-width: 1023px) {
-            .pricing-grid {
-              grid-template-columns: 1fr !important;
-              max-width: 480px;
-              margin: 0 auto;
-            }
-          }
-        `}</style>
       </section>
 
-      <section className="section" style={{ background: 'var(--deep-space)' }}>
+      <section className="section bg-deep-space">
         <div className="container">
           <motion.div variants={staggerContainer} initial="initial" whileInView="enter" viewport={viewportOnce}
-            style={{ marginBottom: 'var(--s-6)' }}
+            className="mb-s-6"
           >
             <motion.div variants={fadeUpVariant} custom={0}><SectionLabel>Add-ons</SectionLabel></motion.div>
-            <motion.h2 variants={fadeUpVariant} custom={1} style={{ fontSize: 'clamp(var(--text-xl), 3vw, var(--text-2xl))', marginBottom: 'var(--s-2)' }}>
+            <motion.h2 variants={fadeUpVariant} custom={1} className="text-[clamp(1.5rem,3vw,2rem)] mb-s-2">
               Extend your scope.
             </motion.h2>
-            <motion.p variants={fadeUpVariant} custom={2} style={{ fontSize: 'var(--text-sm)', color: 'var(--text-body)', maxWidth: '480px' }}>
+            <motion.p variants={fadeUpVariant} custom={2} className="text-sm text-text-body max-w-[480px]">
               Bolt these onto any tier. Prices are fixed.
             </motion.p>
           </motion.div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: 'var(--s-3)',
-          }}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-s-3">
             {ADD_ONS.map((addon, i) => (
               <motion.div
                 key={addon.name}
@@ -311,27 +226,15 @@ export default function PricingContent() {
                 initial="initial"
                 whileInView="enter"
                 viewport={viewportOnce}
-                className="card"
-                style={{ padding: 'var(--s-4)' }}
+                className="card p-s-4"
               >
-                <div style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'var(--text-base)',
-                  fontWeight: 600,
-                  color: 'var(--text-primary)',
-                  marginBottom: 'var(--s-1)',
-                }}>
+                <div className="font-display text-base font-semibold text-text-primary mb-s-1">
                   {addon.name}
                 </div>
-                <div style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 'var(--text-base)',
-                  color: 'var(--plasma-cyan)',
-                  marginBottom: 'var(--s-2)',
-                }}>
+                <div className="font-mono text-base text-plasma-cyan mb-s-2">
                   From {addon.price}
                 </div>
-                <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-body)', lineHeight: 1.65 }}>
+                <p className="text-sm text-text-body leading-[1.65]">
                   {addon.description}
                 </p>
               </motion.div>
@@ -340,13 +243,13 @@ export default function PricingContent() {
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--void)' }}>
-        <div className="container" style={{ maxWidth: '800px' }}>
+      <section className="section bg-void">
+        <div className="container max-w-[800px]">
           <motion.div variants={staggerContainer} initial="initial" whileInView="enter" viewport={viewportOnce}
-            style={{ marginBottom: 'var(--s-6)' }}
+            className="mb-s-6"
           >
             <motion.div variants={fadeUpVariant} custom={0}><SectionLabel>Pricing FAQ</SectionLabel></motion.div>
-            <motion.h2 variants={fadeUpVariant} custom={1} style={{ fontSize: 'clamp(var(--text-xl), 3vw, var(--text-2xl))' }}>
+            <motion.h2 variants={fadeUpVariant} custom={1} className="text-[clamp(1.5rem,3vw,2rem)]">
               Questions about pricing.
             </motion.h2>
           </motion.div>
@@ -358,18 +261,13 @@ export default function PricingContent() {
         </div>
       </section>
 
-      <section style={{
-        background: 'var(--deep-space)',
-        padding: 'var(--s-9) 0',
-        borderTop: '1px solid var(--border-card)',
-        textAlign: 'center',
-      }}>
+      <section className="bg-deep-space py-s-9 border-t border-border-card text-center">
         <div className="container">
           <motion.div variants={fadeUpVariant} custom={0} initial="initial" whileInView="enter" viewport={viewportOnce}>
-            <h2 style={{ fontSize: 'clamp(var(--text-2xl), 4vw, var(--text-3xl))', marginBottom: 'var(--s-3)' }}>
+            <h2 className="text-[clamp(2.25rem,4vw,3rem)] mb-s-3">
               Not sure which tier fits?
             </h2>
-            <p style={{ fontSize: 'var(--text-base)', color: 'var(--text-body)', maxWidth: '400px', margin: '0 auto var(--s-5)' }}>
+            <p className="text-base text-text-body max-w-[400px] mx-auto mb-s-5">
               Book a free 30-minute call. We&apos;ll scope your project and give you a fixed price in writing.
             </p>
             <Button variant="primary" href="/contact" size="lg">

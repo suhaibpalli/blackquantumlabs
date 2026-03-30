@@ -14,18 +14,8 @@ export default function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        height: '2px',
-        background: 'linear-gradient(to right, #00D9FF, #7B2FFF)',
-        transformOrigin: 'left',
-        scaleX,
-        zIndex: 9997,
-        pointerEvents: 'none',
-      }}
+      className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-plasma-cyan to-quantum-violet origin-left z-[9997] pointer-events-none"
+      style={{ scaleX }}
     />
   )
 }

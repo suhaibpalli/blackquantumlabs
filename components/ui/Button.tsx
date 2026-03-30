@@ -41,76 +41,31 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({
     'min-h-[48px] select-none',
     sizeClasses[size],
     fullWidth && 'w-full',
+    variant === 'primary' && 'bg-transparent text-pure-signal font-label tracking-[0.04em]',
+    variant === 'secondary' && 'bg-transparent border border-dark-matter text-pure-signal font-label tracking-[0.04em] hover:border-plasma-cyan/60 hover:text-plasma-cyan hover:shadow-glow-cyan transition-[border-color,color,box-shadow]',
+    variant === 'ghost' && 'bg-transparent border-none text-muted-nebula font-body hover:text-pure-signal',
+    variant === 'primary' && 'gradient-border',
     className
   )
-
-  const styles: Record<ButtonVariant, React.CSSProperties> = {
-    primary: {
-      background: 'transparent',
-      color: 'var(--pure-signal)',
-      fontFamily: 'var(--font-label)',
-      letterSpacing: '0.04em',
-    },
-    secondary: {
-      background: 'transparent',
-      border: '1px solid var(--dark-matter)',
-      color: 'var(--pure-signal)',
-      fontFamily: 'var(--font-label)',
-      letterSpacing: '0.04em',
-    },
-    ghost: {
-      background: 'transparent',
-      border: 'none',
-      color: 'var(--muted-nebula)',
-      fontFamily: 'var(--font-body)',
-    },
-  }
 
   const element = href ? (
     <Link
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
-      className={cn(
-        base,
-        variant === 'primary' && 'gradient-border',
-        variant === 'secondary' && 'hover:border-[rgba(0,217,255,0.6)] hover:text-[var(--plasma-cyan)]',
-        variant === 'ghost' && 'hover:text-[var(--pure-signal)]',
-      )}
-      style={{
-        ...styles[variant],
-        ...(variant === 'secondary' ? {
-          transition: 'border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease',
-        } : {}),
-      }}
-      onMouseEnter={e => {
-        if (variant === 'secondary') {
-          (e.currentTarget as HTMLElement).style.boxShadow = 'var(--glow-cyan)'
-        }
-      }}
-      onMouseLeave={e => {
-        if (variant === 'secondary') {
-          (e.currentTarget as HTMLElement).style.boxShadow = 'none'
-        }
-      }}
+      className={base}
     >
-      <span style={{ display: 'inherit', alignItems: 'inherit', gap: 'inherit' }}>
+      <span className="inline-flex items-center gap-inherit">
         {children}
       </span>
     </Link>
   ) : (
     <button
       ref={ref}
-      className={cn(
-        base,
-        variant === 'primary' && 'gradient-border',
-        variant === 'secondary' && 'hover:border-[rgba(0,217,255,0.6)] hover:text-[var(--plasma-cyan)]',
-        variant === 'ghost' && 'hover:text-[var(--pure-signal)]',
-      )}
-      style={styles[variant]}
+      className={base}
       {...props}
     >
-      <span style={{ display: 'inherit', alignItems: 'inherit', gap: 'inherit' }}>
+      <span className="inline-flex items-center gap-inherit">
         {children}
       </span>
     </button>

@@ -29,11 +29,8 @@ export default function CustomCursor() {
       if (target.closest('a, button, [data-cursor]')) {
         if (isHovering) return
         isHovering = true
-        ring.style.width = '52px'
-        ring.style.height = '52px'
-        ring.style.borderColor = 'var(--plasma-cyan)'
-        ring.style.backgroundColor = 'rgba(0,217,255,0.06)'
-        ring.style.mixBlendMode = 'normal'
+        ring.classList.add('cursor-ring-active')
+        ring.classList.remove('cursor-ring-default')
         dot.style.opacity = '0'
         dot.style.transform += ' scale(0)'
       }
@@ -45,10 +42,8 @@ export default function CustomCursor() {
         const related = e.relatedTarget as Element | null
         if (related?.closest('a, button, [data-cursor]')) return
         isHovering = false
-        ring.style.width = '32px'
-        ring.style.height = '32px'
-        ring.style.borderColor = 'rgba(0,217,255,0.45)'
-        ring.style.backgroundColor = 'transparent'
+        ring.classList.remove('cursor-ring-active')
+        ring.classList.add('cursor-ring-default')
         dot.style.opacity = '1'
       }
     }
@@ -84,33 +79,13 @@ export default function CustomCursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        style={{
-          position: 'fixed',
-          top: 0, left: 0,
-          width: '8px', height: '8px',
-          borderRadius: '50%',
-          background: 'var(--plasma-cyan)',
-          pointerEvents: 'none',
-          zIndex: 9999,
-          transition: 'opacity 0.15s ease, transform 0.15s ease',
-          willChange: 'transform',
-        }}
+        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-plasma-cyan pointer-events-none z-cursor transition-[opacity,transform] duration-150 ease-out will-change-transform"
       />
       <div
         ref={ringRef}
         aria-hidden="true"
-        style={{
-          position: 'fixed',
-          top: 0, left: 0,
-          width: '32px', height: '32px',
-          borderRadius: '50%',
-          border: '1px solid rgba(0,217,255,0.45)',
-          pointerEvents: 'none',
-          zIndex: 9998,
-          transition: 'width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background-color 0.25s ease',
-          willChange: 'transform',
-        }}
+        className="fixed top-0 left-0 cursor-ring-default rounded-full pointer-events-none z-[9998] transition-[width,height,border-color,background-color] duration-250 ease-out will-change-transform"
       />
     </>
   )
-}
+  }

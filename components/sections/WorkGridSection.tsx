@@ -8,6 +8,7 @@ import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
 import { PROJECTS } from '@/constants'
 import { fadeUpVariant, viewportOnce } from '@/lib/motion'
+import { cn } from '@/lib/utils'
 
 const FILTERS = ['All', 'Web', 'Mobile', 'AI', 'Design', 'Brand']
 
@@ -40,51 +41,29 @@ function ProjectCard({ project, index }: { project: typeof PLACEHOLDER_PROJECTS[
       onMouseMove={onMouseMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={onMouseLeave}
+      className={cn(
+        "bg-deep-space rounded-lg overflow-hidden relative transition-all duration-300 will-change-transform border",
+        isPlaceholder ? "cursor-default" : "cursor-none",
+        hovered ? "border-[rgba(0,217,255,0.3)] shadow-[0_0_24px_rgba(0,217,255,0.12)]" : "border-dark-matter shadow-none"
+      )}
       style={{
-        background: 'var(--deep-space)',
-        border: hovered ? '1px solid rgba(0,217,255,0.3)' : '1px solid var(--dark-matter)',
-        borderRadius: 'var(--radius-lg)',
-        overflow: 'hidden',
-        cursor: isPlaceholder ? 'default' : 'none',
         transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-        transition: hovered
-          ? 'border-color 0.2s ease, box-shadow 0.2s ease'
-          : 'border-color 0.3s ease, transform 0.5s ease',
-        boxShadow: hovered ? '0 0 24px rgba(0,217,255,0.12)' : 'none',
-        willChange: 'transform',
-        position: 'relative',
       }}
     >
       {/* Image area */}
-      <div style={{
-        height: '220px',
-        background: 'var(--quantum-slate)',
-        position: 'relative',
-        overflow: 'hidden',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}>
+      <div className="h-[220px] bg-quantum-slate relative overflow-hidden flex items-center justify-center">
         {project.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={project.image}
             alt={project.title}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              transform: hovered ? 'scale(1.05)' : 'scale(1)',
-              transition: 'transform 0.6s ease',
-            }}
+            className={cn(
+              "w-full h-full object-cover transition-transform duration-[600ms] ease-out",
+              hovered ? "scale-105" : "scale-100"
+            )}
           />
         ) : (
-          <div style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: '11px',
-            color: 'var(--ghost-text)',
-            letterSpacing: '0.08em',
-          }}>
+          <div className="font-mono text-[11px] text-ghost-text tracking-[0.08em]">
             [ image placeholder ]
           </div>
         )}
@@ -92,50 +71,29 @@ function ProjectCard({ project, index }: { project: typeof PLACEHOLDER_PROJECTS[
 
       {/* Glare overlay */}
       {hovered && (
-        <div aria-hidden="true" style={{
-          position: 'absolute', inset: 0,
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{
           background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(0,217,255,0.05) 0%, transparent 60%)`,
-          pointerEvents: 'none',
         }} />
       )}
 
       {/* Card body */}
-      <div style={{ padding: '20px 24px 24px' }}>
-        <h3 style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: '18px',
-          fontWeight: 600,
-          color: 'var(--pure-signal)',
-          marginBottom: '6px',
-          letterSpacing: '-0.02em',
-        }}>
+      <div className="px-6 pt-5 pb-6">
+        <h3 className="font-display text-[18px] font-semibold text-pure-signal mb-1.5 tracking-[-0.02em]">
           {project.title}
         </h3>
 
-        <p style={{
-          fontSize: '13px',
-          color: 'var(--muted-nebula)',
-          lineHeight: 1.6,
-          marginBottom: '16px',
-        }}>
+        <p className="text-[13px] text-muted-nebula leading-[1.6] mb-4">
           {project.description}
         </p>
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{
-            fontFamily: 'var(--font-label)',
-            fontSize: '10px',
-            fontWeight: 600,
-            textTransform: 'uppercase',
-            letterSpacing: '0.1em',
-            color: 'var(--ghost-text)',
-          }}>
+        <div className="flex items-center justify-between">
+          <span className="font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-ghost-text">
             {project.type}
           </span>
           <motion.span
             animate={{ x: hovered ? 4 : 0, opacity: hovered ? 1 : 0.5 }}
             transition={{ duration: 0.2 }}
-            style={{ color: 'var(--plasma-cyan)', fontSize: '16px' }}
+            className="text-plasma-cyan text-[16px]"
           >
             ↗
           </motion.span>
@@ -170,11 +128,7 @@ export default function WorkGridSection() {
   return (
     <>
       {/* Hero */}
-      <section style={{
-        paddingTop: '140px',
-        paddingBottom: 'var(--s-8)',
-        background: 'var(--void)',
-      }}>
+      <section className="pt-[140px] pb-s-8 bg-void">
         <div className="container">
           <motion.div variants={fadeUpVariant} custom={0} initial="initial" animate="enter">
             <SectionLabel>Our Work</SectionLabel>
@@ -184,7 +138,7 @@ export default function WorkGridSection() {
             custom={1}
             initial="initial"
             animate="enter"
-            style={{ marginBottom: '16px' }}
+            className="mb-4"
           >
             Projects that ship.
             <br />
@@ -195,7 +149,7 @@ export default function WorkGridSection() {
             custom={2}
             initial="initial"
             animate="enter"
-            style={{ maxWidth: '440px', fontSize: '16px', marginBottom: '48px' }}
+            className="max-w-[440px] text-base mb-12"
           >
             A selection of work across web, mobile, AI, and design. Each one scoped, built, and shipped.
           </motion.p>
@@ -206,30 +160,18 @@ export default function WorkGridSection() {
             custom={3}
             initial="initial"
             animate="enter"
-            style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}
+            className="flex gap-2 flex-wrap"
           >
             {FILTERS.map(filter => (
               <button
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
-                style={{
-                  fontFamily: 'var(--font-label)',
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  padding: '8px 16px',
-                  borderRadius: '100px',
-                    border: activeFilter === filter
-                    ? '1px solid rgba(0,217,255,0.5)'
-                    : '1px solid var(--dark-matter)',
-                  background: activeFilter === filter
-                    ? 'rgba(0,217,255,0.08)'
-                    : 'transparent',
-                  color: activeFilter === filter ? 'var(--plasma-cyan)' : 'var(--muted-nebula)',
-                  cursor: 'none',
-                  transition: 'all 0.2s ease',
-                }}
+                className={cn(
+                  "font-label text-[11px] font-semibold uppercase tracking-[0.08em] px-4 py-2 rounded-full border cursor-none transition-all duration-200",
+                  activeFilter === filter
+                    ? "border-[rgba(0,217,255,0.5)] bg-[rgba(0,217,255,0.08)] text-plasma-cyan"
+                    : "border-dark-matter bg-transparent text-muted-nebula"
+                )}
               >
                 {filter}
               </button>
@@ -239,32 +181,20 @@ export default function WorkGridSection() {
       </section>
 
       {/* Grid */}
-      <section style={{ background: 'var(--void)', paddingBottom: 'var(--s-9)' }}>
+      <section className="bg-void pb-s-9">
         <div className="container">
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-            gap: '20px',
-            marginBottom: '48px',
-          }}>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-5 mb-12">
             {projects.map((project, i) => (
               <ProjectCard key={project.slug + i} project={project} index={i} />
             ))}
           </div>
 
           {/* Zeigarnik — shows count */}
-          <div style={{
-            textAlign: 'center',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '11px',
-            color: 'var(--ghost-text)',
-            letterSpacing: '0.06em',
-            marginBottom: '40px',
-          }}>
+          <div className="text-center font-mono text-[11px] text-ghost-text tracking-[0.06em] mb-10">
             Showing {projects.length} project{projects.length !== 1 ? 's' : ''}
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <div className="flex justify-center">
             <Button variant="primary" href="/contact" size="lg">
               Start a Project →
             </Button>

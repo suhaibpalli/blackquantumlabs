@@ -14,56 +14,21 @@ export default function SocialProofBar() {
   const doubled = [...ITEMS, ...ITEMS]
 
   return (
-    <div
-      style={{
-        position: 'relative',
-        borderTop: '1px solid var(--dark-matter)',
-        borderBottom: '1px solid var(--dark-matter)',
-        overflow: 'hidden',
-        height: '48px',
-        display: 'flex',
-        alignItems: 'center',
-        background: 'rgba(14,14,28,0.6)',
-      }}
-    >
+    <div className="relative border-t border-b border-dark-matter overflow-hidden h-12 flex items-center bg-[rgba(14,14,28,0.6)]">
       {/* Left fade */}
-      <div style={{
-        position: 'absolute', left: 0, top: 0, bottom: 0, width: '80px',
-        background: 'linear-gradient(to right, var(--void), transparent)',
-        zIndex: 2, pointerEvents: 'none',
-      }} />
+      <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-void to-transparent z-[2] pointer-events-none" />
+      
       {/* Right fade */}
-      <div style={{
-        position: 'absolute', right: 0, top: 0, bottom: 0, width: '80px',
-        background: 'linear-gradient(to left, var(--void), transparent)',
-        zIndex: 2, pointerEvents: 'none',
-      }} />
+      <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-void to-transparent z-[2] pointer-events-none" />
 
-      <div
-        style={{
-          display: 'flex',
-          gap: '0',
-          animation: 'marquee 28s linear infinite',
-          whiteSpace: 'nowrap',
-          willChange: 'transform',
-        }}
-      >
+      <div className="flex gap-0 animate-[marquee_28s_linear_infinite] whitespace-nowrap will-change-transform motion-reduce:animate-none">
         {doubled.map((item, i) => (
           <span
             key={i}
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '11px',
-              color: 'var(--ghost-text)',
-              letterSpacing: '0.06em',
-              padding: '0 32px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-            }}
+            className="font-mono text-[11px] text-ghost-text tracking-wider px-8 flex items-center gap-2"
           >
             {item}
-            <span style={{ color: 'var(--plasma-cyan)', opacity: 0.4 }}>·</span>
+            <span className="text-plasma-cyan opacity-40">·</span>
           </span>
         ))}
       </div>
@@ -72,9 +37,6 @@ export default function SocialProofBar() {
         @keyframes marquee {
           from { transform: translateX(0); }
           to { transform: translateX(-50%); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          div[style*="marquee"] { animation: none; }
         }
       `}</style>
     </div>

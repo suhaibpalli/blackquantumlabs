@@ -7,6 +7,12 @@ import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
 import { SITE } from '@/constants'
 import { fadeUpVariant } from '@/lib/motion'
+import { clsx, type ClassValue } from 'clsx'
+import { twMerge } from 'tailwind-merge'
+
+function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
 
 type Step = 1 | 2
 type SuccessState = 'idle' | 'loading' | 'success' | 'error'
@@ -15,29 +21,8 @@ const BUDGET_OPTIONS = ['< $500', '$500 – $2K', '$2K – $10K', '$10K+', 'Not 
 const SERVICE_OPTIONS = ['Web Design & Dev', 'Mobile App', 'SaaS / Product', 'UI/UX Design', 'AI / Automation', 'Branding', 'DevOps / Cloud', 'Other']
 const HEARD_OPTIONS = ['Google', 'LinkedIn', 'Twitter / X', 'Upwork / Fiverr', 'Referral', 'Other']
 
-const inputStyle: React.CSSProperties = {
-  width: '100%',
-  background: 'var(--quantum-slate)',
-  border: '1px solid var(--dark-matter)',
-  borderRadius: 'var(--radius-md)',
-  padding: '12px 16px',
-  fontFamily: 'var(--font-body)',
-  fontSize: 'var(--text-sm)',
-  color: 'var(--pure-signal)',
-  outline: 'none',
-  transition: 'border-color 0.2s ease',
-}
-
-const labelStyle: React.CSSProperties = {
-  fontFamily: 'var(--font-label)',
-  fontSize: '10px',
-  fontWeight: 600,
-  textTransform: 'uppercase',
-  letterSpacing: '0.1em',
-  color: 'var(--muted-nebula)',
-  marginBottom: '8px',
-  display: 'block',
-}
+const inputClasses = "w-full bg-quantum-slate border border-dark-matter rounded-md px-4 py-3 font-body text-sm text-pure-signal outline-none transition-all duration-200 placeholder:text-ghost-text focus:border-[rgba(0,217,255,0.5)] focus:shadow-[0_0_0_3px_rgba(0,217,255,0.06)]"
+const labelClasses = "font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-nebula mb-2 block"
 
 export default function ContactPage() {
   const [step, setStep] = useState<Step>(1)
@@ -66,42 +51,21 @@ export default function ContactPage() {
     }
   }
 
-  const focusStyle = (field: string): React.CSSProperties => ({
-    ...inputStyle,
-    borderColor: focused === field ? 'rgba(0,217,255,0.5)' : 'var(--dark-matter)',
-    boxShadow: focused === field ? '0 0 0 3px rgba(0,217,255,0.06)' : 'none',
-  })
-
   if (status === 'success') {
     return (
-      <section style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: 'var(--void)',
-      }}>
+      <section className="min-h-screen flex items-center justify-center bg-void">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
-          style={{ textAlign: 'center', maxWidth: '480px', padding: '0 24px' }}
+          className="text-center max-w-[480px] px-6"
         >
           {/* Animated checkmark */}
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, duration: 0.4, ease: 'backOut' }}
-            style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '50%',
-              border: '2px solid #00FFB2',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 32px',
-            }}
+            className="w-16 h-16 rounded-full border-2 border-signal-green flex items-center justify-center mx-auto mb-8"
           >
             <svg width="24" height="18" viewBox="0 0 24 18" fill="none">
               <motion.path
@@ -117,16 +81,12 @@ export default function ContactPage() {
             </svg>
           </motion.div>
 
-          <h2 style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(28px, 4vw, 44px)',
-            color: '#F0F0FA',
-          }}>
+          <h2 className="font-display text-[clamp(28px,4vw,44px)] text-pure-signal">
             You&apos;re in the queue.
           </h2>
-          <p style={{ color: 'var(--muted-nebula)', fontSize: '15px', lineHeight: 1.7, marginBottom: '36px' }}>
+          <p className="text-muted-nebula text-[15px] leading-[1.7] mb-9">
             We&apos;ve received your message and will respond within{' '}
-            <span style={{ color: 'var(--plasma-cyan)' }}>72 hours</span>.
+            <span className="text-plasma-cyan font-semibold">72 hours</span>.
             Usually much faster.
           </p>
           <Button variant="secondary" href="/" size="lg">
@@ -138,30 +98,23 @@ export default function ContactPage() {
   }
 
   return (
-    <section style={{ paddingTop: '120px', paddingBottom: 'var(--s-9)', background: 'var(--void)', minHeight: '100vh' }}>
+    <section className="pt-[120px] pb-s-9 bg-void min-h-screen">
       <div className="container">
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 360px',
-          gap: '80px',
-          alignItems: 'start',
-        }}
-          className="contact-grid"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_360px] gap-12 md:gap-20 items-start">
           {/* Left — Form */}
           <div>
             <motion.div variants={fadeUpVariant} custom={0} initial="initial" animate="enter">
               <SectionLabel>Contact</SectionLabel>
             </motion.div>
             <motion.h1 variants={fadeUpVariant} custom={1} initial="initial" animate="enter"
-              style={{ fontSize: 'clamp(32px, 5vw, 56px)', marginBottom: '8px' }}
+              className="text-[clamp(32px,5vw,56px)] mb-2"
             >
               Let&apos;s build
               <br />
               <span className="gradient-text">something real.</span>
             </motion.h1>
             <motion.p variants={fadeUpVariant} custom={2} initial="initial" animate="enter"
-               style={{ fontSize: '15px', color: 'var(--muted-nebula)', marginBottom: '48px' }}
+               className="text-[15px] text-muted-nebula mb-12"
             >
               No long intake forms. Just tell us what you need.
             </motion.p>
@@ -172,42 +125,28 @@ export default function ContactPage() {
               custom={3}
               initial="initial"
               animate="enter"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                marginBottom: '36px',
-              }}
+              className="flex items-center gap-3 mb-9"
             >
                   {[1, 2].map((s) => (
-                <div key={s} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <div style={{
-                    width: '24px', height: '24px',
-                    borderRadius: '50%',
-                    border: step >= s ? '1px solid var(--plasma-cyan)' : '1px solid var(--dark-matter)',
-                    background: step > s ? 'var(--plasma-cyan)' : 'transparent',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '10px',
-                    color: step >= s ? 'var(--plasma-cyan)' : 'var(--ghost-text)',
-                    transition: 'all 0.3s ease',
-                  }}>
+                <div key={s} className="flex items-center gap-2">
+                  <div className={cn(
+                    "w-6 h-6 rounded-full border flex items-center justify-center font-mono text-[10px] transition-all duration-300",
+                    step >= s ? "border-plasma-cyan text-plasma-cyan" : "border-dark-matter text-ghost-text",
+                    step > s ? "bg-plasma-cyan text-void" : "transparent"
+                  )}>
                     {step > s ? '✓' : s}
                   </div>
-                  <span style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '10px',
-                    color: step >= s ? 'var(--muted-nebula)' : 'var(--ghost-text)',
-                    letterSpacing: '0.06em',
-                  }}>
+                  <span className={cn(
+                    "font-mono text-[10px] tracking-[0.06em] transition-colors duration-300",
+                    step >= s ? "text-muted-nebula" : "text-ghost-text"
+                  )}>
                     {s === 1 ? 'About you' : 'Your project'}
                   </span>
                   {s < 2 && (
-                    <div style={{
-                      width: '32px', height: '1px',
-                      background: step > s ? 'var(--plasma-cyan)' : 'var(--dark-matter)',
-                      transition: 'background 0.3s ease',
-                    }} />
+                    <div className={cn(
+                      "w-8 h-[1px] transition-colors duration-300",
+                      step > s ? "bg-plasma-cyan" : "bg-dark-matter"
+                    )} />
                   )}
                 </div>
               ))}
@@ -222,10 +161,10 @@ export default function ContactPage() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.3 }}
-                  style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
+                  className="flex flex-col gap-5"
                 >
                   <div>
-                    <label style={labelStyle}>Your name *</label>
+                    <label className={labelClasses}>Your name *</label>
                     <input
                       type="text"
                       value={form.name}
@@ -233,11 +172,11 @@ export default function ContactPage() {
                       onFocus={() => setFocused('name')}
                       onBlur={() => setFocused(null)}
                       placeholder="Alex Chen"
-                      style={focusStyle('name')}
+                      className={inputClasses}
                     />
                   </div>
                   <div>
-                    <label style={labelStyle}>Email address *</label>
+                    <label className={labelClasses}>Email address *</label>
                     <input
                       type="email"
                       value={form.email}
@@ -245,11 +184,11 @@ export default function ContactPage() {
                       onFocus={() => setFocused('email')}
                       onBlur={() => setFocused(null)}
                       placeholder="alex@company.com"
-                      style={focusStyle('email')}
+                      className={inputClasses}
                     />
                   </div>
                   <div>
-                    <label style={labelStyle}>Company / Project name</label>
+                    <label className={labelClasses}>Company / Project name</label>
                     <input
                       type="text"
                       value={form.company}
@@ -257,7 +196,7 @@ export default function ContactPage() {
                       onFocus={() => setFocused('company')}
                       onBlur={() => setFocused(null)}
                       placeholder="Acme Inc."
-                      style={focusStyle('company')}
+                      className={inputClasses}
                     />
                   </div>
 
@@ -279,30 +218,22 @@ export default function ContactPage() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.3 }}
-                  style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
+                  className="flex flex-col gap-5"
                 >
                   {/* Service selector */}
                   <div>
-                    <label style={labelStyle}>What do you need?</label>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    <label className={labelClasses}>What do you need?</label>
+                    <div className="flex flex-wrap gap-2">
                       {SERVICE_OPTIONS.map(opt => (
                         <button
                           key={opt}
                           onClick={() => set('service', opt)}
-                          style={{
-                            fontFamily: 'var(--font-label)',
-                            fontSize: '11px',
-                            fontWeight: 600,
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.06em',
-                            padding: '8px 14px',
-                            borderRadius: '8px',
-                            border: form.service === opt ? '1px solid rgba(0,217,255,0.5)' : '1px solid var(--dark-matter)',
-                            background: form.service === opt ? 'rgba(0,217,255,0.08)' : 'var(--quantum-slate)',
-                            color: form.service === opt ? 'var(--plasma-cyan)' : 'var(--muted-nebula)',
-                            cursor: 'none',
-                            transition: 'all 0.2s ease',
-                          }}
+                          className={cn(
+                            "font-label text-[11px] font-semibold uppercase tracking-[0.06em] px-3.5 py-2 rounded-lg border cursor-none transition-all duration-200",
+                            form.service === opt 
+                              ? "border-[rgba(0,217,255,0.5)] bg-[rgba(0,217,255,0.08)] text-plasma-cyan" 
+                              : "border-dark-matter bg-quantum-slate text-muted-nebula"
+                          )}
                         >
                           {opt}
                         </button>
@@ -312,23 +243,18 @@ export default function ContactPage() {
 
                   {/* Budget */}
                   <div>
-                    <label style={labelStyle}>Estimated budget</label>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    <label className={labelClasses}>Estimated budget</label>
+                    <div className="flex flex-wrap gap-2">
                       {BUDGET_OPTIONS.map(opt => (
                         <button
                           key={opt}
                           onClick={() => set('budget', opt)}
-                          style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '12px',
-                            padding: '8px 14px',
-                            borderRadius: '8px',
-                            border: form.budget === opt ? '1px solid rgba(0,217,255,0.5)' : '1px solid var(--dark-matter)',
-                            background: form.budget === opt ? 'rgba(0,217,255,0.08)' : 'var(--quantum-slate)',
-                            color: form.budget === opt ? 'var(--plasma-cyan)' : 'var(--muted-nebula)',
-                            cursor: 'none',
-                            transition: 'all 0.2s ease',
-                          }}
+                          className={cn(
+                            "font-mono text-[12px] px-3.5 py-2 rounded-lg border cursor-none transition-all duration-200",
+                            form.budget === opt 
+                              ? "border-[rgba(0,217,255,0.5)] bg-[rgba(0,217,255,0.08)] text-plasma-cyan" 
+                              : "border-dark-matter bg-quantum-slate text-muted-nebula"
+                          )}
                         >
                           {opt}
                         </button>
@@ -338,7 +264,7 @@ export default function ContactPage() {
 
                   {/* Message */}
                   <div>
-                    <label style={labelStyle}>Tell us about your project *</label>
+                    <label className={labelClasses}>Tell us about your project *</label>
                     <textarea
                       value={form.message}
                       onChange={e => set('message', e.target.value)}
@@ -346,28 +272,28 @@ export default function ContactPage() {
                       onBlur={() => setFocused(null)}
                       placeholder="Describe what you're building, what problem it solves, and any timeline constraints..."
                       rows={5}
-                      style={{
-                        ...focusStyle('message'),
-                        resize: 'vertical',
-                        minHeight: '120px',
-                      }}
+                      className={cn(inputClasses, "resize-vertical min-h-[120px]")}
                     />
                   </div>
 
                   {/* How did you hear */}
                   <div>
-                    <label style={labelStyle}>How did you hear about us?</label>
+                    <label className={labelClasses}>How did you hear about us?</label>
                     <select
                       value={form.heard}
                       onChange={e => set('heard', e.target.value)}
-                      style={{ ...inputStyle, cursor: 'none' }}
+                      className={cn(inputClasses, "cursor-none appearance-none")}
                     >
-                      <option value="">Select...</option>
-                      {HEARD_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
+                      <option value="" className="bg-quantum-slate text-pure-signal">Select...</option>
+                      {HEARD_OPTIONS.map(o => (
+                        <option key={o} value={o} className="bg-quantum-slate text-pure-signal">
+                          {o}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '12px' }}>
+                  <div className="flex gap-3">
                     <Button variant="secondary" size="lg" onClick={() => setStep(1)}>
                       ← Back
                     </Button>
@@ -382,9 +308,9 @@ export default function ContactPage() {
                   </div>
 
                   {status === 'error' && (
-                      <p style={{ fontSize: '13px', color: '#E24B4A' }}>
+                      <p className="text-[13px] text-[#E24B4A]">
                       Something went wrong. Email us directly at{' '}
-                      <a href={`mailto:${SITE.email}`} style={{ color: 'var(--plasma-cyan)' }}>{SITE.email}</a>
+                      <a href={`mailto:${SITE.email}`} className="text-plasma-cyan hover:underline">{SITE.email}</a>
                     </p>
                   )}
                 </motion.div>
@@ -398,73 +324,37 @@ export default function ContactPage() {
             custom={4}
             initial="initial"
             animate="enter"
-            style={{
-              position: 'sticky',
-              top: '100px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '28px',
-            }}
+            className="md:sticky md:top-[100px] flex flex-col gap-7"
           >
             {[
               { label: 'Response time', value: 'Within 72 hours', sub: 'Usually much faster' },
               { label: 'Email us directly', value: SITE.email, sub: null, link: `mailto:${SITE.email}` },
               { label: 'Based in', value: SITE.location, sub: 'Available globally' },
             ].map((item) => (
-              <div key={item.label} style={{
-                background: 'var(--quantum-slate)',
-                border: '1px solid var(--dark-matter)',
-                borderRadius: 'var(--radius-md)',
-                padding: '20px',
-              }}>
-                <div style={{
-                  fontFamily: 'var(--font-label)',
-                  fontSize: '10px',
-                  fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.1em',
-                  color: 'var(--ghost-text)',
-                  marginBottom: '8px',
-                }}>
+              <div key={item.label} className="bg-quantum-slate border border-dark-matter rounded-md p-5">
+                <div className="font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-ghost-text mb-2">
                   {item.label}
                 </div>
                 {item.link ? (
-                  <a href={item.link} style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '13px',
-                    color: 'var(--plasma-cyan)',
-                    wordBreak: 'break-all',
-                  }}>
+                  <a href={item.link} className="font-mono text-[13px] text-plasma-cyan break-all hover:underline">
                     {item.value}
                   </a>
                 ) : (
-                  <div style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '15px',
-                    fontWeight: 600,
-                    color: 'var(--pure-signal)',
-                    marginBottom: item.sub ? '4px' : '0',
-                  }}>
+                  <div className={cn(
+                    "font-display text-[15px] font-semibold text-pure-signal",
+                    item.sub ? "mb-1" : "mb-0"
+                  )}>
                     {item.value}
                   </div>
                 )}
                 {item.sub && (
-                  <div style={{ fontSize: '12px', color: 'var(--ghost-text)' }}>{item.sub}</div>
+                  <div className="text-[12px] text-ghost-text">{item.sub}</div>
                 )}
               </div>
             ))}
           </motion.div>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 767px) {
-          .contact-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
-          .contact-grid > div:last-child { position: static !important; }
-        }
-        input::placeholder, textarea::placeholder { color: var(--ghost-text); }
-        select option { background: var(--quantum-slate); color: var(--pure-signal); }
-      `}</style>
     </section>
   )
 }

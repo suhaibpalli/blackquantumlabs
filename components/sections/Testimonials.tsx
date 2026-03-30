@@ -19,14 +19,14 @@ export default function Testimonials() {
   if (isEmpty) return null // Hide section entirely until real testimonials exist
 
   return (
-    <section className="section" style={{ background: 'var(--deep-space)' }}>
+    <section className="section bg-deep-space">
       <div className="container">
         <motion.div
           variants={staggerContainer}
           initial="initial"
           whileInView="enter"
           viewport={viewportOnce}
-          style={{ marginBottom: '56px' }}
+          className="mb-14"
         >
           <motion.div variants={fadeUpVariant} custom={0}>
             <SectionLabel>What Clients Say</SectionLabel>
@@ -34,17 +34,13 @@ export default function Testimonials() {
           <motion.h2
             variants={fadeUpVariant}
             custom={1}
-            style={{ fontSize: 'clamp(32px, 4vw, 52px)' }}
+            className="text-[clamp(2rem,4vw,3.25rem)]"
           >
             Don&apos;t take our word for it.
           </motion.h2>
         </motion.div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '16px',
-        }}>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {items.map((t, i) => (
             <motion.div
               key={i}
@@ -53,52 +49,20 @@ export default function Testimonials() {
               initial="initial"
               whileInView="enter"
               viewport={viewportOnce}
-              style={{
-                background: 'var(--quantum-slate)',
-                border: '1px solid var(--dark-matter)',
-                borderRadius: 'var(--radius-lg)',
-                padding: '32px 28px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '24px',
-              }}
+              className="bg-quantum-slate border border-dark-matter rounded-lg p-s-4 flex flex-col gap-6"
             >
               {/* Quote mark */}
-              <div style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '48px',
-                lineHeight: 1,
-                color: 'var(--plasma-cyan)',
-                opacity: 0.3,
-                marginBottom: '-8px',
-              }}>
+              <div className="font-display text-[48px] leading-none text-plasma-cyan opacity-30 mb-[-8px]">
                 &quot;
               </div>
-              <p style={{
-                fontFamily: 'var(--font-body)',
-                fontSize: '15px',
-                color: 'var(--star-white)',
-                lineHeight: 1.7,
-                fontStyle: 'italic',
-                flex: 1,
-              }}>
+              <p className="font-body text-[15px] text-star-white leading-[1.7] italic flex-1">
                 {t.quote}
               </p>
               <div>
-                <div style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  color: 'var(--pure-signal)',
-                }}>
+                <div className="font-display text-sm font-semibold text-pure-signal">
                   {t.name}
                 </div>
-                <div style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '12px',
-                  color: 'var(--ghost-text)',
-                  marginTop: '2px',
-                }}>
+                <div className="font-body text-[12px] text-ghost-text mt-[2px]">
                   {t.role}{t.company ? `, ${t.company}` : ''}
                 </div>
               </div>

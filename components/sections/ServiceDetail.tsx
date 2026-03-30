@@ -66,60 +66,35 @@ function ServiceRow({ service, index }: { service: ServiceItem; index: number })
       viewport={viewportOnce}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr auto',
-        gap: 'var(--s-4)',
-        alignItems: 'center',
-        padding: 'var(--s-4)',
-        background: hovered ? 'var(--quantum-slate)' : 'transparent',
-        border: hovered ? '1px solid rgba(0,217,255,0.2)' : '1px solid transparent',
-        borderRadius: 'var(--radius-md)',
-        transition: 'all 0.2s ease',
-        cursor: 'none',
-        position: 'relative',
-      }}
+      className={`grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-s-4 items-center p-s-4 transition-all duration-200 cursor-none relative rounded-md border ${
+        hovered ? 'bg-quantum-slate border-[rgba(0,217,255,0.2)]' : 'bg-transparent border-transparent'
+      }`}
     >
       {service.popular && (
-        <div className="badge badge-green" style={{ position: 'absolute', top: '16px', right: '120px' }}>
-          <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'currentColor', display: 'inline-block' }} />
+        <div className="badge badge-green absolute top-4 right-[120px]">
+          <span className="w-[5px] h-[5px] rounded-full bg-current inline-block" />
           Popular
         </div>
       )}
 
       <div>
-        <div style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'var(--text-lg)',
-          fontWeight: 600,
-          color: hovered ? 'var(--text-primary)' : 'var(--star-white)',
-          marginBottom: 'var(--s-1)',
-          transition: 'color 0.2s',
-        }}>
+        <div className={`font-display text-lg font-semibold transition-colors duration-200 mb-s-1 ${
+          hovered ? 'text-text-primary' : 'text-star-white'
+        }`}>
           {service.name}
         </div>
-        <div style={{
-          fontSize: 'var(--text-sm)',
-          color: 'var(--text-body)',
-          marginBottom: 'var(--s-2)',
-        }}>
+        <div className="text-sm text-text-body mb-s-2">
           {service.description}
         </div>
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+        <div className="flex gap-[6px] flex-wrap">
           {service.deliverables.map(d => (
             <span key={d} className="badge">{d}</span>
           ))}
         </div>
       </div>
 
-      <div style={{ textAlign: 'right', flexShrink: 0 }}>
-        <div style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 'var(--text-base)',
-          fontWeight: 500,
-          color: 'var(--plasma-cyan)',
-          whiteSpace: 'nowrap',
-        }}>
+      <div className="text-right shrink-0">
+        <div className="font-mono text-base font-medium text-plasma-cyan whitespace-nowrap">
           From {service.from}
         </div>
       </div>
@@ -137,36 +112,21 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       initial="initial"
       whileInView="enter"
       viewport={viewportOnce}
-      style={{ borderBottom: '1px solid var(--border-card)' }}
+      className="border-b border-border-card"
     >
       <button
         onClick={() => setOpen(!open)}
-        style={{
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: 'var(--s-4) 0',
-          background: 'none',
-          border: 'none',
-          cursor: 'none',
-          textAlign: 'left',
-          gap: 'var(--s-3)',
-        }}
+        className="w-full flex items-center justify-between py-s-4 bg-transparent border-none cursor-none text-left gap-s-3"
       >
-        <span style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'var(--text-base)',
-          fontWeight: 600,
-          color: open ? 'var(--text-primary)' : 'var(--star-white)',
-          transition: 'color 0.2s',
-        }}>
+        <span className={`font-display text-base font-semibold transition-colors duration-200 ${
+          open ? 'text-text-primary' : 'text-star-white'
+        }`}>
           {q}
         </span>
         <motion.span
           animate={{ rotate: open ? 45 : 0 }}
           transition={{ duration: 0.2 }}
-          style={{ color: 'var(--plasma-cyan)', fontSize: '20px', flexShrink: 0, lineHeight: 1 }}
+          className="text-plasma-cyan text-[20px] shrink-0 leading-none"
         >
           +
         </motion.span>
@@ -179,15 +139,9 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-            style={{ overflow: 'hidden' }}
+            className="overflow-hidden"
           >
-            <p style={{
-              fontSize: 'var(--text-sm)',
-              color: 'var(--text-body)',
-              lineHeight: 1.75,
-              paddingBottom: 'var(--s-4)',
-              maxWidth: '640px',
-            }}>
+            <p className="text-sm text-text-body leading-[1.75] pb-s-4 max-w-[640px]">
               {a}
             </p>
           </motion.div>
@@ -210,17 +164,9 @@ export default function ServiceDetail({
 
   return (
     <>
-      <section style={{
-        paddingTop: '140px',
-        paddingBottom: 'var(--s-8)',
-        background: 'var(--void)',
-        position: 'relative',
-        overflow: 'hidden',
-      }}>
-        <div aria-hidden="true" className="dot-grid" style={{
-          position: 'absolute', inset: 0, opacity: 0.3, pointerEvents: 'none',
-        }} />
-        <div className="container" style={{ position: 'relative' }}>
+      <section className="pt-[140px] pb-s-8 bg-void relative overflow-hidden">
+        <div aria-hidden="true" className="dot-grid absolute inset-0 opacity-30 pointer-events-none" />
+        <div className="container relative">
           <motion.div
             variants={staggerContainer}
             initial="initial"
@@ -233,58 +179,30 @@ export default function ServiceDetail({
             <motion.div
               variants={fadeUpVariant}
               custom={1}
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: 'var(--s-4)',
-                marginBottom: 'var(--s-4)',
-              }}
+              className="flex items-start gap-s-4 mb-s-4"
             >
-              <div style={{
-                width: '64px',
-                height: '64px',
-                borderRadius: 'var(--radius-lg)',
-                background: 'rgba(0,217,255,0.08)',
-                border: '1px solid rgba(0,217,255,0.2)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--plasma-cyan)',
-                flexShrink: 0,
-              }}>
+              <div className="w-16 h-16 rounded-lg bg-[rgba(0,217,255,0.08)] border border-[rgba(0,217,255,0.2)] flex items-center justify-center text-plasma-cyan shrink-0">
                 {CLUSTER_ICONS[clusterId]}
               </div>
               <div>
-                <h1 style={{ marginBottom: 'var(--s-2)', whiteSpace: 'pre-line' }}>
+                <h1 className="mb-s-2 whitespace-pre-line">
                   {lines.map((line, i) => (
-                    <span key={i} style={{ display: 'block' }}>
+                    <span key={i} className="block">
                       {i === 1 ? <span className="gradient-text">{line}</span> : line}
                     </span>
                   ))}
                 </h1>
-                <p style={{ fontSize: 'var(--text-base)', maxWidth: '560px' }}>
+                <p className="text-base max-w-[560px]">
                   {subheadline}
                 </p>
               </div>
             </motion.div>
 
             <motion.div variants={fadeUpVariant} custom={2}
-              style={{ display: 'flex', gap: 'var(--s-2)', flexWrap: 'wrap' }}
+              className="flex gap-s-2 flex-wrap"
             >
               {otherClusters.map(c => (
-                <Link key={c.href} href={c.href} style={{
-                  color: 'var(--ghost-text)',
-                  border: '1px solid var(--border-card)',
-                  padding: '8px 16px',
-                  borderRadius: 'var(--radius-full)',
-                  transition: 'all 0.2s',
-                  fontFamily: 'var(--font-label)',
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  textDecoration: 'none',
-                }}>
+                <Link key={c.href} href={c.href} className="text-ghost-text border border-border-card px-4 py-2 rounded-full transition-all duration-200 font-label text-[11px] font-semibold uppercase tracking-widest no-underline hover:border-[rgba(0,217,255,0.3)] hover:text-plasma-cyan">
                   {c.label}
                 </Link>
               ))}
@@ -293,22 +211,18 @@ export default function ServiceDetail({
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--deep-space)' }}>
-        <div className="container" style={{ maxWidth: '900px' }}>
+      <section className="section bg-deep-space">
+        <div className="container max-w-[900px]">
           <motion.div variants={staggerContainer} initial="initial" whileInView="enter" viewport={viewportOnce}
-            style={{ marginBottom: 'var(--s-6)' }}
+            className="mb-s-6"
           >
             <motion.div variants={fadeUpVariant} custom={0}><SectionLabel>Pricing</SectionLabel></motion.div>
-            <motion.h2 variants={fadeUpVariant} custom={1} style={{ fontSize: 'clamp(var(--text-xl), 3vw, var(--text-2xl))', marginBottom: 'var(--s-3)' }}>
+            <motion.h2 variants={fadeUpVariant} custom={1} className="text-[clamp(1.5rem,3vw,2rem)] mb-s-3">
               Clear pricing. No surprises.
             </motion.h2>
           </motion.div>
 
-          <div style={{
-            border: '1px solid var(--border-card)',
-            borderRadius: 'var(--radius-lg)',
-            overflow: 'hidden',
-          }}>
+          <div className="border border-border-card rounded-lg overflow-hidden">
             {services.map((service, i) => (
               <ServiceRow key={service.name} service={service} index={i} />
             ))}
@@ -317,13 +231,13 @@ export default function ServiceDetail({
       </section>
 
       {faqs.length > 0 && (
-        <section className="section" style={{ background: 'var(--void)' }}>
-          <div className="container" style={{ maxWidth: '800px' }}>
+        <section className="section bg-void">
+          <div className="container max-w-[800px]">
             <motion.div variants={staggerContainer} initial="initial" whileInView="enter" viewport={viewportOnce}
-              style={{ marginBottom: 'var(--s-6)' }}
+              className="mb-s-6"
             >
               <motion.div variants={fadeUpVariant} custom={0}><SectionLabel>FAQ</SectionLabel></motion.div>
-              <motion.h2 variants={fadeUpVariant} custom={1} style={{ fontSize: 'clamp(var(--text-xl), 3vw, var(--text-2xl))' }}>
+              <motion.h2 variants={fadeUpVariant} custom={1} className="text-[clamp(1.5rem,3vw,2rem)]">
                 Common questions.
               </motion.h2>
             </motion.div>
@@ -336,26 +250,25 @@ export default function ServiceDetail({
         </section>
       )}
 
-      <section style={{
-        background: 'var(--deep-space)',
-        padding: 'var(--s-8) 0',
-        borderTop: '1px solid var(--border-card)',
-      }}>
-        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--s-4)' }}>
+      <section className="bg-deep-space py-s-8 border-t border-border-card">
+        <div className="container flex items-center justify-between flex-wrap gap-s-4">
           <div>
-            <p style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px' }}>
+            <p className="font-display text-xl font-semibold text-text-primary mb-1">
               Ready to get started?
             </p>
-            <p style={{ fontSize: 'var(--text-sm)', color: 'var(--ghost-text)' }}>
+            <p className="text-sm text-ghost-text">
               Most projects start with a free 30-minute discovery call.
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 'var(--s-2)', flexWrap: 'wrap' }}>
+          <div className="flex gap-s-2 flex-wrap">
             <Button variant="primary" href="/contact" size="lg">Start a Project →</Button>
             <Button variant="secondary" href="/services" size="lg">All Services</Button>
           </div>
         </div>
       </section>
+    </>
+  )
+}
     </>
   )
 }

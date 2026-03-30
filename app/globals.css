@@ -1,73 +1,54 @@
 /* app/globals.css */
-/* ─── Design System v2 — Black Quantum Labs ─── */
+/* ─── Design System v4 — Black Quantum Labs ─── */
 @import "tailwindcss";
 
-/* ─── 1. Design Tokens ─── */
-:root {
+@theme {
   /* Foundations — 60% dominant */
-  --void:           #080810;
-  --deep-space:     #0E0E1C;
-  --quantum-slate:  #16162A;
-  --dark-matter:    #252540;
-  --ghost:          #2E2E50;
+  --color-void: #080810;
+  --color-deep-space: #0E0E1C;
+  --color-quantum-slate: #16162A;
+  --color-dark-matter: #252540;
+  --color-ghost: #2E2E50;
 
   /* Accents — 10% total */
-  --plasma-cyan:    #00D9FF;
-  --quantum-violet: #7B2FFF;
-  --signal-green:   #00FFB2;
-  --ion-purple:     #B060FF;
+  --color-plasma-cyan: #00D9FF;
+  --color-quantum-violet: #7B2FFF;
+  --color-signal-green: #00FFB2;
+  --color-ion-purple: #B060FF;
 
   /* Typography colors */
-  --pure-signal:    #F0F0FA;
-  --star-white:     #DCDCF0;
-  --muted-nebula:   #9090B8;
-  --ghost-text:     #5A5A80;
+  --color-pure-signal: #F0F0FA;
+  --color-star-white: #DCDCF0;
+  --color-muted-nebula: #9090B8;
+  --color-ghost-text: #5A5A80;
 
-  /* Semantic tokens */
-  --bg-primary:     var(--void);
-  --bg-secondary:   var(--deep-space);
-  --bg-tertiary:    var(--quantum-slate);
-  --bg-card:        var(--quantum-slate);
-  --text-primary:   var(--pure-signal);
-  --text-secondary: var(--star-white);
-  --text-body:      var(--muted-nebula);
-  --text-muted:     var(--ghost-text);
-  --border-subtle:  rgba(255,255,255,0.06);
-  --border-card:    #252540;
-  --border-active:  #00D9FF;
-  --accent-cyan:    #00D9FF;
-  --accent-violet:  #7B2FFF;
-  --accent-green:   #00FFB2;
+  /* Semantic tokens as Tailwind colors */
+  --color-bg-primary: var(--color-void);
+  --color-bg-secondary: var(--color-deep-space);
+  --color-bg-tertiary: var(--color-quantum-slate);
+  --color-bg-card: var(--color-quantum-slate);
+  --color-text-primary: var(--color-pure-signal);
+  --color-text-secondary: var(--color-star-white);
+  --color-text-body: var(--color-muted-nebula);
+  --color-text-muted: var(--color-ghost-text);
+  --color-border-subtle: rgba(255,255,255,0.06);
+  --color-border-card: #252540;
+  --color-border-active: #00D9FF;
+  --color-accent-cyan: #00D9FF;
+  --color-accent-violet: #7B2FFF;
+  --color-accent-green: #00FFB2;
 
   /* Glows */
-  --glow-cyan:      0 0 24px rgba(0,217,255,0.20), 0 0 48px rgba(0,217,255,0.08);
-  --glow-violet:    0 0 24px rgba(123,47,255,0.20), 0 0 48px rgba(123,47,255,0.08);
-  --glow-green:     0 0 24px rgba(0,255,178,0.15);
-  --glow-card-hover:0 0 24px rgba(0,217,255,0.12), 0 0 48px rgba(0,217,255,0.04);
+  --shadow-glow-cyan: 0 0 24px rgba(0,217,255,0.20), 0 0 48px rgba(0,217,255,0.08);
+  --shadow-glow-violet: 0 0 24px rgba(123,47,255,0.20), 0 0 48px rgba(123,47,255,0.08);
+  --shadow-glow-green: 0 0 24px rgba(0,255,178,0.15);
+  --shadow-glow-card-hover: 0 0 24px rgba(0,217,255,0.12), 0 0 48px rgba(0,217,255,0.04);
 
-  /* Typography Scale — Perfect Fourth (1.333) */
-  --text-xs:   12px;
-  --text-sm:   14px;
-  --text-base: 16px;
-  --text-md:   18px;
-  --text-lg:   21px;
-  --text-xl:   28px;
-  --text-2xl:  38px;
-  --text-3xl:  50px;
-  --text-4xl:  67px;
-  --text-5xl:  90px;
-
-  /* Spacing — 8pt grid */
-  --s-1:  8px;
-  --s-2:  16px;
-  --s-3:  24px;
-  --s-4:  32px;
-  --s-5:  40px;
-  --s-6:  48px;
-  --s-7:  64px;
-  --s-8:  80px;
-  --s-9:  96px;
-  --s-10: 128px;
+  /* Typography Scale */
+  --font-display: var(--font-syne), sans-serif;
+  --font-body: var(--font-dm-sans), sans-serif;
+  --font-mono: var(--font-ibm-mono), monospace;
+  --font-label: var(--font-manrope), sans-serif;
 
   /* Radius */
   --radius-xs: 4px;
@@ -75,107 +56,191 @@
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-xl: 32px;
-  --radius-full: 9999px;
 
-  /* Z-index scale */
-  --z-below:   -1;
-  --z-base:     0;
-  --z-raised:  10;
-  --z-dropdown:100;
-  --z-sticky:  500;
-  --z-overlay: 900;
-  --z-modal:    1000;
-  --z-toast:    1100;
-  --z-cursor:   9999;
+  /* Z-index scale — Prefix with --z-index- for Tailwind 4 utilities */
+  --z-index-below: -1;
+  --z-index-base: 0;
+  --z-index-raised: 10;
+  --z-index-dropdown: 100;
+  --z-index-sticky: 500;
+  --z-index-overlay: 900;
+  --z-index-modal: 1000;
+  --z-index-toast: 1100;
+  --z-index-cursor: 9999;
 
-  /* Fonts */
-  --font-display: var(--font-syne), sans-serif;
-  --font-body:    var(--font-dm-sans), sans-serif;
-  --font-mono:    var(--font-ibm-mono), monospace;
-  --font-label:   var(--font-manrope), sans-serif;
-
-  /* Legacy spacing aliases (backward compat with old token names) */
-  --s1: var(--s-1);  --s2: var(--s-2);  --s3: var(--s-3);
-  --s4: var(--s-4);  --s5: var(--s-5);  --s6: var(--s-6);
-  --s7: var(--s-7);  --s8: var(--s-8);  --s9: var(--s-9);
-  --s10: var(--s-10);
+  /* Spacing aliases for the 8pt grid tokens */
+  --spacing-s-1: 8px;
+  --spacing-s-2: 16px;
+  --spacing-s-3: 24px;
+  --spacing-s-4: 32px;
+  --spacing-s-5: 40px;
+  --spacing-s-6: 48px;
+  --spacing-s-7: 64px;
+  --spacing-s-8: 80px;
+  --spacing-s-9: 96px;
+  --spacing-s-10: 128px;
 }
 
-/* ─── 2. Reset & Base ─── */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg-primary text-text-body font-body text-base cursor-none overflow-x-hidden leading-relaxed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-text-primary leading-tight tracking-tight;
+  }
+
+  h1 { @apply text-[clamp(2.5rem,7vw,5rem)] font-bold; }
+  h2 { @apply text-[clamp(2rem,5vw,4.5rem)] font-bold; }
+  h3 { @apply text-[clamp(1.5rem,3vw,2.5rem)] font-semibold; }
+  h4 { @apply text-[clamp(1.25rem,2vw,1.75rem)] font-semibold; }
+
+  p { @apply text-text-body leading-relaxed; }
+
+  a {
+    @apply text-inherit no-underline cursor-none;
+  }
+
+  ::selection {
+    background: rgba(0, 217, 255, 0.2);
+    color: var(--color-pure-signal);
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { @apply bg-void; }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-matter rounded-[2px];
+  }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-plasma-cyan; }
 }
 
-html {
-  scroll-behavior: auto;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-body);
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  line-height: 1.7;
-  overflow-x: hidden;
-  cursor: none;
-}
-
-/* ─── 3. Typography ─── */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  color: var(--text-primary);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-h1 { font-size: clamp(var(--text-3xl), 7vw, var(--text-5xl)); font-weight: 700; }
-h2 { font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl)); font-weight: 700; }
-h3 { font-size: clamp(var(--text-xl), 3vw, var(--text-2xl)); font-weight: 600; }
-h4 { font-size: clamp(var(--text-lg), 2vw, var(--text-xl)); font-weight: 600; }
-
-p { color: var(--text-body); line-height: 1.75; }
-
-a {
-  color: inherit;
-  text-decoration: none;
-  cursor: none;
-}
-
-/* ─── 4. Selection & Scrollbar ─── */
-::selection {
-  background: rgba(0, 217, 255, 0.2);
-  color: var(--pure-signal);
-}
-
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--void); }
-::-webkit-scrollbar-thumb {
-  background: var(--dark-matter);
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover { background: var(--plasma-cyan); }
-
-/* ─── 5. Utility Classes ─── */
-.gradient-text {
+@utility gradient-text {
   background: linear-gradient(135deg, #00D9FF, #7B2FFF, #B060FF);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.gradient-text-cyan {
+@utility gradient-text-cyan {
   background: linear-gradient(135deg, #00D9FF, #00FFB2);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Animated gradient border — Von Restorff primary CTA */
+@utility gradient-text-violet {
+  background: linear-gradient(135deg, var(--color-quantum-violet), var(--color-ion-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility gradient-border {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-quantum-slate), var(--color-quantum-slate)) padding-box,
+    conic-gradient(from var(--border-angle), #00D9FF, #7B2FFF, #B060FF, #00D9FF) border-box;
+  animation: rotate-border 3s linear infinite;
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@utility section { @apply py-s-9; }
+@utility section-sm { @apply py-s-7; }
+@utility section-lg { @apply py-s-10; }
+
+@utility container {
+  @apply max-w-[1280px] mx-auto px-s-4 overflow-x-hidden;
+}
+
+@utility card {
+  @apply bg-bg-card border border-border-card rounded-lg transition-all duration-200 ease-out;
+  &:hover {
+    border-color: rgba(0, 217, 255, 0.3);
+    box-shadow: var(--shadow-glow-cyan);
+  }
+}
+
+@utility badge {
+  @apply inline-flex items-center gap-[6px] font-mono text-[10px] font-medium tracking-widest uppercase px-[10px] py-1 rounded-xs bg-deep-space border border-border-card text-ghost-text;
+}
+
+@utility badge-cyan {
+  @apply bg-[rgba(0,217,255,0.08)] border-[rgba(0,217,255,0.3)] text-plasma-cyan;
+}
+
+@utility badge-green {
+  @apply bg-[rgba(0,255,178,0.08)] border-[rgba(0,255,178,0.3)] text-signal-green;
+}
+
+@utility badge-violet {
+  @apply bg-[rgba(123,47,255,0.08)] border-[rgba(123,47,255,0.3)] text-quantum-violet;
+}
+
+@utility glass {
+  @apply backdrop-blur-[20px] bg-[rgba(14,14,28,0.8)] border border-[rgba(255,255,255,0.06)];
+}
+
+@utility noise {
+  &::after {
+    content: '';
+    @apply fixed inset-0 pointer-events-none z-cursor opacity-[0.025];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+  }
+}
+
+@utility glitch-active {
+  &::before, &::after {
+    content: attr(data-text);
+    @apply absolute inset-0 bg-inherit;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  &::before {
+    animation: glitch-clip-1 0.15s steps(1) 1;
+    color: #00D9FF;
+  }
+  &::after {
+    animation: glitch-clip-2 0.15s steps(1) 1;
+    color: #7B2FFF;
+  }
+}
+
+@utility skip-link {
+  @apply absolute -top-full left-s-2 z-toast px-s-2 py-s-1 bg-plasma-cyan text-void font-label text-sm font-semibold rounded-md transition-[top] duration-200 ease-out;
+  &:focus {
+    @apply top-s-2;
+  }
+}
+
+@utility cursor-ring-active {
+  @apply w-[52px] h-[52px] border-plasma-cyan bg-[rgba(0,217,255,0.06)] mix-blend-normal;
+}
+
+@utility cursor-ring-default {
+  @apply w-8 h-8 border-plasma-cyan/45 bg-transparent mix-blend-difference;
+}
+
 @property --border-angle {
   syntax: '<angle>';
   inherits: false;
@@ -186,184 +251,16 @@ a {
   to { --border-angle: 360deg; }
 }
 
-.gradient-border {
-  position: relative;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--quantum-slate), var(--quantum-slate)) padding-box,
-    conic-gradient(from var(--border-angle), #00D9FF, #7B2FFF, #B060FF, #00D9FF) border-box;
-  animation: rotate-border 3s linear infinite;
-}
-
-/* Dot grid texture */
-.dot-grid {
-  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* Section spacing */
-.section { padding: var(--s-9) 0; }
-.section-sm { padding: var(--s-7) 0; }
-.section-lg { padding: var(--s-10) 0; }
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 var(--s-4);
-  overflow-x: hidden;
-}
-
-/* Card base */
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-.card:hover {
-  border-color: rgba(0, 217, 255, 0.3);
-  box-shadow: var(--glow-cyan);
-}
-
-/* Badge */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: var(--radius-xs);
-  background: var(--deep-space);
-  border: 1px solid var(--border-card);
-  color: var(--ghost-text);
-}
-.badge-cyan {
-  background: rgba(0,217,255,0.08);
-  border-color: rgba(0,217,255,0.3);
-  color: var(--plasma-cyan);
-}
-.badge-green {
-  background: rgba(0,255,178,0.08);
-  border-color: rgba(0,255,178,0.3);
-  color: var(--signal-green);
-}
-
-/* Divider */
-.divider {
-  border: none;
-  border-top: 1px solid var(--border-card);
-  margin: 0;
-}
-
-/* Glass effect */
-.glass {
-  backdrop-filter: blur(20px);
-  background: rgba(14,14,28,0.8);
-  border: 1px solid rgba(255,255,255,0.06);
-}
-
-/* Noise overlay */
-.noise::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 128px 128px;
-}
-
-/* Focus visible */
-:focus-visible {
-  outline: 2px solid var(--plasma-cyan);
-  outline-offset: 3px;
-  border-radius: var(--radius-xs);
-}
-
-/* Skip link — accessibility */
-.skip-link {
-  position: absolute;
-  top: -100%;
-  left: var(--s-2);
-  z-index: var(--z-toast);
-  padding: var(--s-1) var(--s-2);
-  background: var(--plasma-cyan);
-  color: var(--void);
-  font-family: var(--font-label);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  border-radius: var(--radius-md);
-  transition: top 0.2s ease;
-}
-.skip-link:focus {
-  top: var(--s-2);
-}
-
-/* Badge violet variant */
-.badge-violet {
-  background: rgba(123,47,255,0.08);
-  border-color: rgba(123,47,255,0.3);
-  color: var(--quantum-violet);
-}
-
-/* Gradient text violet variant */
-.gradient-text-violet {
-  background: linear-gradient(135deg, var(--quantum-violet), var(--ion-purple));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ─── 6. Lenis Smooth Scroll ─── */
-html.lenis, html.lenis body {
-  height: auto;
-  position: relative;
-}
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
-
-/* ─── 7. Animations ─── */
 @keyframes glitch-clip-1 {
   0%   { clip-path: inset(20% 0 60% 0); transform: translateX(-3px); }
   50%  { clip-path: inset(50% 0 20% 0); transform: translateX(3px); }
   100% { clip-path: inset(20% 0 60% 0); transform: translateX(0); }
 }
+
 @keyframes glitch-clip-2 {
   0%   { clip-path: inset(60% 0 10% 0); transform: translateX(3px); }
   50%  { clip-path: inset(10% 0 50% 0); transform: translateX(-3px); }
   100% { clip-path: inset(60% 0 10% 0); transform: translateX(0); }
-}
-.glitch-active::before,
-.glitch-active::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.glitch-active::before {
-  animation: glitch-clip-1 0.15s steps(1) 1;
-  color: #00D9FF;
-}
-.glitch-active::after {
-  animation: glitch-clip-2 0.15s steps(1) 1;
-  color: #7B2FFF;
 }
 
 @keyframes float {
@@ -376,17 +273,34 @@ html.lenis, html.lenis body {
   50% { box-shadow: 0 0 32px rgba(0,217,255,0.4); }
 }
 
-/* ─── 8. Responsive ─── */
-@media (max-width: 768px) {
-  .container { padding: 0 var(--s-3); }
-  .section { padding: var(--s-7) 0; }
-  .section-lg { padding: var(--s-9) 0; }
+/* ─── 6. Lenis Smooth Scroll ─── */
+html.lenis, html.lenis body {
+  height: auto;
+  position: relative;
 }
-@media (max-width: 480px) {
-  .container { padding: 0 var(--s-2); }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-/* ─── 9. Cursor helpers ─── */
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container { @apply px-s-3; }
+  .section { @apply py-s-7; }
+  .section-lg { @apply py-s-9; }
+}
+@media (max-width: 480px) {
+  .container { @apply px-s-2; }
+}
+
+/* Cursor helpers */
 @media (hover: none) {
   body { cursor: auto; }
   a, button { cursor: pointer; }

@@ -8,6 +8,7 @@ import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
 import { SERVICE_CLUSTERS } from '@/constants'
 import { staggerContainer, fadeUpVariant, viewportOnce } from '@/lib/motion'
+import { cn } from '@/lib/utils'
 
 const ICONS: Record<string, React.ReactNode> = {
   hexagon: (
@@ -70,117 +71,62 @@ function ServiceCard({ cluster, index }: {
           onMouseMove={onMouseMove}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={onMouseLeave}
+          className={cn(
+            "relative overflow-hidden bg-quantum-slate rounded-lg p-7 cursor-none transition-all duration-300 will-change-transform border",
+            hovered ? "border-[rgba(0,217,255,0.35)] shadow-glow-cyan" : "border-dark-matter shadow-none"
+          )}
           style={{
-            background: 'var(--quantum-slate)',
-            border: hovered ? '1px solid rgba(0,217,255,0.35)' : '1px solid var(--dark-matter)',
-            borderRadius: 'var(--radius-lg)',
-            padding: '28px',
-            cursor: 'none',
             transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-            transition: hovered
-              ? 'border-color 0.2s ease, box-shadow 0.2s ease'
-              : 'border-color 0.3s ease, box-shadow 0.3s ease, transform 0.5s ease',
-            boxShadow: hovered
-              ? '0 0 24px rgba(0,217,255,0.18), 0 0 48px rgba(0,217,255,0.06)'
-              : 'none',
-            position: 'relative',
-            overflow: 'hidden',
-            willChange: 'transform',
           }}
         >
           {/* Glare overlay */}
           {hovered && (
             <div
               aria-hidden="true"
+              className="absolute inset-0 pointer-events-none rounded-[inherit]"
               style={{
-                position: 'absolute',
-                inset: 0,
                 background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(0,217,255,0.06) 0%, transparent 60%)`,
-                pointerEvents: 'none',
-                borderRadius: 'inherit',
               }}
             />
           )}
 
           {/* Icon */}
-          <div style={{
-            color: 'var(--plasma-cyan)',
-            marginBottom: '20px',
-            display: 'inline-flex',
-          }}>
+          <div className="text-plasma-cyan mb-5 inline-flex">
             {ICONS[cluster.icon]}
           </div>
 
           {/* Cluster label */}
-          <div style={{
-            fontFamily: 'var(--font-label)',
-            fontSize: '10px',
-            fontWeight: 600,
-            textTransform: 'uppercase',
-            letterSpacing: '0.12em',
-            color: 'var(--ghost-text)',
-            marginBottom: '8px',
-          }}>
+          <div className="font-label text-[10px] font-semibold uppercase tracking-[0.12em] text-ghost-text mb-2">
             {cluster.label}
           </div>
 
           {/* Headline */}
-          <h3 style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: '20px',
-            fontWeight: 600,
-            color: 'var(--pure-signal)',
-            lineHeight: 1.2,
-            marginBottom: '16px',
-            letterSpacing: '-0.02em',
-          }}>
+          <h3 className="font-display text-[20px] font-semibold text-pure-signal leading-[1.2] mb-4 tracking-[-0.02em]">
             {cluster.headline}
           </h3>
 
           {/* Services list */}
-          <ul style={{ listStyle: 'none', marginBottom: '24px' }}>
+          <ul className="list-none mb-6">
             {cluster.services.map((service) => (
               <li
                 key={service}
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '13px',
-                  color: 'var(--muted-nebula)',
-                  padding: '4px 0',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                }}
+                className="font-body text-[13px] text-muted-nebula py-1 flex items-center gap-2"
               >
-                <span style={{
-                  width: '3px', height: '3px',
-                  borderRadius: '50%',
-                  background: 'var(--ghost-text)',
-                  flexShrink: 0,
-                }} />
+                <span className="w-[3px] h-[3px] rounded-full bg-ghost-text shrink-0" />
                 {service}
               </li>
             ))}
           </ul>
 
           {/* Footer: price + arrow */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginTop: 'auto',
-          }}>
-            <span style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '12px',
-              color: 'var(--plasma-cyan)',
-            }}>
+          <div className="flex items-center justify-between mt-auto">
+            <span className="font-mono text-[12px] text-plasma-cyan">
               From {cluster.startingFrom}
             </span>
             <motion.span
               animate={{ x: hovered ? 4 : 0 }}
               transition={{ duration: 0.2 }}
-              style={{ color: 'var(--plasma-cyan)', fontSize: '16px' }}
+              className="text-plasma-cyan text-[16px]"
             >
               →
             </motion.span>
@@ -193,7 +139,7 @@ function ServiceCard({ cluster, index }: {
 
 export default function ServicesOverview() {
   return (
-    <section className="section" style={{ background: 'var(--void)' }}>
+    <section className="section bg-void">
       <div className="container">
         {/* Header */}
         <motion.div
@@ -201,7 +147,7 @@ export default function ServicesOverview() {
           initial="initial"
           whileInView="enter"
           viewport={viewportOnce}
-          style={{ marginBottom: '56px' }}
+          className="mb-14"
         >
           <motion.div variants={fadeUpVariant} custom={0}>
             <SectionLabel>What We Do</SectionLabel>
@@ -209,11 +155,7 @@ export default function ServicesOverview() {
           <motion.h2
             variants={fadeUpVariant}
             custom={1}
-            style={{
-              fontSize: 'clamp(32px, 4vw, 52px)',
-              maxWidth: '520px',
-              marginBottom: '16px',
-            }}
+            className="text-[clamp(32px,4vw,52px)] max-w-[520px] mb-4"
           >
             Four disciplines.
             <br />
@@ -222,19 +164,14 @@ export default function ServicesOverview() {
           <motion.p
             variants={fadeUpVariant}
             custom={2}
-            style={{ maxWidth: '440px', fontSize: '16px' }}
+            className="max-w-[440px] text-base"
           >
             No handoff friction. No agency bloat. Just precise digital craft across every layer of your product.
           </motion.p>
         </motion.div>
 
         {/* 2×2 Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '16px',
-          marginBottom: '48px',
-        }}>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4 mb-12">
           {SERVICE_CLUSTERS.map((cluster, i) => (
             <ServiceCard key={cluster.id} cluster={cluster} index={i} />
           ))}
@@ -246,7 +183,7 @@ export default function ServicesOverview() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportOnce}
           transition={{ duration: 0.5 }}
-          style={{ display: 'flex', justifyContent: 'center' }}
+          className="flex justify-center"
         >
           <Button variant="secondary" href="/services" size="lg">
             See All Services →

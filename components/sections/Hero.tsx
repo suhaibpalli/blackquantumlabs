@@ -73,19 +73,12 @@ export default function Hero() {
   return (
     <section
       ref={containerRef}
-      style={{
-        position: 'relative',
-        height: '100svh',
-        minHeight: '640px',
-        display: 'flex',
-        alignItems: 'center',
-        overflow: 'hidden',
-        background: 'var(--void)',
-      }}
+      className="relative h-[100svh] min-h-[640px] flex items-center overflow-hidden bg-void"
     >
       {/* Three.js particles — subtle parallax layer */}
       <motion.div
-        style={{ position: 'absolute', inset: 0, y: particleY }}
+        className="absolute inset-0"
+        style={{ y: particleY }}
       >
         <HeroParticles />
       </motion.div>
@@ -93,34 +86,19 @@ export default function Hero() {
       {/* Radial vignette — darkens edges so text pops */}
       <div
         aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'radial-gradient(ellipse 80% 70% at 50% 50%, transparent 30%, var(--void) 100%)',
-          zIndex: 1,
-          pointerEvents: 'none',
-        }}
+        className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_50%,transparent_30%,var(--color-void)_100%)] z-[1] pointer-events-none"
       />
 
       {/* Bottom fade to next section */}
       <div
         aria-hidden="true"
-        style={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: '200px',
-          background: 'linear-gradient(to bottom, transparent, var(--void))',
-          zIndex: 1,
-          pointerEvents: 'none',
-        }}
+        className="absolute bottom-0 left-0 right-0 h-[200px] bg-gradient-to-b from-transparent to-void z-[1] pointer-events-none"
       />
 
       {/* Hero content */}
       <motion.div
-        className="container"
-        style={{ position: 'relative', zIndex: 2, y: contentY, opacity: heroOpacity }}
+        className="container relative z-[2]"
+        style={{ y: contentY, opacity: heroOpacity }}
       >
         {/* Section label */}
         <motion.div
@@ -136,20 +114,12 @@ export default function Hero() {
 
         {/* Headline — 3 lines, each masked and revealed */}
         <h1
-          style={{
-            fontSize: 'clamp(52px, 8vw, 96px)',
-            fontFamily: 'var(--font-display)',
-            fontWeight: 700,
-            lineHeight: 1.0,
-            letterSpacing: '-0.03em',
-            color: 'var(--pure-signal)',
-            marginBottom: '28px',
-          }}
+          className="text-[clamp(52px,8vw,96px)] font-display font-bold leading-none tracking-[-0.03em] text-pure-signal mb-7"
         >
           {/* Line 1 */}
-          <div style={{ overflow: 'hidden', paddingBottom: '4px' }}>
+          <div className="overflow-hidden pb-1">
             <motion.span
-              style={{ display: 'block' }}
+              className="block"
               variants={lineVariant}
               initial="initial"
               animate="enter"
@@ -160,9 +130,9 @@ export default function Hero() {
           </div>
 
           {/* Line 2 — contains the swapping word */}
-          <div style={{ overflow: 'hidden', paddingBottom: '4px' }}>
+          <div className="overflow-hidden pb-1">
             <motion.span
-              style={{ display: 'block' }}
+              className="block"
               variants={lineVariant}
               initial="initial"
               animate="enter"
@@ -170,12 +140,7 @@ export default function Hero() {
             >
               the{' '}
               <span
-                style={{
-                  display: 'inline-block',
-                  position: 'relative',
-                  minWidth: '5ch',
-                  verticalAlign: 'bottom',
-                }}
+                className="inline-block relative min-w-[5ch] align-bottom"
               >
                 <AnimatePresence mode="wait">
                   <motion.span
@@ -184,16 +149,8 @@ export default function Hero() {
                     animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
                     exit={{ y: -40, opacity: 0, filter: 'blur(8px)' }}
                     transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] as const }}
-                    className="glitch-active"
+                    className="glitch-active inline-block relative gradient-text bg-gradient-to-r from-plasma-cyan to-quantum-violet"
                     data-text={WORDS[wordIndex]}
-                    style={{
-                      display: 'inline-block',
-                      position: 'relative',
-                      background: 'linear-gradient(135deg, #00D9FF, #7B2FFF)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
-                    }}
                   >
                     {WORDS[wordIndex]}
                   </motion.span>
@@ -203,9 +160,9 @@ export default function Hero() {
           </div>
 
           {/* Line 3 */}
-          <div style={{ overflow: 'hidden', paddingBottom: '4px' }}>
+          <div className="overflow-hidden pb-1">
             <motion.span
-              style={{ display: 'block' }}
+              className="block"
               variants={lineVariant}
               initial="initial"
               animate="enter"
@@ -222,13 +179,7 @@ export default function Hero() {
           initial="initial"
           animate="enter"
           custom={1}
-          style={{
-            fontSize: 'clamp(15px, 1.8vw, 18px)',
-            color: 'var(--muted-nebula)',
-            maxWidth: '480px',
-            lineHeight: 1.7,
-            marginBottom: '40px',
-          }}
+          className="text-[clamp(15px,1.8vw,18px)] text-muted-nebula max-w-[480px] leading-[1.7] mb-10"
         >
           Full-service digital products for startups and businesses worldwide.
           From concept to launch — web, mobile, AI, and everything between.
@@ -240,7 +191,7 @@ export default function Hero() {
           initial="initial"
           animate="enter"
           custom={2}
-          style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}
+          className="flex gap-4 flex-wrap"
         >
           <Button variant="secondary" href="/work" size="lg">
             See Our Work ↗
@@ -256,32 +207,16 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.8, duration: 0.6 }}
-        style={{
-          position: 'absolute',
-          bottom: '36px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          zIndex: 2,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '8px',
-        }}
+        className="absolute bottom-9 left-1/2 -translate-x-1/2 z-[2] flex flex-col items-center gap-2"
       >
-        <span style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: '10px',
-          letterSpacing: '0.12em',
-          color: 'var(--ghost-text)',
-          textTransform: 'uppercase',
-        }}>
+        <span className="font-mono text-[10px] tracking-[0.12em] text-ghost-text uppercase">
           scroll
         </span>
         {/* Animated chevron */}
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ color: 'var(--plasma-cyan)' }}
+          className="text-plasma-cyan"
         >
           <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
             <path

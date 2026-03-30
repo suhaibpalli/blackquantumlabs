@@ -43,47 +43,28 @@ function StatCard({ stat, label, description, index }: {
         onMouseMove={onMouseMove}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={onMouseLeave}
+        className={`bg-quantum-slate rounded-lg p-s-4 relative overflow-hidden will-change-transform cursor-none border ${
+          hovered ? 'border-[rgba(0,217,255,0.3)] shadow-glow-cyan' : 'border-dark-matter shadow-none'
+        }`}
         style={{
-          background: 'var(--quantum-slate)',
-          border: hovered ? '1px solid rgba(0,217,255,0.3)' : '1px solid var(--dark-matter)',
-          borderRadius: 'var(--radius-lg)',
-          padding: '32px 28px',
           transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
           transition: hovered
             ? 'border-color 0.2s ease, box-shadow 0.2s ease'
             : 'border-color 0.3s ease, box-shadow 0.3s ease, transform 0.5s ease',
-          boxShadow: hovered
-            ? '0 0 24px rgba(0,217,255,0.18), 0 0 48px rgba(0,217,255,0.06)'
-            : 'none',
-          position: 'relative',
-          overflow: 'hidden',
-          willChange: 'transform',
-          cursor: 'none',
         }}
       >
         {/* Glare */}
         {hovered && (
           <div
             aria-hidden="true"
+            className="absolute inset-0 pointer-events-none rounded-[inherit]"
             style={{
-              position: 'absolute',
-              inset: 0,
               background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(0,217,255,0.07) 0%, transparent 65%)`,
-              pointerEvents: 'none',
-              borderRadius: 'inherit',
             }}
           />
         )}
 
-        <div style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(36px, 4vw, 52px)',
-          fontWeight: 700,
-          color: 'var(--plasma-cyan)',
-          lineHeight: 1,
-          marginBottom: '12px',
-          letterSpacing: '-0.03em',
-        }}>
+        <div className="font-display text-[clamp(2.25rem,4vw,3.25rem)] font-bold text-plasma-cyan leading-none mb-3 tracking-tight">
           {/^\d/.test(stat) ? (
             <AnimatedCounter
               value={parseFloat(stat.replace(/[^0-9.]/g, ''))}
@@ -92,16 +73,10 @@ function StatCard({ stat, label, description, index }: {
             />
           ) : stat}
         </div>
-        <div style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: '16px',
-          fontWeight: 600,
-          color: 'var(--pure-signal)',
-          marginBottom: '8px',
-        }}>
+        <div className="font-display text-base font-semibold text-pure-signal mb-2">
           {label}
         </div>
-        <p style={{ fontSize: 'var(--text-sm)', lineHeight: 1.6, color: 'var(--muted-nebula)' }}>
+        <p className="text-sm leading-relaxed text-muted-nebula">
           {description}
         </p>
       </div>
@@ -111,14 +86,14 @@ function StatCard({ stat, label, description, index }: {
 
 export default function WhyBQL() {
   return (
-    <section className="section" style={{ background: 'var(--void)' }}>
+    <section className="section bg-void">
       <div className="container">
         <motion.div
           variants={staggerContainer}
           initial="initial"
           whileInView="enter"
           viewport={viewportOnce}
-          style={{ marginBottom: '56px' }}
+          className="mb-14"
         >
           <motion.div variants={fadeUpVariant} custom={0}>
             <SectionLabel>Why Black Quantum Labs</SectionLabel>
@@ -126,7 +101,7 @@ export default function WhyBQL() {
           <motion.h2
             variants={fadeUpVariant}
             custom={1}
-            style={{ fontSize: 'clamp(32px, 4vw, 52px)', maxWidth: '480px' }}
+            className="text-[clamp(2rem,4vw,3.25rem)] max-w-[480px]"
           >
             Built different.
             <br />
@@ -134,11 +109,7 @@ export default function WhyBQL() {
           </motion.h2>
         </motion.div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-          gap: '16px',
-        }}>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {WHY_BQL.map((item, i) => (
             <StatCard key={item.label} {...item} index={i} />
           ))}

@@ -8,6 +8,7 @@ import SectionLabel from '@/components/ui/SectionLabel'
 import Button from '@/components/ui/Button'
 import { SERVICE_CLUSTERS } from '@/constants'
 import { fadeUpVariant, staggerContainer, viewportOnce } from '@/lib/motion'
+import { cn } from '@/lib/utils'
 
 const FULL_SERVICES: Record<string, {
   name: string
@@ -72,82 +73,39 @@ function ServiceRow({ service }: { service: typeof FULL_SERVICES['product'][numb
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr auto',
-        gap: '16px',
-        alignItems: 'center',
-        padding: '20px 24px',
-        background: hovered ? 'var(--quantum-slate)' : 'transparent',
-        border: hovered ? '1px solid rgba(0,217,255,0.2)' : '1px solid transparent',
-        borderRadius: 'var(--radius-md)',
-        transition: 'all 0.2s ease',
-        cursor: 'none',
-        position: 'relative',
-      }}
+      className={cn(
+        "grid grid-cols-[1fr_auto] gap-4 items-center px-6 py-5 rounded-md transition-all duration-200 cursor-none relative border",
+        hovered ? "bg-quantum-slate border-[rgba(0,217,255,0.2)]" : "bg-transparent border-transparent"
+      )}
     >
       {service.popular && (
-        <div style={{
-          position: 'absolute',
-          top: '20px',
-          right: '100px',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '9px',
-          color: 'var(--signal-green)',
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '5px',
-        }}>
-          <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--signal-green)', display: 'inline-block' }} />
+        <div className="absolute top-5 right-[100px] font-mono text-[9px] text-signal-green tracking-[0.1em] uppercase flex items-center gap-[5px]">
+          <span className="w-[5px] h-[5px] rounded-full bg-signal-green inline-block" />
           Popular
         </div>
       )}
 
       <div>
-        <div style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: '16px',
-          fontWeight: 600,
-          color: hovered ? 'var(--pure-signal)' : 'var(--star-white)',
-          marginBottom: '4px',
-          transition: 'color 0.2s',
-        }}>
+        <div className={cn(
+          "font-display text-[16px] font-semibold mb-1 transition-colors duration-200",
+          hovered ? "text-pure-signal" : "text-star-white"
+        )}>
           {service.name}
         </div>
-        <div style={{
-          fontSize: '13px',
-          color: 'var(--muted-nebula)',
-          marginBottom: '8px',
-        }}>
+        <div className="text-[13px] text-muted-nebula mb-2">
           {service.description}
         </div>
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+        <div className="flex gap-1.5 flex-wrap">
           {service.deliverables.map(d => (
-            <span key={d} style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '10px',
-              color: 'var(--ghost-text)',
-              background: 'var(--deep-space)',
-              border: '1px solid var(--dark-matter)',
-              borderRadius: '4px',
-              padding: '2px 7px',
-            }}>
+            <span key={d} className="font-mono text-[10px] text-ghost-text bg-deep-space border border-dark-matter rounded-[4px] px-[7px] py-[2px]">
               {d}
             </span>
           ))}
         </div>
       </div>
 
-      <div style={{ textAlign: 'right', flexShrink: 0 }}>
-        <div style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: '14px',
-          fontWeight: 500,
-          color: 'var(--plasma-cyan)',
-          whiteSpace: 'nowrap',
-        }}>
+      <div className="text-right shrink-0">
+        <div className="font-mono text-[14px] font-medium text-plasma-cyan whitespace-nowrap">
           From {service.from}
         </div>
       </div>
@@ -165,38 +123,22 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       initial="initial"
       whileInView="enter"
       viewport={viewportOnce}
-      style={{
-        borderBottom: '1px solid var(--dark-matter)',
-      }}
+      className="border-b border-dark-matter"
     >
       <button
         onClick={() => setOpen(!open)}
-        style={{
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '20px 0',
-          background: 'none',
-          border: 'none',
-          cursor: 'none',
-          textAlign: 'left',
-          gap: '16px',
-        }}
+        className="w-full flex items-center justify-between py-5 bg-transparent border-none cursor-none text-left gap-4"
       >
-        <span style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: '16px',
-          fontWeight: 600,
-          color: open ? 'var(--pure-signal)' : 'var(--star-white)',
-          transition: 'color 0.2s',
-        }}>
+        <span className={cn(
+          "font-display text-[16px] font-semibold transition-colors duration-200",
+          open ? "text-pure-signal" : "text-star-white"
+        )}>
           {q}
         </span>
         <motion.span
           animate={{ rotate: open ? 45 : 0 }}
           transition={{ duration: 0.2 }}
-          style={{ color: 'var(--plasma-cyan)', fontSize: '20px', flexShrink: 0, lineHeight: 1 }}
+          className="text-plasma-cyan text-[20px] shrink-0 leading-none"
         >
           +
         </motion.span>
@@ -209,15 +151,9 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as const }}
-            style={{ overflow: 'hidden' }}
+            className="overflow-hidden"
           >
-              <p style={{
-              fontSize: '14px',
-              color: 'var(--muted-nebula)',
-              lineHeight: 1.75,
-              paddingBottom: '20px',
-              maxWidth: '640px',
-            }}>
+              <p className="text-[14px] text-muted-nebula leading-[1.75] pb-5 max-w-[640px]">
               {a}
             </p>
           </motion.div>
@@ -231,39 +167,28 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <section style={{ paddingTop: '140px', paddingBottom: 'var(--s-8)', background: 'var(--void)' }}>
+      <section className="pt-[140px] pb-s-8 bg-void">
         <div className="container">
           <motion.div variants={fadeUpVariant} custom={0} initial="initial" animate="enter">
             <SectionLabel>Services</SectionLabel>
           </motion.div>
           <motion.h1 variants={fadeUpVariant} custom={1} initial="initial" animate="enter"
-            style={{ maxWidth: '640px', marginBottom: '20px' }}
+            className="max-w-[640px] mb-5"
           >
             Everything your product needs.
             <br />
             <span className="gradient-text">Nothing it doesn&apos;t.</span>
           </motion.h1>
           <motion.p variants={fadeUpVariant} custom={2} initial="initial" animate="enter"
-            style={{ maxWidth: '480px', fontSize: '16px', marginBottom: '40px' }}
+            className="max-w-[480px] text-base mb-10"
           >
             Four disciplines. One studio. No handoff friction, no agency bloat — just precise digital craft.
           </motion.p>
           <motion.div variants={fadeUpVariant} custom={3} initial="initial" animate="enter"
-            style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}
+            className="flex gap-3 flex-wrap"
           >
             {SERVICE_CLUSTERS.map(c => (
-              <Link key={c.id} href={c.href} style={{
-                fontFamily: 'var(--font-label)',
-                fontSize: '11px',
-                fontWeight: 600,
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: 'var(--muted-nebula)',
-                border: '1px solid var(--dark-matter)',
-                padding: '8px 16px',
-                borderRadius: '100px',
-                transition: 'all 0.2s',
-              }}>
+              <Link key={c.id} href={c.href} className="font-label text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-nebula border border-dark-matter px-4 py-2 rounded-full transition-all duration-200">
                 {c.label}
               </Link>
             ))}
@@ -276,8 +201,10 @@ export default function ServicesPage() {
         <section
           key={cluster.id}
           id={cluster.id}
-          className="section"
-          style={{ background: ci % 2 === 0 ? 'var(--void)' : 'var(--deep-space)' }}
+          className={cn(
+            "section",
+            ci % 2 === 0 ? "bg-void" : "bg-deep-space"
+          )}
         >
           <div className="container">
             <motion.div
@@ -285,23 +212,19 @@ export default function ServicesPage() {
               initial="initial"
               whileInView="enter"
               viewport={viewportOnce}
-              style={{ marginBottom: '40px' }}
+              className="mb-10"
             >
               <motion.div variants={fadeUpVariant} custom={0}>
                 <SectionLabel>{cluster.label}</SectionLabel>
               </motion.div>
               <motion.h2 variants={fadeUpVariant} custom={1}
-                style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', maxWidth: '480px' }}
+                className="text-[clamp(28px,3.5vw,44px)] max-w-[480px]"
               >
                 {cluster.headline}
               </motion.h2>
             </motion.div>
 
-            <div style={{
-              border: '1px solid var(--dark-matter)',
-              borderRadius: 'var(--radius-lg)',
-              overflow: 'hidden',
-            }}>
+            <div className="border border-dark-matter rounded-lg overflow-hidden">
               {(FULL_SERVICES[cluster.id] || []).map((service, si) => (
                 <motion.div
                   key={service.name}
@@ -310,7 +233,9 @@ export default function ServicesPage() {
                   initial="initial"
                   whileInView="enter"
                   viewport={viewportOnce}
-                  style={{ borderBottom: si < (FULL_SERVICES[cluster.id].length - 1) ? '1px solid var(--dark-matter)' : 'none' }}
+                  className={cn(
+                    si < (FULL_SERVICES[cluster.id].length - 1) ? "border-b border-dark-matter" : "border-b-0"
+                  )}
                 >
                   <ServiceRow service={service} />
                 </motion.div>
@@ -323,17 +248,9 @@ export default function ServicesPage() {
               initial="initial"
               whileInView="enter"
               viewport={viewportOnce}
-              style={{ marginTop: 'var(--s-4)', textAlign: 'right' }}
+              className="mt-s-4 text-right"
             >
-              <Link href={cluster.href} style={{
-                fontFamily: 'var(--font-label)',
-                fontSize: '12px',
-                fontWeight: 600,
-                color: 'var(--plasma-cyan)',
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                transition: 'opacity 0.2s',
-              }}>
+              <Link href={cluster.href} className="font-label text-[12px] font-semibold text-plasma-cyan tracking-[0.06em] uppercase transition-opacity duration-200">
                 Explore {cluster.label} →
               </Link>
             </motion.div>
@@ -342,14 +259,14 @@ export default function ServicesPage() {
       ))}
 
       {/* FAQ */}
-      <section className="section" style={{ background: 'var(--void)' }}>
-        <div className="container" style={{ maxWidth: '800px' }}>
+      <section className="section bg-void">
+        <div className="container max-w-[800px]">
           <motion.div variants={staggerContainer} initial="initial" whileInView="enter" viewport={viewportOnce}
-            style={{ marginBottom: '48px' }}
+            className="mb-12"
           >
             <motion.div variants={fadeUpVariant} custom={0}><SectionLabel>FAQ</SectionLabel></motion.div>
             <motion.h2 variants={fadeUpVariant} custom={1}
-              style={{ fontSize: 'clamp(28px, 3.5vw, 44px)' }}
+              className="text-[clamp(28px,3.5vw,44px)]"
             >
               Questions we always get.
             </motion.h2>
@@ -364,24 +281,20 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA */}
-      <section style={{
-        background: 'var(--deep-space)',
-        padding: 'var(--s-9) 0',
-        borderTop: '1px solid var(--dark-matter)',
-      }}>
-        <div className="container" style={{ textAlign: 'center' }}>
+      <section className="bg-deep-space py-s-9 border-t border-dark-matter">
+        <div className="container text-center">
           <motion.h2 variants={fadeUpVariant} custom={0} initial="initial" whileInView="enter" viewport={viewportOnce}
-            style={{ marginBottom: '16px', fontSize: 'clamp(28px, 4vw, 52px)' }}
+            className="mb-4 text-[clamp(28px,4vw,52px)]"
           >
             Ready to build something?
           </motion.h2>
           <motion.p variants={fadeUpVariant} custom={1} initial="initial" whileInView="enter" viewport={viewportOnce}
-            style={{ marginBottom: '36px', maxWidth: '400px', margin: '0 auto 36px' }}
+            className="mb-9 max-w-[400px] mx-auto"
           >
             Tell us what you need. We&apos;ll scope it, price it, and ship it.
           </motion.p>
           <motion.div variants={fadeUpVariant} custom={2} initial="initial" whileInView="enter" viewport={viewportOnce}
-            style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}
+            className="flex gap-3 justify-center flex-wrap"
           >
             <Button variant="primary" href="/contact" size="lg">Start a Project →</Button>
             <Button variant="secondary" href="/work" size="lg">See Our Work ↗</Button>

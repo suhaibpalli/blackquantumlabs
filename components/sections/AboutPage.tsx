@@ -18,18 +18,10 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero / Manifesto */}
-      <section style={{
-        paddingTop: '140px',
-        paddingBottom: 'var(--s-9)',
-        background: 'var(--void)',
-        position: 'relative',
-        overflow: 'hidden',
-      }}>
-        <div aria-hidden="true" className="dot-grid" style={{
-          position: 'absolute', inset: 0, opacity: 0.3, pointerEvents: 'none',
-        }} />
+      <section className="pt-[140px] pb-s-9 bg-void relative overflow-hidden">
+        <div aria-hidden="true" className="dot-grid absolute inset-0 opacity-30 pointer-events-none" />
 
-        <div className="container" style={{ position: 'relative', maxWidth: '820px' }}>
+        <div className="container relative max-w-[820px]">
           <motion.div variants={fadeUpVariant} custom={0} initial="initial" animate="enter">
             <SectionLabel>About</SectionLabel>
           </motion.div>
@@ -40,15 +32,7 @@ export default function AboutPage() {
             custom={1}
             initial="initial"
             animate="enter"
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(28px, 4vw, 52px)',
-              fontWeight: 700,
-              color: '#F0F0FA',
-              lineHeight: 1.15,
-              letterSpacing: '-0.025em',
-              marginBottom: '40px',
-            }}
+            className="font-display text-[clamp(28px,4vw,52px)] font-bold text-pure-signal leading-[1.15] tracking-[-0.025em] mb-10"
           >
             Most agencies are built to look big.
             We&apos;re built to{' '}
@@ -59,16 +43,16 @@ export default function AboutPage() {
             variants={staggerContainer}
             initial="initial"
             animate="enter"
-            style={{ maxWidth: '600px' }}
+            className="max-w-[600px]"
           >
             <motion.p variants={fadeUpVariant} custom={2}
-              style={{ fontSize: '17px', lineHeight: 1.8, marginBottom: '24px', color: 'var(--star-white)' }}
+              className="text-[17px] leading-[1.8] mb-6 text-star-white"
             >
               Black Quantum Labs is a precision digital studio based in Chennai, India.
               We build web products, mobile apps, and AI-powered systems for startups and businesses worldwide.
             </motion.p>
             <motion.p variants={fadeUpVariant} custom={3}
-              style={{ fontSize: '16px', lineHeight: 1.8, color: 'var(--muted-nebula)' }}
+              className="text-base leading-[1.8] text-muted-nebula"
             >
               We started BQL because we were tired of the same agency playbook — oversell the pitch, underdeliver the product,
               disappear after launch. We do the opposite. Small team, direct communication, and a genuine obsession with
@@ -79,26 +63,26 @@ export default function AboutPage() {
       </section>
 
       {/* Anonymous team framing */}
-      <section style={{ background: 'var(--deep-space)', padding: 'var(--s-9) 0' }}>
-        <div className="container" style={{ maxWidth: '720px' }}>
+      <section className="bg-deep-space py-s-9">
+        <div className="container max-w-[720px]">
           <motion.div variants={fadeUpVariant} custom={0} initial="initial" whileInView="enter" viewport={viewportOnce}>
             <SectionLabel>The Studio</SectionLabel>
           </motion.div>
           <motion.h2 variants={fadeUpVariant} custom={1} initial="initial" whileInView="enter" viewport={viewportOnce}
-            style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', marginBottom: '24px' }}
+            className="text-[clamp(28px,3.5vw,44px)] mb-6"
           >
             We work without faces.
             <br />
             <span className="gradient-text">By design.</span>
           </motion.h2>
           <motion.p variants={fadeUpVariant} custom={2} initial="initial" whileInView="enter" viewport={viewportOnce}
-            style={{ fontSize: '16px', lineHeight: 1.8, marginBottom: '20px', color: 'var(--star-white)' }}
+            className="text-base leading-[1.8] mb-5 text-star-white"
           >
             The people behind BQL operate anonymously on purpose.
             We believe the work should be the loudest thing in the room — not our LinkedIn profiles.
           </motion.p>
           <motion.p variants={fadeUpVariant} custom={3} initial="initial" whileInView="enter" viewport={viewportOnce}
-            style={{ fontSize: '15px', lineHeight: 1.8, color: 'var(--muted-nebula)' }}
+            className="text-[15px] leading-[1.8] text-muted-nebula"
           >
             When you work with BQL, you work with a small, focused team of engineers and designers who care deeply
             about what they ship. We pull in specialists as projects require — always the right skill, never unnecessary overhead.
@@ -107,24 +91,20 @@ export default function AboutPage() {
       </section>
 
       {/* Values — 4 cards */}
-      <section className="section" style={{ background: 'var(--void)' }}>
+      <section className="section bg-void">
         <div className="container">
           <motion.div variants={staggerContainer} initial="initial" whileInView="enter" viewport={viewportOnce}
-            style={{ marginBottom: '48px' }}
+            className="mb-12"
           >
             <motion.div variants={fadeUpVariant} custom={0}><SectionLabel>Values</SectionLabel></motion.div>
             <motion.h2 variants={fadeUpVariant} custom={1}
-              style={{ fontSize: 'clamp(28px, 3.5vw, 44px)' }}
+              className="text-[clamp(28px,3.5vw,44px)]"
             >
               What we stand for.
             </motion.h2>
           </motion.div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '16px',
-          }}>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
             {VALUES.map((v, i) => (
               <motion.div
                 key={v.name}
@@ -133,31 +113,15 @@ export default function AboutPage() {
                 initial="initial"
                 whileInView="enter"
                 viewport={viewportOnce}
-                style={{
-                  background: 'var(--quantum-slate)',
-                  border: '1px solid var(--dark-matter)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '28px',
-                }}
+                className="bg-quantum-slate border border-dark-matter rounded-lg p-7"
               >
-                <div style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '18px',
-                  color: 'var(--plasma-cyan)',
-                  marginBottom: '16px',
-                }}>
+                <div className="font-mono text-[18px] text-plasma-cyan mb-4">
                   {v.icon}
                 </div>
-                <div style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '18px',
-                  fontWeight: 600,
-              color: 'var(--pure-signal)',
-                  marginBottom: '8px',
-                }}>
+                <div className="font-display text-[18px] font-semibold text-pure-signal mb-2">
                   {v.name}
                 </div>
-                <p style={{ fontSize: '14px', lineHeight: 1.65, color: 'var(--muted-nebula)' }}>
+                <p className="text-[14px] leading-[1.65] text-muted-nebula">
                   {v.description}
                 </p>
               </motion.div>
@@ -167,17 +131,13 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section style={{
-        background: 'var(--deep-space)',
-        padding: 'var(--s-8) 0',
-        borderTop: '1px solid var(--dark-matter)',
-      }}>
-        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '24px' }}>
+      <section className="bg-deep-space py-s-8 border-t border-dark-matter">
+        <div className="container flex items-center justify-between flex-wrap gap-6">
           <div>
-            <p style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--pure-signal)', marginBottom: '4px' }}>
+            <p className="font-display text-[22px] font-semibold text-pure-signal mb-1">
               Work with us.
             </p>
-            <p style={{ fontSize: '14px', color: 'var(--muted-nebula)' }}>
+            <p className="text-[14px] text-muted-nebula">
               {SITE.email} · {SITE.location}
             </p>
           </div>

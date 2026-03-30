@@ -84,72 +84,29 @@ function StepContent({
       initial="initial"
       whileInView="enter"
       viewport={viewportOnce}
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        gap: 'var(--s-8)',
-        alignItems: 'center',
-        padding: 'var(--s-9) 0',
-        opacity: isActive ? 1 : 0.3,
-        transition: 'opacity 0.6s ease',
-      }}
-      className="step-content"
+      className={`grid grid-cols-1 md:grid-cols-2 gap-s-8 items-center py-s-9 transition-opacity duration-700 ease-in-out ${
+        isActive ? 'opacity-100' : 'opacity-30'
+      }`}
     >
       <div>
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 'var(--s-3)',
-          marginBottom: 'var(--s-4)',
-        }}>
-          <div style={{
-            width: '48px',
-            height: '48px',
-            borderRadius: 'var(--radius-md)',
-            background: 'var(--quantum-slate)',
-            border: '1px solid var(--border-card)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'var(--plasma-cyan)',
-            flexShrink: 0,
-          }}>
+        <div className="flex items-center gap-s-3 mb-s-4">
+          <div className="w-12 h-12 rounded-md bg-quantum-slate border border-border-card flex items-center justify-center text-plasma-cyan shrink-0">
             {step.icon}
           </div>
-          <div style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: 'var(--text-xs)',
-            color: 'var(--plasma-cyan)',
-            letterSpacing: '0.1em',
-          }}>
+          <div className="font-mono text-xs text-plasma-cyan tracking-widest">
             {step.number}
           </div>
         </div>
 
-        <h3 style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(var(--text-2xl), 3vw, var(--text-3xl))',
-          fontWeight: 700,
-          color: 'var(--text-primary)',
-          lineHeight: 1.15,
-          letterSpacing: '-0.025em',
-          marginBottom: 'var(--s-3)',
-          whiteSpace: 'pre-line',
-        }}>
+        <h3 className="font-display text-[clamp(2.25rem,3vw,3rem)] font-bold text-text-primary leading-[1.15] tracking-tight mb-s-3 whitespace-pre-line">
           {step.headline}
         </h3>
 
-        <p style={{
-          fontSize: 'var(--text-base)',
-          color: 'var(--text-body)',
-          lineHeight: 1.75,
-          marginBottom: 'var(--s-4)',
-          maxWidth: '440px',
-        }}>
+        <p className="text-base text-text-body leading-[1.75] mb-s-4 max-w-[440px]">
           {step.body}
         </p>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--s-1)', maxWidth: '480px' }}>
+        <div className="flex flex-wrap gap-s-1 max-w-[480px]">
           {step.detail.split(' · ').map(item => (
             <span key={item} className="badge">{item}</span>
           ))}
@@ -158,46 +115,13 @@ function StepContent({
 
       <div
         aria-hidden="true"
-        style={{
-          position: 'relative',
-          height: '320px',
-          background: 'var(--deep-space)',
-          borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--border-card)',
-          overflow: 'hidden',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
+        className="relative h-[200px] md:h-[320px] bg-deep-space rounded-lg border border-border-card overflow-hidden flex items-center justify-center"
       >
-        <div style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: '120px',
-          fontWeight: 800,
-          color: 'rgba(0,217,255,0.04)',
-          lineHeight: 1,
-          userSelect: 'none',
-          pointerEvents: 'none',
-        }}>
+        <div className="font-display text-[120px] font-extrabold text-[rgba(0,217,255,0.04)] leading-none select-none pointer-events-none">
           {step.number}
         </div>
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'radial-gradient(ellipse 60% 40% at 50% 50%, rgba(0,217,255,0.06) 0%, transparent 70%)',
-        }} />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_50%,rgba(0,217,255,0.06)_0%,transparent_70%)]" />
       </div>
-
-      <style>{`
-        @media (max-width: 767px) {
-          .step-content {
-            grid-template-columns: 1fr !important;
-          }
-          .step-content > div:last-child {
-            height: 200px !important;
-          }
-        }
-      `}</style>
     </motion.div>
   )
 }
@@ -231,10 +155,7 @@ export default function ProcessNarrative() {
   return (
     <section
       ref={containerRef}
-      style={{
-        background: 'var(--void)',
-        position: 'relative',
-      }}
+      className="bg-void relative"
     >
       <div className="container">
         <motion.div
@@ -243,31 +164,16 @@ export default function ProcessNarrative() {
           initial="initial"
           whileInView="enter"
           viewport={viewportOnce}
-          style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            marginBottom: 'var(--s-7)',
-            flexWrap: 'wrap',
-            gap: 'var(--s-4)',
-          }}
+          className="flex items-end justify-between mb-s-7 flex-wrap gap-s-4"
         >
           <div>
             <SectionLabel>How We Work</SectionLabel>
-            <h2 style={{
-              fontSize: 'clamp(var(--text-2xl), 4vw, var(--text-4xl))',
-              maxWidth: '480px',
-            }}>
+            <h2 className="text-[clamp(2.25rem,4vw,3.75rem)] max-w-[480px]">
               A process built for{' '}
               <span className="gradient-text">precision.</span>
             </h2>
           </div>
-          <p style={{
-            fontSize: 'var(--text-base)',
-            color: 'var(--text-body)',
-            maxWidth: '360px',
-            lineHeight: 1.7,
-          }}>
+          <p className="text-base text-text-body max-w-[360px] leading-[1.7]">
             Scroll through how we take a project from first conversation to lasting product.
           </p>
         </motion.div>
@@ -276,12 +182,7 @@ export default function ProcessNarrative() {
           <StepContent key={step.number} step={step} isActive={activeStep === i} index={i} />
         ))}
 
-        <div style={{
-          borderTop: '1px solid var(--border-card)',
-          paddingTop: 'var(--s-7)',
-          marginTop: 'var(--s-4)',
-          textAlign: 'center',
-        }}>
+        <div className="border-t border-border-card pt-s-7 mt-s-4 text-center">
           <motion.div
             variants={fadeUpVariant}
             custom={0}
@@ -289,16 +190,10 @@ export default function ProcessNarrative() {
             whileInView="enter"
             viewport={viewportOnce}
           >
-            <p style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(var(--text-xl), 3vw, var(--text-2xl))',
-              fontWeight: 700,
-              color: 'var(--text-primary)',
-              marginBottom: 'var(--s-3)',
-            }}>
+            <p className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold text-text-primary mb-s-3">
               Ready to start the process?
             </p>
-            <div style={{ display: 'flex', gap: 'var(--s-2)', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <div className="flex gap-s-2 justify-center flex-wrap">
               <Button variant="primary" href="/contact" size="lg">
                 Start a Project →
               </Button>

@@ -15,44 +15,25 @@ const INDUSTRIES = [
 
 export default function TrustedBy() {
   return (
-    <section style={{
-      background: 'var(--void)',
-      padding: 'var(--s-7) 0',
-      borderBottom: '1px solid var(--border-card)',
-    }}>
+    <section className="bg-void py-s-7 border-b border-border-card">
       <div className="container">
         <motion.div
           variants={staggerContainer}
           initial="initial"
           whileInView="enter"
           viewport={viewportOnce}
-          style={{ marginBottom: 'var(--s-5)' }}
+          className="mb-s-5"
         >
           <motion.p
             variants={fadeUpVariant}
             custom={0}
-            style={{
-              fontFamily: 'var(--font-label)',
-              fontSize: '10px',
-              fontWeight: 600,
-              textTransform: 'uppercase',
-              letterSpacing: '0.12em',
-              color: 'var(--ghost-text)',
-              textAlign: 'center',
-              marginBottom: 'var(--s-4)',
-            }}
+            className="font-label text-[10px] font-semibold uppercase tracking-[0.12em] text-ghost-text text-center mb-s-4"
           >
             Industries we build for
           </motion.p>
         </motion.div>
 
-        <div style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          alignItems: 'center',
-          gap: 'var(--s-2)',
-        }}>
+        <div className="flex flex-wrap justify-center items-center gap-s-2">
           {INDUSTRIES.map((industry, i) => (
             <motion.div
               key={industry.name}
@@ -61,21 +42,10 @@ export default function TrustedBy() {
               initial="initial"
               whileInView="enter"
               viewport={viewportOnce}
-              style={{
-                padding: 'var(--s-2) var(--s-4)',
-                opacity: 0.5,
-                transition: 'opacity 0.2s ease',
-              }}
+              className="px-s-4 py-s-2 opacity-50 transition-opacity duration-200 ease-in-out hover:opacity-100"
               whileHover={{ opacity: 1 }}
             >
-              <span style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'var(--text-lg)',
-                fontWeight: 700,
-                color: 'var(--star-white)',
-                letterSpacing: '-0.02em',
-                whiteSpace: 'nowrap',
-              }}>
+              <span className="font-display text-lg font-bold text-star-white tracking-tight whitespace-nowrap">
                 {industry.name}
               </span>
             </motion.div>
