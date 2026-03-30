@@ -38,12 +38,13 @@ function StatCard({ stat, label, description, index }: {
       whileInView="enter"
       initial="initial"
       viewport={viewportOnce}
+      className="h-full"
     >
       <div
         onMouseMove={onMouseMove}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={onMouseLeave}
-        className={`bg-quantum-slate rounded-lg p-s-4 relative overflow-hidden will-change-transform cursor-none border ${
+        className={`bg-quantum-slate rounded-lg p-s-4 relative h-full flex flex-col overflow-hidden will-change-transform cursor-none border ${
           hovered ? 'border-[rgba(0,217,255,0.3)] shadow-glow-cyan' : 'border-dark-matter shadow-none'
         }`}
         style={{

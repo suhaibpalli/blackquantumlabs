@@ -1,5 +1,6 @@
 // components/layout/Footer.tsx
 import Link from 'next/link'
+import Logo from '@/components/ui/Logo'
 import { SITE, FOOTER_LINKS } from '@/constants'
 
 export default function Footer() {
@@ -12,9 +13,10 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-[1fr_repeat(3,auto)] gap-8 md:gap-12 mb-16">
           {/* Brand column */}
           <div className="col-span-2 md:col-span-1">
-            <Link href="/">
-              <span className="font-display text-[22px] font-bold text-text-primary tracking-[-0.02em] block mb-3">
-                BQL
+            <Link href="/" className="flex items-center gap-3 mb-4 group">
+              <Logo className="text-accent-cyan group-hover:text-text-primary" size={32} />
+              <span className="font-display text-[22px] font-bold text-text-primary tracking-[-0.02em]">
+                {SITE.name}
               </span>
             </Link>
             <p className="text-[13px] text-text-muted max-w-[220px] leading-[1.65] mb-5">
@@ -31,7 +33,7 @@ export default function Footer() {
           {/* Link columns */}
           {FOOTER_LINKS.map((col) => (
             <div key={col.heading}>
-              <div className="font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-text-muted mb-4">
+              <div className="font-label text-[10px] font-semibold uppercase tracking-widest text-text-muted mb-4">
                 {col.heading}
               </div>
               <ul className="list-none flex flex-col gap-2.5">

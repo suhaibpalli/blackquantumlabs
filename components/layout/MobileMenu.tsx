@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import Button from '@/components/ui/Button'
+import Logo from '@/components/ui/Logo'
 import { NAV_LINKS, SITE } from '@/constants'
 
 interface MobileMenuProps {
@@ -26,6 +27,14 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           transition={{ duration: 0.3 }}
           className="fixed inset-0 bg-bg-primary z-cursor flex flex-col justify-center px-s-4"
         >
+          <div className="absolute top-6 left-6">
+            <Link href="/" onClick={onClose} className="flex items-center gap-3">
+              <Logo className="text-accent-cyan" size={32} />
+              <span className="font-display text-[18px] font-bold text-text-primary tracking-[-0.02em]">
+                {SITE.name}
+              </span>
+            </Link>
+          </div>
           <nav className="flex flex-col gap-2">
             {NAV_LINKS.map((link, i) => (
               <motion.div
@@ -39,7 +48,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   href={link.href}
                   onClick={onClose}
                   className={`
-                    font-display text-4xl font-bold block py-3 min-h-[64px] leading-none
+                    font-display text-4xl font-bold block py-3 min-h-s-7 leading-none
                     ${pathname === link.href ? 'text-accent-cyan' : 'text-text-primary'}
                   `}
                 >

@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 import Button from '@/components/ui/Button'
+import Logo from '@/components/ui/Logo'
 import MobileMenu from '@/components/layout/MobileMenu'
 import { NAV_LINKS } from '@/constants'
 import { clsx, type ClassValue } from 'clsx'
@@ -48,9 +49,10 @@ export default function Nav() {
       >
         <div className="container h-full flex items-center justify-between px-4 md:px-s-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-3 group">
+            <Logo className="text-accent-cyan group-hover:text-text-primary" size={32} />
             <span className="font-display text-[17px] font-bold text-text-primary tracking-[-0.02em]">
-              BQL
+              Black Quantum Labs
             </span>
           </Link>
 
@@ -69,7 +71,7 @@ export default function Nav() {
                 {pathname === link.href && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute -bottom-1 left-0 right-0 h-[1px] bg-accent-cyan"
+                    className="absolute -bottom-1 left-0 right-0 h-px bg-accent-cyan"
                   />
                 )}
               </Link>

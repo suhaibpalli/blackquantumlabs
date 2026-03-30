@@ -65,14 +65,15 @@ function ServiceCard({ cluster, index }: {
       whileInView="enter"
       initial="initial"
       viewport={viewportOnce}
+      className="h-full"
     >
-      <Link href={cluster.href}>
+      <Link href={cluster.href} className="block h-full">
         <div
           onMouseMove={onMouseMove}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={onMouseLeave}
           className={cn(
-            "relative overflow-hidden bg-quantum-slate rounded-lg p-7 cursor-none transition-all duration-300 will-change-transform border",
+            "relative h-full flex flex-col overflow-hidden bg-quantum-slate rounded-lg p-7 cursor-none transition-all duration-300 will-change-transform border",
             hovered ? "border-[rgba(0,217,255,0.35)] shadow-glow-cyan" : "border-dark-matter shadow-none"
           )}
           style={{
