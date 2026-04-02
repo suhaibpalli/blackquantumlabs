@@ -144,7 +144,7 @@ export default function ContactPage() {
                   </span>
                   {s < 2 && (
                     <div className={cn(
-                      "w-8 h-[1px] transition-colors duration-300",
+                      "w-8 h-px transition-colors duration-300",
                       step > s ? "bg-plasma-cyan" : "bg-dark-matter"
                     )} />
                   )}
@@ -329,10 +329,12 @@ export default function ContactPage() {
             {[
               { label: 'Response time', value: 'Within 72 hours', sub: 'Usually much faster' },
               { label: 'Email us directly', value: SITE.email, sub: null, link: `mailto:${SITE.email}` },
+              { label: 'Phone (India)', value: '+91 9150448003', sub: null, link: 'tel:+919150448003' },
+              { label: 'Phone (UAE)', value: '+971 56 553 6690', sub: null, link: 'tel:+971565536690' },
               { label: 'Based in', value: SITE.location, sub: 'Available globally' },
             ].map((item) => (
               <div key={item.label} className="bg-quantum-slate border border-dark-matter rounded-md p-5">
-                <div className="font-label text-[10px] font-semibold uppercase tracking-[0.1em] text-ghost-text mb-2">
+                <div className="font-label text-[10px] font-semibold uppercase tracking-0.1em text-ghost-text mb-2">
                   {item.label}
                 </div>
                 {item.link ? (

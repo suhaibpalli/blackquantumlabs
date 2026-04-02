@@ -65,13 +65,17 @@ function StatCard({ stat, label, description, index }: {
           />
         )}
 
-        <div className="font-display text-[clamp(2.25rem,4vw,3.25rem)] font-bold text-plasma-cyan leading-none mb-3 tracking-tight">
+        <div className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold text-plasma-cyan leading-none mb-3 tracking-tight flex items-baseline">
           {/^\d/.test(stat) ? (
-            <AnimatedCounter
-              value={parseFloat(stat.replace(/[^0-9.]/g, ''))}
-              suffix={stat.replace(/[0-9.]/g, '')}
-              duration={1200}
-            />
+            <>
+              <AnimatedCounter
+                value={parseFloat(stat.replace(/[^0-9.]/g, ''))}
+                duration={1200}
+              />
+              <span className={stat.replace(/[0-9.]/g, '').length > 2 ? 'text-[0.5em] ml-1' : ''}>
+                {stat.replace(/[0-9.]/g, '')}
+              </span>
+            </>
           ) : stat}
         </div>
         <div className="font-display text-base font-semibold text-pure-signal mb-2">

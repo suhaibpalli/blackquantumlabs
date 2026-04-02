@@ -79,8 +79,8 @@ function ServiceRow({ service }: { service: typeof FULL_SERVICES['product'][numb
       )}
     >
       {service.popular && (
-        <div className="absolute top-5 right-[100px] font-mono text-[9px] text-signal-green tracking-[0.1em] uppercase flex items-center gap-[5px]">
-          <span className="w-[5px] h-[5px] rounded-full bg-signal-green inline-block" />
+        <div className="absolute z-10 top-2 left-6 font-mono text-[9px] text-[#00FFB2] tracking-0.1em uppercase flex items-center gap-[5px]">
+          <span className="w-[5px] h-[5px] rounded-full bg-[#00FFB2] inline-block" />
           Popular
         </div>
       )}
@@ -97,7 +97,7 @@ function ServiceRow({ service }: { service: typeof FULL_SERVICES['product'][numb
         </div>
         <div className="flex gap-1.5 flex-wrap">
           {service.deliverables.map(d => (
-            <span key={d} className="font-mono text-[10px] text-ghost-text bg-deep-space border border-dark-matter rounded-[4px] px-[7px] py-[2px]">
+            <span key={d} className="font-mono text-[10px] text-ghost-text bg-deep-space border border-dark-matter rounded-4px px-[7px] py-[2px]">
               {d}
             </span>
           ))}
