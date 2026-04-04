@@ -9,6 +9,7 @@ import ScrollProgress from '@/components/ui/ScrollProgress'
 import ScrollToTop from '@/components/ui/ScrollToTop'
 import LenisProvider from '@/components/layout/LenisProvider'
 import PageTransition from '@/components/layout/PageTransition'
+import Chatbot from '@/components/ui/Chatbot'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </PageTransition>
           </main>
           <Footer />
+          <Chatbot />
         </LenisProvider>
       </body>
     </html>

@@ -1,6 +1,7 @@
 /* app/globals.css */
 /* ─── Design System v4 — Black Quantum Labs ─── */
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
   /* Foundations — 60% dominant */

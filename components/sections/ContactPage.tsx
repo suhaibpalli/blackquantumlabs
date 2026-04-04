@@ -27,7 +27,6 @@ const labelClasses = "font-label text-[10px] font-semibold uppercase tracking-[0
 export default function ContactPage() {
   const [step, setStep] = useState<Step>(1)
   const [status, setStatus] = useState<SuccessState>('idle')
-  const [focused, setFocused] = useState<string | null>(null)
 
   const [form, setForm] = useState({
     name: '', email: '', company: '',
