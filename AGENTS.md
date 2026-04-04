@@ -1,5 +1,20 @@
 # Agent Guidelines — Black Quantum Labs
 
+## Documentation Index
+
+Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+Use this file to discover all available pages before exploring further.
+
+# Use docs programmatically
+
+Our documentation includes several ways to be used programmatically through AI assistants:
+
+### LangChain MCP Server
+The LangChain docs MCP server is available at:
+`https://docs.langchain.com/mcp`
+
+Once connected, query for information about LangChain, LangGraph, and LangSmith.
+
 <!-- BEGIN:nextjs-agent-rules -->
 # This is NOT the Next.js you know
 
