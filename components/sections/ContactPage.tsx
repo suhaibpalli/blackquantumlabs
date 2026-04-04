@@ -168,8 +168,6 @@ export default function ContactPage() {
                       type="text"
                       value={form.name}
                       onChange={e => set('name', e.target.value)}
-                      onFocus={() => setFocused('name')}
-                      onBlur={() => setFocused(null)}
                       placeholder="Alex Chen"
                       className={inputClasses}
                     />
@@ -180,8 +178,6 @@ export default function ContactPage() {
                       type="email"
                       value={form.email}
                       onChange={e => set('email', e.target.value)}
-                      onFocus={() => setFocused('email')}
-                      onBlur={() => setFocused(null)}
                       placeholder="alex@company.com"
                       className={inputClasses}
                     />
@@ -192,8 +188,6 @@ export default function ContactPage() {
                       type="text"
                       value={form.company}
                       onChange={e => set('company', e.target.value)}
-                      onFocus={() => setFocused('company')}
-                      onBlur={() => setFocused(null)}
                       placeholder="Acme Inc."
                       className={inputClasses}
                     />
@@ -267,8 +261,6 @@ export default function ContactPage() {
                     <textarea
                       value={form.message}
                       onChange={e => set('message', e.target.value)}
-                      onFocus={() => setFocused('message')}
-                      onBlur={() => setFocused(null)}
                       placeholder="Describe what you're building, what problem it solves, and any timeline constraints..."
                       rows={5}
                       className={cn(inputClasses, "resize-vertical min-h-[120px]")}

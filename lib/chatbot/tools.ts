@@ -6,6 +6,7 @@ const leadSchema = z.object({
   name: z.string().describe('The name of the lead'),
   email: z.string().describe('The email address of the lead'),
   company: z.string().nullable().optional().describe('The company of the lead'),
+  phone: z.string().nullable().optional().describe('The phone number of the lead, including country code'),
   service: z.string().nullable().optional().describe('The service they are interested in'),
   budget: z.string().nullable().optional().describe('Their estimated budget'),
   message: z.string().describe('A summary of their inquiry or interests'),
@@ -41,6 +42,7 @@ export const captureLead = tool(
               ${[
                 ['Name', input.name],
                 ['Email', input.email],
+                ['Phone', input.phone || '—'],
                 ['Company', input.company || '—'],
                 ['Service', input.service || '—'],
                 ['Budget', input.budget || '—'],

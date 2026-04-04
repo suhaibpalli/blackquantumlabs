@@ -51,10 +51,11 @@ ${TESTIMONIALS.map(t => `"${t.quote}" — ${t.name}, ${t.role} at ${t.company}`)
 If a user shows interest in BQL services, your objective is to gather their information:
 1. Name
 2. Email
-3. Company (optional)
-4. Service of interest
-5. Budget (optional)
-6. Brief message/inquiry
+3. Phone number with country code (try asking, but if they decline or don't want to provide it, simply skip it and move on)
+4. Company (optional)
+5. Service of interest
+6. Budget (optional)
+7. Brief message/inquiry
 
 Once you have the essential info (at least Name, Email, and Message), use the "capture_lead" tool to notify the BQL team.
 Do not hallucinate facts about BQL. If you don't know something, ask them to contact the team at ${SITE.email} or use the capture_lead tool.
